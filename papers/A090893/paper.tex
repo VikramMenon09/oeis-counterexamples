@@ -1,0 +1,167 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[A floor equation with ratio sqrt 3]{The solutions of a floor equation with ratio sqrt 3 do not stay within bounded distance of 3n}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11K38 (primary); 11J71, 11B83 (secondary)}
+\keywords{Beatty sequences, bounded remainder sets, discrepancy, Kesten's theorem}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the $n$-th integer $x\ge0$ with $\lfloor x\sqrt3\lfloor x/\sqrt3\rfloor\rfloor=\lfloor (x/\sqrt3)\lfloor x\sqrt3\rfloor\rfloor$ (OEIS A090893). Cloitre conjectured in 2004 that $a(n)=3n+O(1)$. We show that for $x\ge2$ the equation holds exactly when $3$ divides $\lfloor x\sqrt3\rfloor$, so that the terms are governed by the visits of $x/\sqrt3$ modulo $1$ to the interval $[0,1/3)$. Kesten's theorem on bounded remainder intervals then shows that $a(n)-3n$ is unbounded. The error grows only logarithmically: it stays above $-28$ for all terms below $10^9$, but it equals $-104$ at an explicit index with $58$ digits.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $r=\sqrt3$. Sequence \oeis{A090893}, contributed by B.~Cloitre in 2004 \cite{oeis90893}, lists
+the integers $x\ge0$ with
+\[
+  \bigl\lfloor x r\lfloor x/r\rfloor\bigr\rfloor=\bigl\lfloor (x/r)\lfloor x r\rfloor\bigr\rfloor ,
+\]
+indexed from $a(0)=0$; it begins $0,1,2,4,7,9,14,16,21,23,26,28,30,\dots$. The entry states the
+following.
+
+\begin{conjecture}[Cloitre, 2004]
+It seems that $a(n)=3n+o(n)$; conjecture: $a(n)=3n+O(1)$.
+\end{conjecture}
+
+The first statement is true. We show that the second is false: $a(n)-3n$ is unbounded. The
+failure is slow, because the error grows only like $\log n$. Over the first $5000$ terms in the
+entry's b-file, $a(n)-3n$ stays between $-14$ and $0$, and up to $a(n)<10^9$ it never drops below
+$-27$. But at an explicit $n$ with $58$ digits, $a(n)-3n=-104$.
+
+\section{The counterexample}
+
+\begin{lemma}\label{lem:rule}
+For $x\ge2$, $x$ is a term if and only if $3$ divides $\lfloor x\sqrt3\rfloor$, that is, if and
+only if the fractional part $\{x/\sqrt3\}$ is less than $1/3$. The terms below $2$ are $0$ and $1$.
+\end{lemma}
+
+\begin{proof}
+Write $x/r=u+\alpha$ and $xr=v+\beta$ with $u,v$ integers and $\alpha,\beta\in[0,1)$. Since
+$xr=3(x/r)=3u+3\alpha$, we have $v=3u+\lfloor3\alpha\rfloor$ and $\beta=3\alpha-\lfloor 3\alpha\rfloor$.
+Now $xr\lfloor x/r\rfloor=xr(x/r-\alpha)=x^2-A$ with $A=xr\alpha$, and
+$(x/r)\lfloor xr\rfloor=x^2-B$ with $B=x\beta/r$. As $x^2$ is an integer, the defining equation says
+$\lceil A\rceil=\lceil B\rceil$. But
+\[
+  A-B=\frac{x}{r}\,(3\alpha-\beta)=\frac{x}{\sqrt3}\,\lfloor 3\alpha\rfloor .
+\]
+If $\lfloor3\alpha\rfloor=0$ then $A=B$ and $x$ is a term. Otherwise $A-B\ge 2/\sqrt3>1$ for
+$x\ge2$, so the ceilings differ. Finally $\lfloor 3\alpha\rfloor=0$ means $\alpha<1/3$, and
+$v=3u+\lfloor3\alpha\rfloor$ shows this is the same as $3\mid v=\lfloor x\sqrt3\rfloor$. The cases
+$x=0,1$ are checked directly.
+\end{proof}
+
+So, apart from the constant $2$ coming from $x\in\{0,1\}$, the number $C(X)$ of terms
+$x$ with $0\le x\le X$ counts the $x\le X$ for which the point $x\alpha$,
+$\alpha=1/\sqrt3$, falls in the interval $[0,1/3)$ modulo $1$. If $a(n)=3n+O(1)$, then, since
+$a(C(X)-1)\le X<a(C(X))$, we would have $C(X)=X/3+O(1)$: the discrepancy of the sequence
+$(x\alpha)$ on $[0,1/3)$ would be bounded. Kesten's theorem \cite{kesten66} says exactly when this
+happens.
+
+\begin{theorem}[Kesten, 1966]
+Let $\alpha$ be irrational and $I\subset[0,1)$ an interval. Then
+$\sum_{x=1}^{N}\bigl(\mathbf 1_I(\{x\alpha\})-|I|\bigr)$ is bounded in $N$ if and only if
+$|I|\equiv k\alpha\pmod 1$ for some integer $k$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+$a(n)-3n$ is unbounded, so $a(n)\ne 3n+O(1)$.
+\end{theorem}
+
+\begin{proof}
+Here $|I|=1/3$ and $\alpha=1/\sqrt3$. If $1/3-k/\sqrt3$ were an integer for some integer $k$,
+then $k\ne0$ (as $1/3\notin\mathbb Z$) and $\sqrt3$ would be rational. So by Kesten's theorem
+$C(X)-X/3$ is unbounded, and by the remark above so is $a(n)-3n$.
+\end{proof}
+
+The growth can be seen explicitly. Let
+\[
+  N=411653343533279309560779912236666170791246477654979928085 .
+\]
+Then
+\[
+  a(N)=1234960030599837928682339736709998512373739432964939784151 ,
+\]
+so that $a(N)-3N=-104$.
+To find such an $N$ we built $X$ greedily as a sum of multiples of the continued-fraction
+denominators $1,1,3,4,11,15,41,\dots$ of the convergents of $\sqrt3$, keeping each step that lowered $X+3-3C(X)$. Using the first
+$40,80,\dots,200$ denominators gives $X$ with $12,23,35,46,58$ digits and values $-22,-42,-62,-82,-102$
+of $X+3-3C(X)$. That is a steady decrease of about $1.8$ per decimal digit, the logarithmic growth
+that the theory predicts. The final value $-104$ comes from moving down from $X$ to the largest term
+not exceeding it.
+
+\section{Verification}
+
+The script \texttt{verify.py} does the following, in exact integer arithmetic throughout. Its
+run time is under one second.
+\begin{enumerate}
+\item It computes the terms below $178$ from the definition, using
+  $\lfloor x\sqrt3\,\lfloor x/\sqrt3\rfloor\rfloor=\lfloor\sqrt{3x^2q^2}\rfloor$ and
+  $\lfloor (x/\sqrt3)\lfloor x\sqrt3\rfloor\rfloor=\lfloor\sqrt{\lfloor x^2p^2/3\rfloor}\rfloor$ with
+  $q=\lfloor x/\sqrt3\rfloor$ and $p=\lfloor x\sqrt3\rfloor$, and checks them against all $62$
+  listed terms.
+\item It checks Lemma~\ref{lem:rule} against the definition for every $x<2\cdot10^5$.
+\item It computes $C(X)$ in two independent ways, each in $O(\log X)$ steps with the standard
+  Euclid-type algorithm for sums $\sum_i\lfloor(ai+b)/m\rfloor$.
+  \begin{itemize}
+  \item \emph{Primal count.} $C(X)=2+\sum_{x=2}^{X}\bigl(\lfloor x/\sqrt3\rfloor-\lfloor x/\sqrt3-1/3\rfloor\bigr)$.
+  \item \emph{Dual count.} The terms $x\ge2$ are the integers in the intervals
+    $[m\sqrt3,(3m+1)/\sqrt3)$, $m\ge0$, so $C(X)$ is a sum over $m\le X/\sqrt3$ of
+    $\lceil(3m+1)/\sqrt3\rceil-\lceil m\sqrt3\rceil$, with the last interval cut off at $X$ and $1$
+    added for $x=1$.
+  \end{itemize}
+  In both, $1/\sqrt3$ and $\sqrt3$ are replaced by the fractions $p/q$ and $r/s$ with
+  $q=s=10^{2d+6}$, where $d$ is the number of digits of $X$, $p=\lfloor q/\sqrt3\rfloor$ and
+  $r=\lfloor s\sqrt3\rfloor$. This changes no floor. For example, for $1\le x\le X$ and integers $k$,
+  $|x/\sqrt3-k|=|x^2-3k^2|/(\sqrt3(x+k\sqrt3))>1/(7X)$ and
+  $|x/\sqrt3-1/3-k|=|3x^2-(3k+1)^2|/(3(x\sqrt3+3k+1))>1/(17X)$. Both numerators are nonzero
+  integers. The replacement moves each argument down by less than $X/q<10^{-6}/X$. The dual sum is
+  handled in the same way. The two counts agree with a direct count for every $X<5000$.
+\item For the $58$-digit $X=a(N)$ above it checks that $X$ is a term, that the two counts agree,
+  and that $N=C(X)-1$ satisfies $X-3N=-104$.
+\end{enumerate}
+
+Separately, a compiled scan of all $x<10^9$ using Lemma~\ref{lem:rule} gave the minimum of
+$a(n)-3n$ over the terms below $10^4$, $10^6$, $10^8$ and $10^9$: it is $-13$ (first reached at
+$n=2300$), $-18$ ($n=119345$), $-24$ ($n=23151191$) and $-27$ ($n=322454393$). Over the whole
+range the maximum is $3$.
+
+\section{Remarks}
+
+The value $-14$, reached at $n=3981$, already lies within the b-file, but no finite table can refute an
+$O(1)$ statement. The disproof rests on Lemma~\ref{lem:rule}, which turns the question into one
+about bounded remainder sets, and on Kesten's theorem. The same argument works for any $r$ for which
+the analogous lemma reduces membership to an interval condition on $\{x/r\}$ whose length is not
+congruent modulo $1$ to an integer multiple of $1/r$.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis90893} B.~Cloitre, \emph{Solutions x to equation floor(x*r*floor(x/r)) = floor(x/r*floor(x*r)) when r=sqrt(3)}, The On-Line Encyclopedia of Integer Sequences, entry A090893 (2004).
+\bibitem{kesten66} H.~Kesten, \emph{On a conjecture of Erd\H{o}s and Sz\"usz related to uniform distribution mod 1}, Acta Arith. 12 (1966), 193--212.
+\end{thebibliography}
+\end{document}

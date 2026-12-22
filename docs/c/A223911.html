@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A223911: Two constants for tiered orders</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A120427.html">Previous</a><a href="A252782.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Tiered orders have two asymptotic constants, one for each parity</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">The number $a(n)$ of tiered orders on $n$ labelled nodes satisfies $a(n)\sim c\,2^{n^2/4+3n/2}/\sqrt n$ with a single constant $c=2.020039\ldots$.</p><p class="by">Vaclav Kotesovec, 2015, in <a href="https://oeis.org/A223911">A223911</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The ratio $a(n)\sqrt n/2^{n^2/4+3n/2}$ tends to $2.0200364\ldots$ along even $n$ and to $2.0200417\ldots$ along odd $n$, so it has no limit.</p></section></div>
+<p class="tex sum">The number of layered partial orders on n labelled points follows the conjectured growth law almost exactly, but the constant in front depends on whether n is even or odd. The two values differ in the sixth decimal place, and the conjectured constant is their average.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A223911.pdf">Open the PDF</a><a href="../pdf/A223911.pdf" download>Download</a><a href="../code/A223911.py" download>Download the checking program</a></p>
+<object data="../pdf/A223911.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A223911.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A223911: tiered orders on n labelled nodes.  Conjecture (Kotesovec 2015):
+# r(n) = a(n) sqrt(n) / 2^(n^2/4+3n/2) -&gt; c = theta_3(2^(-1/4)) / (sqrt(pi) 2^(1/4)) = 2.020039...
+# In fact r(n) has two limits, one for even n and one for odd n, and c is their mean.
+from fractions import Fraction as F
+from math import comb, factorial, prod, isqrt
+from mpmath import mp, mpf, sqrt, pi
+mp.dps = 60
+DATA = [1, 1, 3, 13, 111, 1381, 25623, 678133, 26169951, 1447456261, 114973232583,
+        13034314621813, 2103826463800911, 481932523110975301, 156356753093586913143,
+        71729530379673590609653, 46471511649877647638694591, 42487759521494442057018000901,
+        54781291469300608901184153800103]
+NMAX = 200
+
+# f(i,j): bipartite graphs with parts i, j and no isolated vertex.
+f = [[0]*(NMAX+1) for _ in range(NMAX+1)]
+for i in range(1, NMAX+1):
+    for j in range(i, NMAX+1-i):
+        f[i][j] = f[j][i] = sum((-1)**(i-k)*comb(i, k)*((1 &lt;&lt; k)-1)**j for k in range(1, i+1))
+
+# Method 1: recursion on the size k of the top level.
+T = [[0]*(NMAX+1) for _ in range(NMAX+1)]
+a = [1]
+for n in range(1, NMAX+1):
+    T[n][n] = 1
+    for k in range(1, n):
+        T[n][k] = comb(n, k)*sum(T[n-k][j]*f[j][k] for j in range(1, n-k+1))
+    a.append(sum(T[n]))
+assert a[:len(DATA)] == DATA
+
+# Method 2: the entry formula, a sum over all compositions of n.
+def comps(n):
+    if n == 0: yield ()
+    for k in range(1, n+1):
+        for r in comps(n-k): yield (k,) + r
+for n in range(1, 13):
+    assert a[n] == sum(factorial(n)//prod(map(factorial, c)) *
+                       prod(f[x][y] for x, y in zip(c, c[1:])) for c in comps(n))
+print(&quot;DATA reproduced; recursion and composition sum agree for n &lt;= 12&quot;)
+
+# P(n) = sum_m C(n,m) 2^((m+1)(n-m)) is the main term; a(n)/P(n) -&gt; 1.
+P = lambda n: sum(comb(n, m) &lt;&lt; ((m+1)*(n-m)) for m in range(n+1))
+for n in (50, 100, 150, 200):
+    print(&quot;n =&quot;, n, &quot; a(n)/P(n) - 1 =&quot;, mp.nstr(mpf(a[n])/P(n) - 1, 5))
+assert abs(F(a[200], P(200)) - 1) &lt; F(1, 10**8)
+
+# Certified gap: A = sum 2^(-k^2), B = sum 2^(-(k+1/2)^2) = 2^(-1/4) S, S = sum 2^(-k^2-k).
+A_lo = 1 + 2*sum(F(1, 2**(k*k)) for k in range(1, 12))
+S_hi = 2*sum(F(1, 2**(k*k+k)) for k in range(12)) + F(1, 2**100)
+q_hi = F(isqrt(isqrt(10**160 // 2)) + 1, 10**40)          # above 2^(-1/4)
+assert q_hi**4 &gt; F(1, 2)
+gap = A_lo - q_hi*S_hi
+print(&quot;A - B &gt;&quot;, float(gap))
+assert gap &gt; F(55, 10**7)
+
+# Numerical check of both limits: Richardson extrapolation in 1/n of the exact P(n), by parity.
+r = lambda n: mpf(P(n))*sqrt(mpf(n))/mpf(2)**(mpf(n*n)/4 + mpf(3*n)/2)
+def extrap(ns):                     # value at 1/n = 0 of the interpolating polynomial
+    return sum(r(n)*prod(mpf(n)/(n-m) for m in ns if m != n) for n in ns)
+scale = sqrt(2/pi)*mpf(2)**mpf(&quot;0.25&quot;)
+A = 1 + 2*sum(mpf(2)**(-k*k) for k in range(1, 20))
+B = 2*sum(mpf(2)**(-(k+mpf(&quot;0.5&quot;))**2) for k in range(20))
+even, odd = extrap(range(300, 1001, 100)), extrap(range(301, 1002, 100))
+c = (1 + 2*sum(mpf(2)**(-mpf(k*k)/4) for k in range(1, 40)))/(sqrt(pi)*mpf(2)**mpf(&quot;0.25&quot;))
+print(&quot;even: extrapolated&quot;, mp.nstr(even, 12), &quot; proved&quot;, mp.nstr(scale*B, 12))
+print(&quot;odd : extrapolated&quot;, mp.nstr(odd, 12), &quot; proved&quot;, mp.nstr(scale*A, 12))
+print(&quot;conjectured c =&quot;, mp.nstr(c, 12))
+assert abs(even - scale*B) &lt; mpf(10)**-9 and abs(odd - scale*A) &lt; mpf(10)**-9
+assert abs(c - scale*(A+B)/2) &lt; mpf(10)**-50
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

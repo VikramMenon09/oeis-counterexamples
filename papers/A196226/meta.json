@@ -1,0 +1,28 @@
+{
+ "id": "A196226",
+ "title": "Three congruences for $\\sigma_k(m)$ on A196226 fail at $m=690$",
+ "short_title": "Divisor-power congruences fail at 690",
+ "msc": "11A25, 11Y55",
+ "keywords": "sum of divisors, divisor functions, congruences, counterexample",
+ "abstract": "Sequence A196226 lists the even $m$ with $\\sigma(m)\\equiv3+m/2\\pmod m$. Layman conjectured in the OEIS that every term $m$ beyond a small bound also satisfies $\\sigma_2(m)\\equiv5+m/2$, $\\sigma_3(m)\\equiv9+m/2$ and $\\sigma_4(m)\\equiv17+m/2\\pmod m$. We prove that all three congruences hold for the terms of the form $2p$, and that all three fail for the term $m=690=2\\cdot3\\cdot5\\cdot23$, which is the smallest counterexample to each of them.",
+ "refs": [
+  [
+   "oeis",
+   "J. W. Layman, Sequence A196226: $m$ such that A054024$(m)$ (sum of divisors of $m$ reduced modulo $m$) is $3+m/2$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A196226}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjectures. (1) If m>=14 is a term of this sequence, then sigma(2,m) is congruent to 5 + m/2 modulo m; (2) If m>=22 is a term of this sequence, then sigma(3,m) is congruent to 9 + m/2 modulo m; If m>=38 is a term of this sequence, then sigma(4,m) is congruent to 17 + m/2 modulo m.",
+ "proposer": "John W. Layman",
+ "year": 2011,
+ "conjecture_tex": "If $m$ is a term, then $\\sigma_k(m)\\equiv2^k+1+m/2\\pmod m$ for $k=2$ (when $m\\ge14$), $k=3$ (when $m\\ge22$) and $k=4$ (when $m\\ge38$).",
+ "counterexample_tex": "The term $m=690$ has $\\sigma_2(690)\\equiv380$, $\\sigma_3(690)\\equiv426$ and $\\sigma_4(690)\\equiv668\\pmod{690}$, instead of the predicted $350$, $354$ and $362$.",
+ "summary": "Among even numbers whose divisor sum leaves remainder 3 + m/2 on division by m, it was conjectured that sums of squares, cubes and fourth powers of divisors follow the same pattern. All three predictions fail at m = 690, the first such number that is not twice a prime.",
+ "verify_seconds": 2,
+ "listed_terms": 54,
+ "first_failure": "m = 690 (smallest, for all three conjectures)",
+ "oeis": "A196226",
+ "listed_n": 514,
+ "fail_n": 690,
+ "fail_label": null
+}

@@ -1,0 +1,28 @@
+{
+ "id": "A231548",
+ "title": "The sum of non-divisors can decrease over a step of three",
+ "short_title": "Antisigma over a step of three",
+ "msc": "11A25, 11Y70",
+ "keywords": "sum of divisors, antisigma, abundancy, counterexample",
+ "abstract": "Let $\\operatorname{antisigma}(n)$ be the sum of the integers in $[1,n]$ that do not divide $n$. In the OEIS entry A231548, Krizek conjectured that $\\operatorname{antisigma}(n)\\ge\\operatorname{antisigma}(n-3)$ for all $n$. We show that $n=332640=2^5\\cdot3^3\\cdot5\\cdot7\\cdot11$ is a counterexample, and that it is the smallest one; it is also the least integer whose abundancy exceeds $13/3$.",
+ "refs": [
+  [
+   "oeis",
+   "J. Krizek, Sequence A231548: Numbers $n$ such that $2n-1<\\sigma(n)-\\sigma(n-2)$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A231548}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: there are no numbers n such that antisigma(n) < antisigma(n-3).",
+ "proposer": "Jaroslav Krizek",
+ "year": 2013,
+ "conjecture_tex": "No $n$ satisfies $\\operatorname{antisigma}(n)<\\operatorname{antisigma}(n-3)$, where $\\operatorname{antisigma}(n)$ is the sum of the non-divisors of $n$ below $n$.",
+ "counterexample_tex": "$\\operatorname{antisigma}(332640)=55323399600<55323409683=\\operatorname{antisigma}(332637)$.",
+ "summary": "The sum of the numbers up to n that do not divide n was conjectured never to drop when n grows by three. It drops at n = 332640, a number with unusually many divisors, and that is the first time.",
+ "verify_seconds": 0.8,
+ "listed_terms": 39,
+ "first_failure": "n = 332640",
+ "oeis": "A231548",
+ "listed_n": 21420,
+ "fail_n": 332640,
+ "fail_label": null
+}

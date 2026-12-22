@@ -1,0 +1,28 @@
+{
+ "id": "A100682",
+ "title": "The next exception in a floor formula for fourth roots of pentatope numbers",
+ "short_title": "Fourth roots of pentatope numbers",
+ "msc": "11B83, 11D75, 11J68",
+ "keywords": "pentatope numbers, floor function, Diophantine approximation, counterexample",
+ "abstract": "It was conjectured in the OEIS that $\\lfloor\\binom n4^{1/4}\\rfloor=\\lfloor (n-\\frac32)/24^{1/4}\\rfloor$ for all $n\\ge0$ except $n=0,1,6,17,2403,5318$. We show that $n=634027531$ is a further exception. Exceptions correspond to very good rational approximations of $24^{1/4}$ with odd numerator and even denominator, and we list four more.",
+ "refs": [
+  [
+   "oeis",
+   "J. V. Post, Sequence A100682: Floor of 4th root of pentatope numbers, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A100682}."
+  ]
+ ],
+ "area": "Floor and Beatty sequences",
+ "conjecture_verbatim": "Conjecture: a(n) = floor((n - 3/2)/24^(1/4)) for n not in {0, 1, 6, 17, 2403, 5318}. - Charles R Greathouse IV, May 01 2012",
+ "proposer": "Charles R Greathouse IV",
+ "year": 2012,
+ "conjecture_tex": "$\\left\\lfloor\\binom n4^{1/4}\\right\\rfloor=\\left\\lfloor\\frac{n-3/2}{24^{1/4}}\\right\\rfloor$ for every $n$ outside $\\{0,1,6,17,2403,5318\\}$.",
+ "counterexample_tex": "At $n=634027531$ the left side is $286454272$ and the right side is $286454273$.",
+ "summary": "A simple formula for the rounded-down fourth roots of pentatope numbers was thought to fail at only six places. It fails again at n = 634,027,531.",
+ "verify_seconds": 0.2,
+ "listed_terms": 70,
+ "first_failure": "n = 634027531 (index 634027528 in the OEIS offset)",
+ "oeis": "A100682",
+ "listed_n": 69,
+ "fail_n": 634027531,
+ "fail_label": null
+}

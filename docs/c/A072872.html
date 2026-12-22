@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A072872: The least $k$ with $n$ dividing $2^k-k$</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A103225.html">Previous</a><a href="A319927.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The least $k$ with $n\mid 2^k-k$ can exceed the $n$th prime</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">For every $n&gt;47$, the least positive $k$ with $n\mid 2^k-k$ is smaller than the $n$th prime $p_n$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A072872">A072872</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For $n=6298=2\cdot47\cdot67$ the least such $k$ is $77742$, which exceeds $p_{6298}=62753$.</p></section></div>
+<p class="tex sum">The first exponent k for which n divides 2^k minus k was conjectured to stay below the n-th prime once n passes 47. At n = 6,298 it is 77,742, while the 6,298th prime is 62,753.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 73; fails at 6,298"><i class="seen" style="width:10.96%"></i><i class="held" style="width:22.35%"></i></div><b>6,298</b><p class="by">Terms listed in the OEIS reach 73. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A072872.pdf">Open the PDF</a><a href="../pdf/A072872.pdf" download>Download</a><a href="../code/A072872.py" download>Download the checking program</a></p>
+<object data="../pdf/A072872.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A072872.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A072872): a(n) = least k &gt;= 1 with n | 2^k - k satisfies a(n) &lt; prime(n) for n &gt; 47.
+DATA = [1,2,4,4,3,4,11,8,5,14,7,4,10,16,16,16,30,16,30,16,11,58,75,16,34,10,
+        5,16,6,16,8,32,58,30,16,16,58,30,10,16,33,16,54,92,16,118,224,16,36,
+        34,59,16,36,34,63,16,130,6,64,16,43,8,16,64,16,58,210,84,118,16,43,16,32]
+
+def a(n):                                   # method 1: direct search
+    k, p = 1, 2 % n                         # p = 2^k mod n
+    while p != k % n:
+        k += 1
+        p = 2*p % n
+    return k
+
+def nth_prime(m):                           # sieve of Eratosthenes
+    N = 2*m*20
+    s = bytearray([1])*(N + 1); s[0] = s[1] = 0
+    for i in range(2, int(N**0.5) + 1):
+        if s[i]:
+            s[i*i::i] = bytes(len(range(i*i, N + 1, i)))
+    c = 0
+    for i in range(N + 1):
+        c += s[i]
+        if c == m:
+            return i
+
+def order(b, q):
+    e, x = 1, b % q
+    while x != 1:
+        x = x*b % q; e += 1
+    return e
+
+def a_crt(n, primes):                       # method 2: n = 2*q1*...*qr squarefree, CRT
+    from math import lcm, prod
+    L = lcm(2, *[order(2, q) for q in primes])
+    Q = prod(primes)
+    best = None
+    for r in range(0, L, 2):                # k even, k == r (mod L)
+        k = r
+        while any((k - pow(2, r, q)) % q for q in primes):
+            k += L                          # step through k == r (mod L), at most Q steps
+        k = k or L*Q                        # k = 0 is not allowed
+        best = k if best is None else min(best, k)
+    return best
+
+assert [a(n) for n in range(1, len(DATA) + 1)] == DATA
+assert all(a(n) &lt; nth_prime(n) for n in range(48, 1001))   # the range of the b-file
+
+n = 6298
+assert n == 2*47*67
+k, P = a(n), nth_prime(n)
+print(&quot;a(6298) =&quot;, k, &quot;  prime(6298) =&quot;, P)
+assert k == 77742 and P == 62753 and k &gt; P
+assert (pow(2, k, n) - k) % n == 0
+assert a_crt(n, [47, 67]) == k
+assert order(2, 47) == 23 and order(2, 67) == 66
+assert k % 1518 == 324 and pow(2, 324, 47) == k % 47 == 4 and pow(2, 324, 67) == k % 67 == 22
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

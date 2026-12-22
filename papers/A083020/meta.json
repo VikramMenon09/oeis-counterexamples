@@ -1,0 +1,28 @@
+{
+ "id": "A083020",
+ "title": "The numbers $3^{3^n}+2$ are not all squarefree",
+ "short_title": "A square factor in a power tower plus two",
+ "msc": "11A51, 11A07, 11Y05",
+ "keywords": "squarefree numbers, power towers, multiplicative order, Wieferich-type congruences, counterexample",
+ "abstract": "Cino Hilliard conjectured in the OEIS that $a_n=3^{N}+2$, where $N=3^n$, is squarefree for every $n\\ge0$. We show that $31^2$ divides $a_n$ if and only if $n\\equiv18\\pmod{60}$. In particular $a_{18}$, a number with about $1.85\\cdot10^8$ decimal digits, is divisible by $31^2$ but not by $31^3$, and infinitely many terms fail to be squarefree.",
+ "refs": [
+  [
+   "oeis",
+   "C. Hilliard, Sequence A083020: Irregular triangle read by row of the prime factors of $3^{3^n}+2$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A083020}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: These numbers have no repeating factors or 3^(3^n) + 2 is squarefree.",
+ "proposer": "Cino Hilliard",
+ "year": 2003,
+ "conjecture_tex": "For every $n\\ge0$ the number $3^{3^n}+2$ is squarefree.",
+ "counterexample_tex": "For $n=18$ the number $3^{3^{18}}+2$ is divisible by $31^2$; more generally $31^2\\mid 3^{3^n}+2$ exactly when $n\\equiv18\\pmod{60}$.",
+ "summary": "The numbers 3^(3^n) + 2 grow so fast that only the first few can be factored, and none of those has a repeated prime factor. A short calculation with remainders shows that 31 squared divides the term with n = 18, and every 60th term after it.",
+ "verify_seconds": 2.6,
+ "listed_terms": 16,
+ "first_failure": "n = 18",
+ "oeis": "A083020",
+ "listed_n": 5,
+ "fail_n": 18,
+ "fail_label": null
+}

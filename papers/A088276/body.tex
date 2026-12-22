@@ -1,0 +1,35 @@
+\section{Introduction}
+Let $r_0,r_1,r_2,\ldots=1,3,7,9,11,13,\ldots$ be the odd numbers not divisible by $5$. Sequence \oeis{A088276}, contributed by A.~Murthy in September 2003 \cite{oeis}, gives for each $n$ the least $k$ such that $10^k+r_n$ is a prime ending in the digits of $r_n$ (that is, $10^k>r_n$), and $0$ if no such $k$ exists. It begins
+\[ 1,1,1,1,0,2,0,3,3,0,2,\ldots \]
+for $r=1,3,7,9,11,13,17,19,21,23,27,\ldots$; for example $10^3+21=1021$ is prime while $121$ is not. The value $0$ is forced when $r\equiv2\pmod3$, since then $3\mid10^k+r$ for every $k$. The entry states:
+\begin{quote}
+``Conjecture: (1) The only zero entries are for values of r == 2 (mod 3). (2) There are infinitely many values of k such that 10\^{}k + r is a prime if r is not == 2 (mod 3).''
+\end{quote}
+\begin{conjecture}
+If $r$ is odd, $5\nmid r$ and $r\not\equiv2\pmod3$, then $10^k+r$ is prime for some $k$ with $10^k>r$, and in fact for infinitely many $k$.
+\end{conjecture}
+The entry lists $103$ terms, for $r\le257$, and has no b-file. The largest listed value is $633$, for $r=219$.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+For every integer $k\ge0$ the number $10^k+9351$ is divisible by one of $7$, $11$, $13$, $37$, and is therefore composite. Since $9351=3^2\cdot1039\equiv0\pmod3$, the entry of A088276 for $r=9351$ (index $n=3740$) is $0$, and both parts of the conjecture fail.
+\end{theorem}
+\begin{proof}
+We use $10\equiv-1\pmod{11}$, $10^3\equiv1\pmod{37}$ (as $999=27\cdot37$), and $10^6\equiv1$ modulo $7$ and $13$ (as $999999=3^3\cdot7\cdot11\cdot13\cdot37$). The residues of $r=9351$ are
+\[ r\equiv6\pmod7,\quad r\equiv1\pmod{11},\quad r\equiv4\pmod{13},\quad r\equiv27\pmod{37}. \]
+\begin{itemize}
+\item If $k$ is odd, $10^k+r\equiv-1+1=0\pmod{11}$.
+\item If $k\equiv1\pmod3$, $10^k+r\equiv10+27=37\equiv0\pmod{37}$. This covers $k\equiv4\pmod6$.
+\item If $k\equiv0\pmod6$, $10^k+r\equiv1+6=7\equiv0\pmod7$.
+\item If $k\equiv2\pmod6$, $10^k+r\equiv100+4=104=8\cdot13\equiv0\pmod{13}$.
+\end{itemize}
+These cases cover all residues of $k$ modulo $6$. In each case the prime divisor is at most $37$, while $10^k+r>9351$, so $10^k+r$ is composite.
+\end{proof}
+
+\section{Verification}
+The program in the appendix first reproduces all $103$ listed terms with the definition above (the least $k$ with $10^k>r$ and $10^k+r$ prime), using the BPSW and Miller--Rabin tests of \texttt{gmpy2}; the primality of the values found, such as $10^{633}+219$, is therefore only probable. It then proves the theorem in two ways: (1) by checking the four congruences of the proof with modular powers, and (2) by computing $10^k+9351$ exactly for $0\le k\le3000$ and finding in each case a divisor among $7,11,13,37$ that is smaller than the number. The run takes under a second.
+
+A search over all $r$ with $r\not\equiv2\pmod3$ for coverings by the primes dividing $10^L-1$, for every $L\in\{6,12,24,36,48,72\}$, finds $9351$ as the smallest such $r$ each time. We have not shown that $9351$ is the least $r\not\equiv2\pmod3$ with entry $0$: for all such $r<9351$ we found a probable prime $10^k+r$ with $k<4000$, except $r=2971$, $4443$ and $6423$, for which we found none and no covering of the above kind exists.
+
+\section{Remarks}
+The conjecture is the base-$10$ analogue of the question whether $k\cdot2^n+1$ must eventually be prime, which Sierpi\'nski answered negatively in 1960 with covering congruences. Here only the obstruction by $3$ was taken into account. Because $10$ has small multiplicative order modulo $7,11,13,37$, a covering of period $6$ exists, and by the Chinese remainder theorem every $r\equiv9351\pmod{37037}$ that is odd and prime to $5$ also has entry $0$. So the zero entries with $r\not\equiv2\pmod3$ form a set of positive density. The entry lists only $r\le257$, far below the first covered value.

@@ -1,0 +1,28 @@
+{
+ "id": "A076935",
+ "title": "A counterexample to a floor formula of Cloitre for a nested recurrence",
+ "short_title": "A floor formula for a nested recurrence",
+ "msc": "11B37, 11B83",
+ "keywords": "nested recurrence, Hofstadter-type sequence, floor function, counterexample",
+ "abstract": "Let $a(1)=1$ and $a(n)=n-a(n-1)+a^{2}(n-1)-a^{3}(n-1)+a^{4}(n-1)-a^{5}(n-1)$, where $a^{k}$ is the $k$-fold iterate. Cloitre conjectured that $a(n)$ is always $\\lfloor cn\\rfloor$ or $\\lfloor cn\\rfloor+1$, where $c=0.5974970\\ldots$ is the real root of $1-2x+x^2-x^3+x^4-x^5$. We show that this fails for the first time at $n=61371$, where $a(n)=36670=\\lfloor cn\\rfloor+2$.",
+ "refs": [
+  [
+   "A076935",
+   "OEIS Foundation Inc., \\emph{$a(1)=1$, $a(n)=n-a(n-1)+a(a(n-1))-\\cdots$}, entry A076935 in The On-Line Encyclopedia of Integer Sequences, B. Cloitre, Nov 27 2002."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Conjecture: let c be the real root of 1-2*x+x^2-x^3+x^4-x^5, c=0.5974970086825179626770716964446..., then a(n)=floor(cn) +0 /+ 1",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "$a(n)-\\lfloor cn\\rfloor\\in\\{0,1\\}$ for all $n\\ge1$, where $c$ is the real root of $1-2x+x^2-x^3+x^4-x^5$.",
+ "counterexample_tex": "$a(61371)=36670$ while $\\lfloor 61371\\,c\\rfloor=36668$.",
+ "summary": "A self-referential sequence was thought to stay within one unit of a straight line. It does for the first 61370 terms, then term 61371 is two units above.",
+ "verify_seconds": 1,
+ "listed_terms": 74,
+ "first_failure": "n = 61371",
+ "oeis": "A076935",
+ "listed_n": 74,
+ "fail_n": 61371,
+ "fail_label": null
+}

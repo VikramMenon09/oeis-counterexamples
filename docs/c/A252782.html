@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A252782: Growth of the Euler transform diagonal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A223911.html">Previous</a><a href="A285429.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Euler transforms of $n$-th powers grow like $3^{n^2/3}$: a conjectured constant corrected</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $a(n)$ is the coefficient of $x^n$ in $\prod_{k\ge1}(1-x^k)^{-k^n}$, then $a(n)^{1/n^2}$ tends to $e^{1/e}=1.444667\ldots$.</p><p class="by">Vaclav Kotesovec, 2016, in <a href="https://oeis.org/A252782">A252782</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The limit is $3^{1/3}=1.442249\ldots$, and $a(n)^{1/n^2}&lt;1.44466&lt;e^{1/e}$ for every $n\ge416$.</p></section></div>
+<p class="tex sum">Count collections of coloured parts adding up to n, where a part k comes in k^n colours. The count grows like the cube root of 3 raised to the power n squared, not e^(1/e) as conjectured, because splitting n into threes gives the largest product.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A252782.pdf">Open the PDF</a><a href="../pdf/A252782.pdf" download>Download</a><a href="../code/A252782.py" download>Download the checking program</a></p>
+<object data="../pdf/A252782.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A252782.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A252782: a(n) = [x^n] prod_k 1/(1 - x^k)^(k^n).
+# Conjecture (Kotesovec 2016): a(n)^(1/n^2) -&gt; exp(exp(-1)) = 1.444667861...
+# True limit: 3^(1/3) = 1.442249570..., from  3^(n m)/m^m &lt;= a(n) &lt;= 2^(n-1) 3^(n^2/3), m = floor(n/3).
+from fractions import Fraction as F
+from math import comb, prod
+from collections import Counter
+
+DATA = [1, 1, 5, 36, 490, 12729, 689896, 70223666, 13803604854, 5567490203192, 4386006155453382, 6711625359213752077, 21048250447828058144403, 131214686495783317936950378, 1603891839732647136012816743764, 40296598014204065945778862754895836]
+
+def weight(N, m):                   # choices of m parts among N colours
+    return comb(N + m - 1, m)
+
+def by_product(n):                  # Method 1: multiply the truncated power series
+    c = [1] + [0]*n
+    for k in range(1, n+1):
+        w = [weight(k**n, m) for m in range(n//k + 1)]
+        c = [sum(w[m]*c[j-m*k] for m in range(j//k + 1)) for j in range(n+1)]
+    return c[n]
+
+def partitions(n, top):
+    if n == 0: yield []
+    for k in range(min(n, top), 0, -1):
+        for rest in partitions(n-k, k): yield [k] + rest
+
+def by_partitions(n):               # Method 2: sum over partitions; also checks each term
+    tot = 0; count = 0
+    for p in partitions(n, n):
+        t = prod(weight(k**n, m) for k, m in Counter(p).items())
+        assert t &lt;= prod(p)**n and prod(p)**3 &lt;= 3**n
+        tot += t; count += 1
+    assert count &lt;= 2**max(n-1, 0)
+    return tot
+
+assert [by_product(n) for n in range(len(DATA))] == DATA
+assert all(by_product(n) == by_partitions(n) for n in range(31))
+print(&quot;DATA reproduced; both methods agree for n &lt;= 30&quot;)
+
+for n in list(range(3, 81)) + [120, 180, 240]:       # the two-sided bound, exact integers
+    a = by_product(n); m = n//3
+    assert a*m**m &gt;= 3**(n*m)
+    assert a**3 &lt;= 8**(n-1) * 3**(n*n)
+print(&quot;3^(nm)/m^m &lt;= a(n) &lt;= 2^(n-1) 3^(n^2/3) for n = 3..80, 120, 180, 240&quot;)
+
+# Certified separation of the constants: 3^(1/3) &lt; 1.44225 &lt; 1.44466 &lt; exp(exp(-1)).
+hi, lo = F(144225, 10**5), F(144466, 10**5)
+assert hi**3 &gt; 3
+einv = sum(F((-1)**k, prod(range(1, k+1))) for k in range(16))     # odd last index: below 1/e
+assert sum(einv**k / prod(range(1, k+1)) for k in range(16)) &gt; lo
+# From n = 416 on, a(n)^(1/n^2) &lt; 2^(1/n) * 1.44225 &lt; 1.44466.
+assert 2 * hi**416 &lt; lo**416
+print(&quot;a(n)^(1/n^2) &lt; 1.44466 &lt; exp(exp(-1)) for every n &gt;= 416&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

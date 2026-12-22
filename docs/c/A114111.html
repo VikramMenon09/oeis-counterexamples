@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A114111: Records in a divisor-count permutation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A196226.html">Previous</a><a href="A088276.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Record positions in a divisor-count permutation of the integers do not follow the conjectured recurrence</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Let $b(1)=1$ and let $b(n)$ be the least unused integer whose number of divisors differs by $1$ from that of $b(n-1)$. If $a(n)$ is the position of the $n$-th record of $b$, then $a(n)=2a(n-1)-a(n-2)$ for all $n&gt;23$.</p><p class="by">Chai Wah Wu, 2022, in <a href="https://oeis.org/A114111">A114111</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">At $n=1821$ the recurrence predicts $a(1821)=13285$, but $b(13285)=113^4$ is smaller than $b(13283)=29^6$, and in fact $a(1821)=13299$.</p></section></div>
+<p class="tex sum">A greedy rule arranges the whole numbers so that neighbours have divisor counts differing by one. For 1799 records in a row a new largest number appears at every second place, and it was conjectured that this goes on forever. It stops when the rule picks 29 to the 6th power, because the divisor counts then drop and smaller numbers come up again.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 51; fails at 1,821"><i class="seen" style="width:10.04%"></i><i class="held" style="width:19.18%"></i></div><b>1,821</b><p class="by">Terms listed in the OEIS reach 51. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A114111.pdf">Open the PDF</a><a href="../pdf/A114111.pdf" download>Download</a><a href="../code/A114111.py" download>Download the checking program</a></p>
+<object data="../pdf/A114111.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A114111.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># A111390: a(1)=1, a(n) = least unused k with |d(k)-d(a(n-1))| = 1.  A114111: its record places.
+import numpy as np
+NS, RT, N = 10**5, 30000, 13301   # non-squares up to NS, squares up to RT^2, terms wanted
+A111390 = [1,2,4,3,9,5,25,6,16,8,49,7,121,10,81,12,64,18,625,14,169,11,289,13,361,15,529,17,
+ 841,19,961,21,1369,22,1681,23,1849,26,2209,27,2401,20,729,24,36,30,100,40,196,42,225,
+ 48,256,54,441,56,484,66,676,70,1089,78,1156,80]
+# In A, a class with no member in the tables only has members above them, so it cannot win.
+A114111 = [1,2,3,5,7,11,13,19,29,31,33,35,37,39,41,67,69,71,73,75,77] + list(range(9687, 9746, 2))
+# Divisor counts by sieving: d(m) = #{k | m},  d(m^2) = sum over k | m of 2^omega(k)
+d1 = np.zeros(NS + 1, int); d2 = np.zeros(RT + 1, int); w = np.ones(RT + 1, int)
+for p in range(2, RT + 1):
+    if w[p] == 1: w[p::p] *= 2    # w[k] = 2^omega(k); w[p] is still 1 only for primes p
+for k in range(1, NS + 1): d1[k::k] += 1
+for k in range(1, RT + 1): d2[k::k] += w[k]
+issq = np.zeros(NS + 1, bool); issq[np.arange(317)**2] = True
+# Method A: one increasing queue per divisor count
+cls = {}
+for m in range(1, NS + 1):
+    if not issq[m]: cls.setdefault(int(d1[m]), []).append(m)
+for m in range(1, RT + 1): cls.setdefault(int(d2[m]), []).append(m*m)
+ptr = dict.fromkeys(cls, 0); ptr[1] = 1
+a, d, ds = [1], 1, [1]
+while len(a) &lt; N:
+    v, d = min((cls[e][ptr[e]], e) for e in (d - 1, d + 1) if e in cls and ptr[e] &lt; len(cls[e]))
+    ptr[d] += 1; a.append(v); ds.append(d)
+def records(s):
+    out, top = [], 0
+    for i, x in enumerate(s, 1):
+        if x &gt; top: top = x; out.append(i)
+    return out
+R = records(a)
+assert a[:64] == A111390 and R[:len(A114111)] == A114111
+assert a[64:76] == [1024,60,4096,72,59049,84,531441,90,9765625,96,244140625,108]
+i = R.index(9687)                 # R[i] is A114111(i+1)
+assert i == 21 and R[i:i+1799] == list(range(9687, 13284, 2)) and R[i+1799] == 13299
+print(&quot;A114111(1820), A114111(1821) =&quot;, R[1819], R[1820])
+for n in range(13281, 13287): print(n, a[n-1], ds[n-1])
+assert a[13282] == 29**6 and a[13284] == 113**4 and a[13298] == 157**4
+# Method B: divisor counts from a search over prime factorisations, and the literal
+# greedy rule (scan all unused candidates in increasing order), no queues
+P = [p for p in range(2, NS) if d1[p] == 2]
+D1, D2 = np.zeros(NS + 1, int), np.zeros(RT + 1, int)
+def dfs(j, m, c1, c2):            # c1 = d(m), c2 = d(m^2); next prime index is j
+    D1[m] = c1
+    if m &lt;= RT: D2[m] = c2
+    while j &lt; len(P) and m * P[j] &lt;= NS:
+        q, e = m * P[j], 1
+        while q &lt;= NS: dfs(j + 1, q, c1*(e + 1), c2*(2*e + 1)); q *= P[j]; e += 1
+        j += 1
+dfs(0, 1, 1, 1)
+val = np.concatenate([np.flatnonzero(~issq), np.arange(1, RT + 1)**2])
+dv = np.concatenate([D1[~issq], D2[1:]]); o = np.argsort(val); val, dv = val[o], dv[o]
+b, e, dv[0] = [1], 1, -9          # -9 marks a used number
+while len(b) &lt; N:
+    k = int(np.argmax(np.abs(dv - e) == 1)); e = int(dv[k]); b.append(int(val[k])); dv[k] = -9
+assert a == b
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

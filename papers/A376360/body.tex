@@ -1,0 +1,38 @@
+\section{Introduction}
+Every positive integer $k$ has a greedy representation in the ``base of squares'': subtract the largest square $s^2\le k$, repeat with the remainder, and record for each $j\ge1$ how many times $j^2$ was used. The resulting digit string is sequence \oeis{A007961} \cite{a007961}. Every digit is at most $2$, except the digit of $1^2$, which is the final remainder and lies in $\{0,1,2,3\}$. Write $\ell(k)$ for this last digit. Equivalently,
+\[ \ell(k)=k\quad(k<4),\qquad \ell(k)=\ell\bigl(k-\floor{\sqrt k}^2\bigr)\quad(k\ge4). \]
+Sequence \oeis{A376360}, contributed by Clark Kimberling on September 25, 2024, lists the $k$ with $\ell(k)=3$:
+\[ a(1),a(2),\dots = 3,7,12,19,23,28,32,39,43,48,\dots \]
+Its companions \oeis{A376357}, \oeis{A376358} and \oeis{A376359} list the $k$ with $\ell(k)=0,1,2$. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: \{a(n+1) - a(n) : n $>$= 1\} = \{4,5,6,7,8,9,10,11,13\}. It has been checked that a(n+1) - a(n) is not 12 for 1$<$=n$<$=300000.''
+\end{quote}
+\begin{conjecture}
+The set of gaps $a(n+1)-a(n)$, $n\ge1$, equals $\{4,5,6,7,8,9,10,11,13\}$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}
+$a(65603)=336391$ and $a(65604)=336403$. Hence $12$ is a gap, and the conjecture is false. This is the first gap equal to $12$.
+\end{theorem}
+\begin{proof}
+Since $579^2=335241$ and $580^2=336400$, every $k$ with $336391\le k\le336403$ starts its reduction with $579^2$ when $k<336400$, and with $580^2$ otherwise. The greedy reductions are as follows (each arrow subtracts the largest square):
+\begin{align*}
+336391&\to1150\to61\to12\to3, & 336397&\to1156=34^2\to0,\\
+336392&\to1151\to62\to13\to4\to0, & 336398&\to1157\to1,\\
+336393&\to1152\to63\to14\to5\to1, & 336399&\to1158\to2,\\
+336394&\to1153\to64=8^2\to0, & 336400&=580^2\to0,\\
+336395&\to1154\to65\to1, & 336401&\to1,\\
+336396&\to1155\to66\to2, & 336402&\to2,\qquad 336403\to3.
+\end{align*}
+So $\ell(336391)=\ell(336403)=3$, and $\ell(k)\ne3$ for $336391<k<336403$. The index $n=65603$ is the number of $k\le336391$ with $\ell(k)=3$, which we computed. Both methods in the next section find no gap $12$ at any earlier index.
+\end{proof}
+\noindent The table shows how the gap arises. Three square boundaries fall in quick succession: the remainder after $579^2$ reaches $34^2=1156$, and before that the remainder after $33^2$ reaches $8^2=64$. Each time, the last digit resets to $0$ before it could reach $3$, so the run of last digits reads $3,0,1,0,1,2,0,1,2,0,1,2,3$.
+
+\section{Verification}
+The program in the appendix computes $\ell(k)$ for all $k\le340000$ in two ways. The first applies the recursion above with integer square roots. The second fills a table in increasing order of $k$, tracks $\floor{\sqrt k}$ incrementally without any square root, and sets $\ell(k)=\ell(k-s^2)$. The two agree for every $k$, and both reproduce the $56$ terms listed in the entry. The program also checks the reduction table above with the full digit expansion, as in the entry's Mathematica program. All arithmetic is exact. Among the first $65602$ gaps the set of values is exactly $\{4,\dots,11,13\}$, so $n=65603$ is the first failure.
+
+\section{Remarks}
+The entry says that the gap $12$ was excluded for $1\le n\le300000$. Read literally, this contradicts the theorem, since $65603<300000$. The statement is consistent with our computation if the search covered the integers $k\le300000$ rather than the indices $n$: the first gap of $12$ begins at $k=336391$, just beyond that range.
+
+A separate C program, run for all $k\le4\cdot10^8$, finds that the gap $12$ occurs $84$ times in that range, and that the gaps $14$ and $16$ each occur once, at $a(361753)=1830598$ and $a(362286)=1833303$. Within this range the gaps observed are $\{4,\dots,14\}\cup\{16\}$. These later values were found by one method only, and we do not claim that the set of gaps is finite.

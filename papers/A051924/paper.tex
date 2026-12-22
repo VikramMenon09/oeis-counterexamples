@@ -1,0 +1,97 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[A composite solution in A051924]{The congruence $\binom{2n}{n}-\binom{2n-2}{n-1}\equiv n+2\pmod{n^2}$ holds for the composite $n=16843^2$}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11B65, 11A07, 11Y11}
+\keywords{central binomial coefficient, Catalan numbers, Wolstenholme prime, Babbage congruence, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)=\binom{2n}{n}-\binom{2n-2}{n-1}$. Detlefs conjectured in OEIS A051924 that $a(n)\bmod n^2=n+2$ if and only if $n$ is an odd prime. We show that for odd $n$ the congruence is equivalent to $\binom{2n-1}{n-1}\equiv1\pmod{n^2}$, and that it holds for $n=p^2$ whenever $p$ is a Wolstenholme prime. In particular $a(283686649)\equiv283686651\pmod{283686649^2}$, although $283686649=16843^2$; we confirm this by a direct computation as well.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Sequence \oeis{A051924} \cite{oeis} is
+\[ a(n)=\binom{2n}{n}-\binom{2n-2}{n-1}=(3n-2)\,C_{n-1}\qquad(n\ge1), \]
+where $C_k$ is the $k$th Catalan number: $1,4,14,50,182,672,2508,\dots$ In a comment dated February 19, 2013, Gary Detlefs wrote:
+\begin{quote}
+``Conjecture: a(n) mod n\^{}2 = n+2 iff n is an odd prime.''
+\end{quote}
+\begin{conjecture}
+For $n\ge1$, $a(n)\bmod n^2=n+2$ if and only if $n$ is an odd prime.
+\end{conjecture}
+The ``if'' direction is a form of Wolstenholme's theorem, as Lemma~\ref{lem:equiv} shows. We prove that the ``only if'' direction fails at $n=16843^2=283686649$.
+
+\section{The counterexample}
+Write $W(n)=\binom{2n-1}{n-1}$, so that $\binom{2n}{n}=2W(n)$.
+
+\begin{lemma}\label{lem:equiv}
+For odd $n\ge3$, $a(n)\equiv n+2\pmod{n^2}$ if and only if $W(n)\equiv1\pmod{n^2}$.
+\end{lemma}
+\begin{proof}
+From $\binom{2n-2}{n-1}=\binom{2n}{n}\cdot\frac{n^2}{2n(2n-1)}=\frac{n\,W(n)}{2n-1}$ we get $(2n-1)\,a(n)=W(n)\bigl(2(2n-1)-n\bigr)=(3n-2)\,W(n)$. Also $(2n-1)(n+2)=2n^2+3n-2\equiv3n-2\pmod{n^2}$. Since $2n-1$ is invertible modulo $n^2$,
+\[ a(n)\equiv n+2 \iff (3n-2)W(n)\equiv 3n-2 \iff (3n-2)\bigl(W(n)-1\bigr)\equiv0\pmod{n^2}. \]
+Finally $\gcd(3n-2,n)=\gcd(2,n)=1$ for odd $n$.
+\end{proof}
+For an odd prime $p$, $W(p)\equiv1\pmod{p^2}$: for $p=3$, $W(3)=10$, and for $p\ge5$ this follows from Wolstenholme's congruence $W(p)\equiv1\pmod{p^3}$. Since $n+2<n^2$, this gives the ``if'' direction. For odd $n$, the ``only if'' direction says that no odd composite $n$ satisfies $W(n)\equiv1\pmod{n^2}$. Composite numbers with this property are listed in \oeis{A267824} \cite{a267824}, whose first listed term is $283686649$. We give a self-contained proof that this number works.
+
+\begin{lemma}\label{lem:lift}
+For every odd prime $p$, $\binom{2p^2}{p^2}\equiv\binom{2p}{p}\pmod{p^4}$.
+\end{lemma}
+\begin{proof}
+We have $\binom{2p^2}{p^2}=\prod_{k=1}^{p^2}\frac{p^2+k}{k}$. The factors with $k=pj$, $1\le j\le p$, contribute $\prod_{j=1}^{p}\frac{p+j}{j}=\binom{2p}{p}$. The remaining factors give $\prod(1+p^2/k)$ over the set $U$ of $k\le p^2$ prime to $p$. All $1/k$ are $p$-adic integers, so this product equals $1+p^2S+p^4T$ with $S=\sum_{k\in U}1/k$ and $T$ a $p$-adic integer. The map $k\mapsto p^2-k$ is a fixed-point-free involution of $U$ (as $p^2$ is odd), and
+\[ \frac1k+\frac1{p^2-k}=\frac{p^2}{k(p^2-k)}, \]
+so $p^2$ divides $S$ $p$-adically. Hence $\prod_{k\in U}(1+p^2/k)\equiv1\pmod{p^4}$. Both binomial coefficients are integers, so the congruence holds in $\Z$.
+\end{proof}
+
+\begin{theorem}
+Let $p=16843$ and $n=p^2=283686649$. Then $a(n)\bmod n^2=n+2=283686651$, but $n$ is composite. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+A direct computation with exact integers gives $W(p)=\binom{33685}{16842}\equiv1\pmod{p^4}$; that is, $16843$ is a Wolstenholme prime (\oeis{A088164}). By Lemma~\ref{lem:lift},
+\[ W(n)=\tfrac12\binom{2p^2}{p^2}\equiv\tfrac12\binom{2p}{p}=W(p)\equiv1\pmod{p^4}, \]
+where halving is allowed because $p$ is odd. Since $p^4=n^2$ and $n$ is odd, Lemma~\ref{lem:equiv} gives $a(n)\equiv n+2\pmod{n^2}$, and $0<n+2<n^2$.
+\end{proof}
+The same argument applies to the second known Wolstenholme prime $2124679$: we checked $W(2124679)\equiv1\pmod{2124679^4}$, so $n=2124679^2=4514260853041$ is a second counterexample. This is the second listed term of \oeis{A267824}.
+
+\section{Verification}
+\emph{Method 1 (the proof).} Lemmas~\ref{lem:equiv} and~\ref{lem:lift} reduce the claim to $W(16843)\equiv1\pmod{16843^4}$, a computation with a $10138$-digit integer.
+
+\emph{Method 2 (direct).} We computed $\binom{2n}{n}\bmod n^2$ for $n=283686649$ from the definition, without using either lemma. We multiplied the $p$-free parts of $n+1,\dots,2n$ and of $1,\dots,n$ modulo $p^4$, checked that the removed powers of $p$ cancel, and divided. This was done twice, by independent code. A C program with $128$-bit integers took $7$ seconds. The vectorized program in the appendix holds each residue as two $29$-bit digits and took $12$ seconds. Both give $\binom{2n}{n}\equiv2\pmod{n^2}$. Then $\binom{2n-2}{n-1}=\binom{2n}{n}\,n/\bigl(2(2n-1)\bigr)$ gives $a(n)\equiv283686651=n+2\pmod{n^2}$.
+
+The program also reproduces the $26$ listed terms and confirms the conjecture for all $n\le3000$; a separate run confirms it for all $n\le30000$. We do not claim that $283686649$ is the least counterexample. By Lemma~\ref{lem:equiv}, any smaller odd one would be a smaller term of \oeis{A267824}, and even $n$ would need a separate search.
+
+\section{Remarks}
+Lemma~\ref{lem:equiv} shows that Detlefs' congruence is Babbage's congruence $W(n)\equiv1\pmod{n^2}$ in disguise, and Lemma~\ref{lem:lift} shows that it holds for $p^2$ whenever $p$ is a Wolstenholme prime. Only two Wolstenholme primes are known, and the smaller already gives $n\approx2.8\cdot10^8$, far beyond any range explored term by term. The entry \oeis{A267824} attributes the fact that squares of Wolstenholme primes satisfy Babbage's congruence to McIntosh. What survives of the conjecture is the ``if'' direction for odd primes, and the ``only if'' direction for odd $n$ that are not divisible by the square of a Wolstenholme prime, as far as anyone has checked.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} B. E. Williams, Sequence A051924: $a(n)=\binom{2n}{n}-\binom{2n-2}{n-1}$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A051924}.
+\bibitem{a267824} J. Sondow, Sequence A267824: Composite numbers $n$ such that $\binom{2n-1}{n-1}\equiv1\pmod{n^2}$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A267824}.
+\end{thebibliography}
+\end{document}

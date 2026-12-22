@@ -1,0 +1,28 @@
+{
+ "id": "A001566",
+ "title": "The numbers $(L(2^{n+1})-7)/40$ are not all squarefree",
+ "short_title": "Non-squarefree values from A001566",
+ "msc": "11B39, 11A51, 11Y55",
+ "keywords": "Lucas numbers, squarefree, iterated quadratic map, counterexample",
+ "abstract": "The sequence $a(0)=3$, $a(n)=a(n-1)^2-2$ consists of the Lucas numbers $L(2^{n+1})$, and for $n\\ge1$ every term has the form $40c_n+7$. McGarvey conjectured in the OEIS that every $c_n$ is squarefree. We show that $19^2$ divides $c_{10}$, a number of $427$ digits, and that in fact $19^2\\mid c_n$ for every $n\\equiv1\\pmod 9$ with $n\\ge10$, and $5^2\\mid c_n$ for every $n\\equiv1\\pmod{10}$ with $n\\ge11$.",
+ "refs": [
+  [
+   "oeis",
+   "N. J. A. Sloane, Sequence A001566: $a(0)=3$; thereafter, $a(n)=a(n-1)^2-2$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A001566}."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Starting with 7, the terms end with 7,47,07,47,07,..., of the form 8a+7 where a = 0,1,55,121771,... Conjecture: Every a is squarefree, every other a is divisible by 55, the a's are a subset of A046194, the heptagonal triangular numbers (the first, 2nd, 3rd, 6th, 11th, ?, ... terms).",
+ "proposer": "Gerald McGarvey",
+ "year": 2004,
+ "conjecture_tex": "For every $n\\ge2$ the number $c_n=(L(2^{n+1})-7)/40$ is squarefree, where $L(2^{n+1})$ is the term $a(n)$.",
+ "counterexample_tex": "The $427$-digit number $c_{10}$ is divisible by $19^2$ (but not $19^3$), and $c_{11}$ is divisible by $5^2$.",
+ "summary": "The numbers 3, 7, 47, 2207, ... obtained by repeatedly squaring and subtracting 2 all have the form 40c+7, and it was conjectured that c is never divisible by a square. The tenth such c, a 427-digit number, is divisible by 19 squared, and infinitely many later ones are too.",
+ "verify_seconds": 3,
+ "listed_terms": 8,
+ "first_failure": "n = 10 (19^2 | c_10); smaller n not excluded, but no p < 10^6 has p^2 | c_n for 2 <= n <= 9",
+ "oeis": "A001566",
+ "listed_n": 7,
+ "fail_n": 10,
+ "fail_label": null
+}

@@ -1,0 +1,28 @@
+{
+ "id": "A087372",
+ "title": "The least $k$ with $3^k+2n$ prime is unbounded",
+ "short_title": "The least $k$ with $3^k+2n$ prime",
+ "msc": "11A41, 11N13, 11A07",
+ "keywords": "primes, powers of three, Dirichlet theorem, Chinese remainder theorem, counterexample",
+ "abstract": "Let $a(n)$ be the least $k\\ge1$ such that $3^k+2n$ is prime, or $0$ if there is none. Murthy conjectured in the OEIS that $a$ is bounded. We prove that every integer greater than $1$ is a value of $a$ infinitely often, so $a$ is unbounded, and we give explicit examples such as $a(15983)=44$.",
+ "refs": [
+  [
+   "oeis",
+   "A. Murthy, Sequence A087372: Smallest $k$ such that $3^k+2n$ is a prime, or $0$ if no such $k$ exists, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A087372}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: There exists a finite M such that a(n) < M for all n.",
+ "proposer": "Amarnath Murthy",
+ "year": 2003,
+ "conjecture_tex": "There is a finite $M$ such that the least $k$ making $3^k+2n$ prime (or $0$ if none exists) is less than $M$ for every $n$.",
+ "counterexample_tex": "For every $K\\ge1$ infinitely many $n$ have $a(n)=K+1$, so no bound exists.",
+ "summary": "Adding a power of 3 to an even number was thought to reach a prime within some fixed number of steps, whenever it does at all. In fact the wait can be made as long as you like.",
+ "verify_seconds": 0.5,
+ "listed_terms": 105,
+ "first_failure": "structural: a is unbounded; e.g. a(15983) = 44",
+ "oeis": "A087372",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "no bound exists"
+}

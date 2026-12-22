@@ -1,0 +1,32 @@
+{
+ "id": "A090893",
+ "title": "The solutions of a floor equation with ratio sqrt 3 do not stay within bounded distance of 3n",
+ "short_title": "A floor equation with ratio sqrt 3",
+ "msc": "11K38 (primary); 11J71, 11B83 (secondary)",
+ "keywords": "Beatty sequences, bounded remainder sets, discrepancy, Kesten's theorem",
+ "abstract": "Let $a(n)$ be the $n$-th integer $x\\ge0$ with $\\lfloor x\\sqrt3\\lfloor x/\\sqrt3\\rfloor\\rfloor=\\lfloor (x/\\sqrt3)\\lfloor x\\sqrt3\\rfloor\\rfloor$ (OEIS A090893). Cloitre conjectured in 2004 that $a(n)=3n+O(1)$. We show that for $x\\ge2$ the equation holds exactly when $3$ divides $\\lfloor x\\sqrt3\\rfloor$, so that the terms are governed by the visits of $x/\\sqrt3$ modulo $1$ to the interval $[0,1/3)$. Kesten's theorem on bounded remainder intervals then shows that $a(n)-3n$ is unbounded. The error grows only logarithmically: it stays above $-28$ for all terms below $10^9$, but it equals $-104$ at an explicit index with $58$ digits.",
+ "refs": [
+  [
+   "oeis90893",
+   "B.~Cloitre, \\emph{Solutions x to equation floor(x*r*floor(x/r)) = floor(x/r*floor(x*r)) when r=sqrt(3)}, The On-Line Encyclopedia of Integer Sequences, entry A090893 (2004)."
+  ],
+  [
+   "kesten66",
+   "H.~Kesten, \\emph{On a conjecture of Erd\\H{o}s and Sz\\\"usz related to uniform distribution mod 1}, Acta Arith. 12 (1966), 193--212."
+  ]
+ ],
+ "area": "Floor and Beatty sequences",
+ "conjecture_verbatim": "It seems that a(n) = 3*n + o(n); conjecture : a(n) = 3*n + O(1).",
+ "proposer": "Benoit Cloitre",
+ "year": 2004,
+ "conjecture_tex": "If $a(n)$ is the $n$th solution $x$ of $\\lfloor xr\\lfloor x/r\\rfloor\\rfloor=\\lfloor (x/r)\\lfloor xr\\rfloor\\rfloor$ with $r=\\sqrt3$, then $a(n)=3n+O(1)$.",
+ "counterexample_tex": "The difference $a(n)-3n$ is unbounded by Kesten's theorem, and at an explicit $58$-digit index it equals $-104$.",
+ "summary": "The numbers x that solve this floor equation turn out to be those for which x divided by the square root of 3 has fractional part below one third. About one number in three qualifies, but a classical theorem of Kesten says the count cannot stay within a fixed distance of one third of the range, so the n-th solution drifts arbitrarily far from 3n, though only logarithmically slowly.",
+ "verify_seconds": 1,
+ "listed_terms": "n = 0..61 (b-file to n = 5000)",
+ "first_failure": "No finite failure exists for an O(1) claim; a(n)-3n reaches -14 at n = 3981, -27 at n = 322454393, and -104 at a 58-digit n",
+ "oeis": "A090893",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "error is unbounded"
+}

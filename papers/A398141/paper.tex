@@ -1,0 +1,93 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Record lows of $(\sin k)^k$]{Record lows of $(\sin k)^k$ are not always convergents, semiconvergents or $p+2r$: a counterexample to a conjecture of Bhatt}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11J70, 11A55, 11Y65}
+\keywords{continued fractions, Pi, record values, semiconvergents, counterexample}
+\begin{document}
+\begin{abstract}
+Bhatt conjectured in the OEIS that every positive integer $k$ at which $(\sin k)^k$ reaches a new record low is the numerator of a convergent or semiconvergent of $\pi/2$, or has the form $p+2r$ for consecutive convergents $p/q$, $r/s$. We determine all record lows up to $2\cdot10^{17}$ by a complete lattice search with interval arithmetic. The 20th record, $k=54571758838729449$, equals $3p$ for the convergent $p/q=18190586279576483/11580486896536829$ and is of none of the conjectured forms.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Sequence \oeis{A398141}, contributed by Jwalin Bhatt on August 25, 2026, lists the integers $k\ge0$ at which $(\sin k)^k$ is smaller than at every earlier $k$ (with $(\sin 0)^0=1$). It begins
+\begin{gather*}0,\ 1,\ 2,\ 3,\ 5,\ 11,\ 156167,\ 364863,\ 1406923,\ 3699739,\\ 5992555,\ 122925461,\ 3083975227,\ 2685575996367,\end{gather*}
+which are all the terms the entry lists. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: every term after 0 is either the numerator of a convergent (A096456) or semiconvergent of Pi/2, or else p + 2p', where p/q and p'/q' are consecutive convergents of Pi/2.''
+\end{quote}
+\begin{conjecture}
+Every term $k>0$ of \textup{\oeis{A398141}} is the numerator of a convergent or semiconvergent of $\pi/2$, or equals $p+2r$ where $p/q$ and $r/s$ are consecutive convergents of $\pi/2$.
+\end{conjecture}
+\noindent The idea behind it is sound. Write $\alpha=\pi/2$ and, for $k\ge1$, let $m$ be the integer nearest to $k/\alpha$ and $d=k-m\alpha$. If $k$ is odd and $m\equiv3\pmod 4$, then $\sin k=-\cos d$ and
+\begin{equation}\label{eq:F}
+(\sin k)^k=-e^{-F(k)},\qquad F(k)=-k\log\cos d\ \ge\ k d^2/2 .
+\end{equation}
+In every other case $(\sin k)^k\ge0$ or $|\sin k|$ is far from $1$. Since $(\sin 11)^{11}<-0.9998$, every later record low has this form, and a new record means a new minimum of $F$. So the records come from very good rational approximations $k/m$ of $\alpha$ with the right parities, and those are built from convergents. The conjecture lists three ways to build them. A fourth one occurs.
+
+\section{The counterexample}
+The continued fraction of $\pi/2$ is $[1;1,1,3,31,1,145,1,4,2,8,\dots]$. Four consecutive convergents are
+\begin{align*}
+r/s&=12055686754159438/7674888557167847,\\
+p/q&=18190586279576483/11580486896536829,\\
+u/v&=48436859313312404/30835862350241505,\\
+w/z&=66627445592888887/42416349246778334,
+\end{align*}
+and the next partial quotients are $2,1,2$.
+\begin{theorem}\label{thm:main}
+The terms of \textup{\oeis{A398141}} after the listed ones are, in order,
+\begin{gather*}56439202609989,\ 74357078147863,\ 5492562635393089,\ 6349011822091697,\\ 42301959787895359,\ 54571758838729449,\ 115064304906201291,\end{gather*}
+and there are no others below $2\cdot10^{17}$. The term $a(20)=54571758838729449$ equals $3p$ and is not of any form allowed by the conjecture. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+\emph{Why $3p$ works.} Here $q\equiv1\pmod4$, so $p\approx q\alpha$ gives $\sin p\approx+1$: the integer $p$ is a record of $|(\sin k)^k|$ (it is in \oeis{A382815}~\cite{a382815}), but $(\sin p)^p$ is positive. Tripling gives $k=3p$, odd, with $m=3q\equiv3\pmod4$ and
+\[ d=3p-3q\alpha\approx-7.6561\cdot10^{-17},\qquad F(k)\approx1.59938\cdot10^{-16}.\]
+The previous record, $k=42301959787895359=p+2r$, has $F\approx2.71787\cdot10^{-16}$. So $(\sin k)^k=-e^{-F(k)}$ is a new record low, provided no integer in between does better. That is the content of the complete search below.
+
+\emph{Completeness.} Let $F_r$ be the current record of $F$. By \eqref{eq:F}, any $k\ge j$ that beats it satisfies $|k-m\alpha|<\delta:=\sqrt{2F_r/j}$. For $k$ in a dyadic block $[j,2j)$ we enumerate all such pairs $(m,k)$ exactly. If $Q_n\le1/\delta<Q_{n+1}$ for consecutive convergents $P_n/Q_n$, $P_{n+1}/Q_{n+1}$, then every integer pair is $(m,k)=x(Q_n,P_n)+y(Q_{n+1},P_{n+1})$ with $x,y\in\Z$ (the determinant is $\pm1$). Writing $\varepsilon_i=P_i-Q_i\alpha$, the conditions $0<m\le M$ and $|k-m\alpha|<\delta$ give $|y|\le M|\varepsilon_n|+\delta Q_n$ and confine $x$ to an interval of length $2\delta/|\varepsilon_n|$. This leaves finitely many pairs. Across all blocks from $k=12$ to $2\cdot10^{17}$ only $142$ pairs remain, and $F$ is evaluated at each of them in interval arithmetic. Every comparison between two values of $F$ is certified by disjoint intervals. For $k\le11$ the values $(\sin k)^k$ are far apart and are compared directly.
+
+\emph{Not of the conjectured forms.} The convergents and semiconvergents $r/s$ of $\alpha$ are reduced fractions with $|r-s\alpha|<1$. If $k$ were such a numerator, then $|k/\alpha-s|<1/\alpha<1$ together with $|k/\alpha-m|<10^{-16}$ would force $s=m$. But $\gcd(k,m)=\gcd(3p,3q)=3$, so $k/m$ is not reduced. Finally, all numbers of the form $p_n+2p_{n-1}$ or $p_{n-1}+2p_n$ for consecutive convergents were listed. Those between $4\cdot10^{16}$ and $1.2\cdot10^{17}$ are
+\[42301959787895359,\ 48436859313312404,\ 84818031872465370,\ 115064304906201291,\]
+and $k$ is not among them.
+\end{proof}
+The four terms after the data and before $a(20)$ do follow the conjecture. $a(15)$, $a(16)$ and $a(17)$ are numerators of semiconvergents (with $a(16)$ also a convergent), and $a(18)$ and $a(19)$ have the form $p+2r$. The term after the counterexample, $a(21)=u+w=p+2u$, is again of an allowed form.
+
+\section{Verification}
+\emph{Method A} is the complete lattice search of the proof. It recovers all fourteen listed terms and returns the seven new records stated in Theorem~\ref{thm:main}. \emph{Method B} uses no strip bound. It tests the structured candidates $iP_n+jP_{n-1}$ with $0\le i\le7$, $|j|\le6$ and $P_n$ running over the first forty convergent numerators. These include all convergents, semiconvergents with small multipliers, and the forms $p+2r$ and $3p$. It finds the same record list from $156167$ to $2\cdot10^{17}$. Method B on its own does not prove completeness, but it is an independent check of Method A's evaluation and ordering. All values of $F$ are computed with \texttt{mpmath} interval arithmetic at 60 digits, where $\pi$ is itself an interval. The program in the appendix runs in under one second. The counterexample is minimal: $a(15),\dots,a(19)$ are of the conjectured forms.
+
+\section{Remarks}
+The record \emph{highs} of $(\sin k)^k$ show the same mechanism. In \oeis{A383540}~\cite{a383540} the author's own conjecture includes the case $3p$ for a convergent $p/q$ with $q\equiv3\pmod4$ (for instance $33=3\cdot11$ from $11/7$), and the cosine analogue \oeis{A383541} includes $2p$. For record lows the mirror case is $3p$ with $p$ odd and $q\equiv1\pmod4$. It is needed when $p/q$ is an exceptionally good approximation whose sign is wrong: $3p$ triples $|d|$, so $F$ grows by a factor of $27$, and this still beats every nearby approximation with the right sign. For $p/q$ above, the next partial quotients are small ($2,1,2$), and the nearest competitor $p+2r$ has $F$ about $1.7$ times larger. We expect such cases to keep recurring, together with other small multiples, but we checked only the range $k<2\cdot10^{17}$.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Bhatt, Sequence A398141: Numbers $k$ such that $(\sin k)^k$ sets a new record low, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A398141}.
+\bibitem{a383540} J. Bhatt, Sequence A383540: Positive numbers $k$ such that $(\sin k)^k$ sets a new record, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A383540}.
+\bibitem{a382815} J. Bhatt, Sequence A382815: Positive numbers $k$ such that $|(\sin k)^k|$ sets a new record, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A382815}.
+\end{thebibliography}
+\end{document}

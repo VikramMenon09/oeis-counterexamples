@@ -1,0 +1,32 @@
+{
+ "id": "A114111",
+ "title": "Record positions in a divisor-count permutation of the integers do not follow the conjectured recurrence",
+ "short_title": "Records in a divisor-count permutation",
+ "msc": "11A25, 11B83, 11B37",
+ "keywords": "number of divisors, greedy permutation, records, linear recurrence",
+ "abstract": "Let $b(1)=1$ and let $b(n)$ be the least unused positive integer whose number of divisors differs by exactly $1$ from that of $b(n-1)$. Wu conjectured in the OEIS that the positions $a(n)$ of the records of $b$ satisfy $a(n)=2a(n-1)-a(n-2)$ for $n>23$, so that from $9687$ on every second term is a record. We show that this holds up to the record $b(13283)=29^6$ and then fails: the next record is at $13299$, not at $13285$.",
+ "refs": [
+  [
+   "oeis",
+   "K. Brockhaus, Sequence A114111: Where records occur in A111390, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A114111}."
+  ],
+  [
+   "perm",
+   "L. Quet, Sequence A111390, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A111390}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjectures from Chai Wah Wu, Jul 27 2022: a(n) = 2*a(n-1) - a(n-2) for n > 23. G.f.: x*(-9608*x^22 + 9608*x^21 - 24*x^16 + 24*x^15 - 8*x^9 + 4*x^8 + 4*x^7 - 2*x^6 + 2*x^5 + x^3 + 1)/(x - 1)^2.",
+ "proposer": "Chai Wah Wu",
+ "year": 2022,
+ "conjecture_tex": "Let $b(1)=1$ and let $b(n)$ be the least unused integer whose number of divisors differs by $1$ from that of $b(n-1)$. If $a(n)$ is the position of the $n$-th record of $b$, then $a(n)=2a(n-1)-a(n-2)$ for all $n>23$.",
+ "counterexample_tex": "At $n=1821$ the recurrence predicts $a(1821)=13285$, but $b(13285)=113^4$ is smaller than $b(13283)=29^6$, and in fact $a(1821)=13299$.",
+ "summary": "A greedy rule arranges the whole numbers so that neighbours have divisor counts differing by one. For 1799 records in a row a new largest number appears at every second place, and it was conjectured that this goes on forever. It stops when the rule picks 29 to the 6th power, because the divisor counts then drop and smaller numbers come up again.",
+ "verify_seconds": 1.6,
+ "listed_terms": 51,
+ "first_failure": "n = 1821 (offset 1): a(1821) = 13299, predicted 13285",
+ "oeis": "A114111",
+ "listed_n": 51,
+ "fail_n": 1821,
+ "fail_label": null
+}

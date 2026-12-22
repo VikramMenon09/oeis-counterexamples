@@ -1,0 +1,94 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Divisor-power congruences fail at 690]{Three congruences for $\sigma_k(m)$ on A196226 fail at $m=690$}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A25, 11Y55}
+\keywords{sum of divisors, divisor functions, congruences, counterexample}
+\begin{document}
+\begin{abstract}
+Sequence A196226 lists the even $m$ with $\sigma(m)\equiv3+m/2\pmod m$. Layman conjectured in the OEIS that every term $m$ beyond a small bound also satisfies $\sigma_2(m)\equiv5+m/2$, $\sigma_3(m)\equiv9+m/2$ and $\sigma_4(m)\equiv17+m/2\pmod m$. We prove that all three congruences hold for the terms of the form $2p$, and that all three fail for the term $m=690=2\cdot3\cdot5\cdot23$, which is the smallest counterexample to each of them.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For $k\ge1$ let $\sigma_k(m)=\sum_{d\mid m}d^k$ and $\sigma=\sigma_1$. Sequence \oeis{A196226} \cite{oeis}, contributed by J.~W. Layman in September 2011, lists the $m$ with
+\[ \sigma(m)\equiv3+\tfrac m2\pmod m, \]
+that is, the $m$ for which the residue of $\sigma(m)$ modulo $m$ is $3+m/2$. Such $m$ are even, and the sequence begins
+\[ 8,\ 10,\ 14,\ 22,\ 26,\ 34,\ 38,\ 46,\ 58,\ 62,\ \dots,\ 514 \]
+($54$ terms are listed). The entry contains the comment
+\begin{quote}
+``Conjectures. (1) If m>=14 is a term of this sequence, then sigma(2,m) is congruent to 5 + m/2 modulo m; (2) If m>=22 is a term of this sequence, then sigma(3,m) is congruent to 9 + m/2 modulo m; If m>=38 is a term of this sequence, then sigma(4,m) is congruent to 17 + m/2 modulo m.''
+\end{quote}
+together with the remark that similar congruences $\sigma_k(m)\equiv2^k+1+m/2$ can be conjectured for every $k$ and all sufficiently large terms.
+\begin{conjecture}
+Let $m$ be a term of A196226. Then $\sigma_k(m)\equiv2^k+1+\frac m2\pmod m$ for $k=2$ if $m\ge14$, for $k=3$ if $m\ge22$, and for $k=4$ if $m\ge38$.
+\end{conjecture}
+Later comments by R.~J. Mathar observe that the numbers $2p$ with $p>3$ prime are terms (2011) and that the terms which are not of this form are $8,690,12978,176946,\dots$ (2023). The entry does not discuss the conjectures at these terms.
+
+\section{The counterexample}
+We first explain why the conjectures look true.
+\begin{lemma}\label{semi}
+Let $p>3$ be prime, $m=2p$ and $k\ge1$. Then $m$ is a term and $\sigma_k(m)\equiv2^k+1+\frac m2\pmod m$.
+\end{lemma}
+\begin{proof}
+Since $p$ is odd, $p^k-p=p(p^{k-1}-1)$ is divisible by $2p$, so $p^k\equiv p\pmod{2p}$. Also $2^kp\equiv0\pmod{2p}$. Hence
+\[ \sigma_k(2p)=(1+2^k)(1+p^k)\equiv(1+2^k)(1+p)\equiv1+2^k+p\pmod{2p}. \]
+With $k=1$ this gives $\sigma(2p)\equiv3+p$, and $0\le3+p<2p$, so $2p$ is a term; for general $k$ it is the claimed congruence.
+\end{proof}
+Every listed term except $8$ is of the form $2p$, so the lemma covers all the evidence. The next term not of this form is decisive.
+\begin{theorem}\label{main}
+$m=690=2\cdot3\cdot5\cdot23$ is a term of A196226, and
+\[ \sigma_2(690)\equiv380,\qquad\sigma_3(690)\equiv426,\qquad\sigma_4(690)\equiv668\pmod{690}, \]
+whereas the conjecture predicts $350$, $354$ and $362$. So all three conjectures are false, and $690$ is the smallest counterexample to each of them.
+\end{theorem}
+\begin{proof}
+By multiplicativity,
+\begin{align*}
+\sigma(690)&=3\cdot4\cdot6\cdot24=1728=2\cdot690+348,\\
+\sigma_2(690)&=5\cdot10\cdot26\cdot530=689000=998\cdot690+380,\\
+\sigma_3(690)&=9\cdot28\cdot126\cdot12168=386358336=559939\cdot690+426,\\
+\sigma_4(690)&=17\cdot82\cdot626\cdot279842=244202442248=353916582\cdot690+668.
+\end{align*}
+Since $348=3+345$, $690$ is a term. The predicted residues are $5+345=350$, $9+345=354$ and $17+345=362$, which differ from $380$, $426$, $668$.
+
+For minimality: the terms below $690$ are the $67$ terms $8,10,14,\dots,674$, and each of them except $8$ is of the form $2p$ with $p>3$ prime (checked by the program in the appendix). By Lemma~\ref{semi} they satisfy all three congruences, and $8$ lies below every threshold. Hence $690$, the $68$th term, is the first counterexample.
+\end{proof}
+
+\section{Verification}
+The program in the appendix computes the terms up to $2000$ by summing all divisors directly, checks that they begin with the $54$ listed terms, and checks that the multiplicative formula for $\sigma$ agrees on all of them. For $m=690$ it evaluates $\sigma_2,\sigma_3,\sigma_4$ in two independent ways, by the product formula over the factorisation and by adding $d^k$ over all divisors $d$, and compares the residues with the predictions. It also confirms that every term $14\le m<690$ is twice a prime and satisfies the three congruences directly. All arithmetic is in integers; the run takes about two seconds.
+
+Up to $m\le2\cdot10^6$ we found $78500$ terms, and the three conjectures fail at exactly the three terms $690$, $12978=2\cdot3^2\cdot7\cdot103$ and $176946=2\cdot3\cdot7\cdot11\cdot383$, which are the non-semiprime terms in that range apart from $8$. The entry does not mention a disproof.
+
+\section{Remarks}
+Lemma~\ref{semi} shows that the conjectured congruences are really a statement about the numbers $2p$, which make up almost all small terms. The few other terms, such as $690$, satisfy $\sigma(m)\equiv3+m/2$ by a coincidence that does not propagate to higher divisor powers, so the congruences for $\sigma_k$ with $k\ge2$ should be expected to fail at them. A correct weaker form is: \emph{every term of the form $2p$ satisfies $\sigma_k(m)\equiv2^k+1+m/2\pmod m$ for all $k\ge1$}, which is Lemma~\ref{semi}.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. W. Layman, Sequence A196226: $m$ such that A054024$(m)$ (sum of divisors of $m$ reduced modulo $m$) is $3+m/2$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A196226}.
+\end{thebibliography}
+\end{document}

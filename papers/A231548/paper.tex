@@ -1,0 +1,86 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Antisigma over a step of three]{The sum of non-divisors can decrease over a step of three}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A25, 11Y70}
+\keywords{sum of divisors, antisigma, abundancy, counterexample}
+\begin{document}
+\begin{abstract}
+Let $\operatorname{antisigma}(n)$ be the sum of the integers in $[1,n]$ that do not divide $n$. In the OEIS entry A231548, Krizek conjectured that $\operatorname{antisigma}(n)\ge\operatorname{antisigma}(n-3)$ for all $n$. We show that $n=332640=2^5\cdot3^3\cdot5\cdot7\cdot11$ is a counterexample, and that it is the smallest one; it is also the least integer whose abundancy exceeds $13/3$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For a positive integer $n$ let $\sigma(n)$ be the sum of the divisors of $n$, and let
+\[ \operatorname{antisigma}(n)=\sum_{\substack{1\le k\le n\\ k\nmid n}}k=\frac{n(n+1)}{2}-\sigma(n) \]
+be the sum of the non-divisors of $n$ in $[1,n]$ (sequence \oeis{A024816}). Sequence \oeis{A231548}, contributed by Jaroslav Krizek on November 12, 2013, lists the $n$ with $\operatorname{antisigma}(n)<\operatorname{antisigma}(n-2)$; its first term is $1680$, and the companion sequence \oeis{A213547} does the same for the shift $1$. The entry \cite{oeis} contains the comment
+\begin{quote}
+``Conjecture: there are no numbers n such that antisigma(n) $<$ antisigma(n-3).''
+\end{quote}
+The author's b-file lists all terms of \oeis{A231548} below $10^5$, so the shift-$3$ question had presumably been examined in that range.
+\begin{conjecture}
+For every $n\ge4$, $\operatorname{antisigma}(n)\ge\operatorname{antisigma}(n-3)$.
+\end{conjecture}
+Since $\frac{n(n+1)}{2}-\frac{(n-3)(n-2)}{2}=3n-3$, the inequality $\operatorname{antisigma}(n)<\operatorname{antisigma}(n-3)$ is equivalent to
+\begin{equation}\label{eq:cond}
+\sigma(n)-\sigma(n-3)>3n-3 .
+\end{equation}
+Because $\sigma(n)/n$ is unbounded, there is no reason for \eqref{eq:cond} to fail forever; the only question is how far one has to look.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+For $n=332640$ we have $\operatorname{antisigma}(n)<\operatorname{antisigma}(n-3)$, so the conjecture is false. Moreover $332640$ is the least such $n$.
+\end{theorem}
+\begin{proof}
+We have
+\[ 332640=2^5\cdot3^3\cdot5\cdot7\cdot11,\qquad 332637=3\cdot110879, \]
+where $110879$ is prime (it has no prime factor up to $\lfloor\sqrt{110879}\rfloor=332$). Hence
+\begin{align*}
+\sigma(332640)&=63\cdot40\cdot6\cdot8\cdot12=1451520,\\
+\sigma(332637)&=4\cdot110880=443520,
+\end{align*}
+and $\sigma(332640)-\sigma(332637)=1008000$, while $3n-3=997917$. So \eqref{eq:cond} holds with a margin of $10083$. Explicitly,
+\[ \operatorname{antisigma}(332640)=55323399600<55323409683=\operatorname{antisigma}(332637). \]
+Minimality is a finite computation: $\sigma(m)$ was computed for all $m\le332640$ and \eqref{eq:cond} fails for every $4\le n<332640$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix uses two independent methods. First, it computes $\sigma(m)$ for all $m\le332640$ by a divisor-sum sieve, reproduces all $39$ listed terms of \oeis{A231548} (the shift-$2$ sequence) from the definition, and confirms that $n=332640$ is the only $n\le332640$ with $\operatorname{antisigma}(n)<\operatorname{antisigma}(n-3)$. Second, it factors $332640$ and $332637$ by trial division, recomputes both values of $\sigma$ from the factorizations, and recomputes both antisigma values by summing the non-divisors one by one. All arithmetic is exact integer arithmetic; the program runs in under a second. The minimality was also confirmed by a separate vectorised sieve.
+
+\section{Remarks}
+The size of the first counterexample has a simple explanation. If $3\mid n$ then $3\mid n-3$, so $\sigma(n-3)\ge(n-3)+\frac{n-3}{3}+1$, and \eqref{eq:cond} forces
+\[ \frac{\sigma(n)}{n}>\frac{13}{3}-\frac{6}{n}. \]
+If $3\nmid n$, \eqref{eq:cond} still forces $\sigma(n)>4n-5$, and an integer not divisible by $3$ needs to be very large before its abundancy $\sigma(n)/n$ approaches $4$ (there is no such $n$ below $3.4\cdot10^5$). No integer below $10^5$ has abundancy above $13/3$, which is why no example appears in the range of the author's table. In fact $332640$ is the least integer with $\sigma(n)/n>13/3$ (its abundancy is $48/11\approx4.364$), and it wins because $n-3$ is three times a prime, which makes $\sigma(n-3)$ as small as the factor $3$ allows. The next example is $n=360360=2^3\cdot3^2\cdot5\cdot7\cdot11\cdot13$, with $360357=3\cdot113\cdot1063$.
+
+A segmented sieve (a single computation, not independently repeated) found $10160$ values of $n<4\cdot10^8$ satisfying \eqref{eq:cond}. Heuristically there are infinitely many, since $\sigma(n)/n$ can be made arbitrarily large while $n-3$ has few small prime factors; we have not tried to prove this. The same argument shows that for any fixed shift $k$ the inequality $\operatorname{antisigma}(n)<\operatorname{antisigma}(n-k)$ should have solutions, the first one appearing roughly when $\sigma(n)/n$ first exceeds $k$ plus the abundancy forced on $n-k$.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. Krizek, Sequence A231548: Numbers $n$ such that $2n-1<\sigma(n)-\sigma(n-2)$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A231548}.
+\end{thebibliography}
+\end{document}

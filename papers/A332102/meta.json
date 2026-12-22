@@ -1,0 +1,28 @@
+{
+ "id": "A332102",
+ "title": "A rounding formula for $2m^n\\le\\sum_{k<m}k^n$ fails at a 1614-digit exponent",
+ "short_title": "A rounding formula for power sums",
+ "msc": "11B83, 11J70, 11Y65",
+ "keywords": "power sums, continued fractions, rounding formula, counterexample",
+ "abstract": "Let $a(n)$ be the least $m>0$ with $2m^n\\le\\sum_{k<m}k^n$. Hasler conjectured in the OEIS that $a(n)=\\operatorname{round}(n/\\log\\frac32+3)$ for all $n$. We show that this fails for an explicit $n$ with $1614$ digits, constructed from a convergent of the continued fraction of $1/\\log\\frac32$ that is followed by the partial quotient $632$. The proof is a rigorous computation with rational bounds, confirmed by interval arithmetic.",
+ "refs": [
+  [
+   "oeis",
+   "M. F. Hasler, Sequence A332102: Least $m>0$ such that $2m^n\\le\\sum_{k<m}k^n$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A332102}."
+  ]
+ ],
+ "area": "Diophantine",
+ "conjecture_verbatim": "Conjecture: a(n) = round(n/log(3/2) + 3).",
+ "proposer": "M. F. Hasler",
+ "year": 2020,
+ "conjecture_tex": "The least $m>0$ with $2m^n\\le\\sum_{k<m}k^n$ is $\\operatorname{round}\\left(\\frac{n}{\\log(3/2)}+3\\right)$ for every $n$.",
+ "counterexample_tex": "The formula fails at the $1614$-digit exponent $n=27042363282757\\ldots70847977506$.",
+ "summary": "A neat rounding formula for when a sum of n-th powers overtakes twice the next power works for every small n. It fails for a specific exponent with 1,614 digits, found through continued fractions.",
+ "verify_seconds": 23,
+ "listed_terms": 67,
+ "first_failure": "an explicit 1614-digit n (not proved smallest)",
+ "oeis": "A332102",
+ "listed_n": 66,
+ "fail_n": null,
+ "fail_label": "a 1,614-digit n"
+}

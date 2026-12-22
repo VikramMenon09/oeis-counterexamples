@@ -1,0 +1,149 @@
+\section{Introduction}
+
+A \emph{tiered order} on $n$ labelled nodes is given by an ordered partition of the nodes into
+nonempty levels of sizes $n_1,\dots,n_h$, together with, for each pair of consecutive levels, a
+bipartite graph without isolated vertices. Let $a(n)$ be their number, sequence \oeis{A223911}
+\cite{oeis223911}, which begins $1,1,3,13,111,1381,25623,\dots$ at $n=0$. As the entry states,
+\begin{equation}\label{eq:def}
+  a(n)=\sum_{n_{\scriptstyle 1}+\dots+n_h=n}\frac{n!}{n_1!\cdots n_h!}\prod_{i=1}^{h-1}f(n_i,n_{i+1}),
+\end{equation}
+where $f(i,j)$ is the number of bipartite graphs with parts of sizes $i$ and $j$ and no isolated
+vertex. The entry also records the following.
+
+\begin{conjecture}[Kotesovec, 2015]
+$a(n)\sim c\cdot2^{n^{\scriptstyle 2}/4+3n/2}/\sqrt n$, where
+$c=\vartheta_3(0,2^{-1/4})/(\sqrt\pi\,2^{1/4})=2.020039\ldots$, ``based on the numerical analysis
+of $600$ terms''.
+\end{conjecture}
+
+Here $\vartheta_3(0,q)=\sum_{k\in\mathbb Z}q^{k^{\scriptstyle 2}}$. The growth rate is right, but no single
+constant works. Put $r(n)=a(n)\sqrt n\,/\,2^{n^{\scriptstyle 2}/4+3n/2}$ and
+\[
+  A=\sum_{k\in\mathbb Z}2^{-k^{\scriptstyle 2}},\qquad B=\sum_{k\in\mathbb Z}2^{-(k+1/2)^{\scriptstyle 2}}.
+\]
+
+\begin{theorem}\label{thm:main}
+As $n\to\infty$ we have $r(n)\to2^{1/4}\sqrt{2/\pi}\,B=2.0200364\ldots$ along even $n$, and
+$r(n)\to2^{1/4}\sqrt{2/\pi}\,A=2.0200417\ldots$ along odd $n$. Moreover $A>B$. So $r(n)$ has no
+limit, and the conjecture is false for every value of $c$.
+\end{theorem}
+
+The conjectured constant is exactly the mean of the two limits (Section~\ref{sec:rem}).
+
+\section{Proof}
+
+Write $Q=n^2/4$, and let $S_h$ be the part of \eqref{eq:def} with $h$ levels. We use
+$f(i,j)\le2^{ij}$ throughout. Let
+\[
+  P(n)=\sum_{m=0}^{n}\binom nm2^{(m+1)(n-m)} .
+\]
+
+\begin{lemma}\label{lem:P}
+$P(n)\sqrt n\,/\,2^{Q+3n/2}$ tends to $2^{1/4}\sqrt{2/\pi}\,B$ along even $n$ and to
+$2^{1/4}\sqrt{2/\pi}\,A$ along odd $n$.
+\end{lemma}
+
+\begin{proof}
+Put $m=n/2+d$, so $d$ runs over integers if $n$ is even and over half-integers if $n$ is odd. Then
+$(m+1)(n-m)=Q+n/2+\tfrac14-(d+\tfrac12)^2$. For fixed $d$, $\binom nm\sqrt n/2^n\to\sqrt{2/\pi}$,
+and this quantity is bounded uniformly in $n$ and $m$. By dominated convergence the ratio in the
+lemma tends to $2^{1/4}\sqrt{2/\pi}\sum_d2^{-(d+1/2)^{\scriptstyle 2}}$. The sum is $B$ for integers $d$ and $A$ for
+half-integers $d$.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+$S_1+S_2=o(P(n))$ and $S_3=(1+o(1))P(n)$.
+\end{lemma}
+
+\begin{proof}
+$S_1=1$ and $S_2\le\sum_m\binom nm2^{m(n-m)}\le2^{Q+n}$, which is $o(P(n))$ by Lemma~\ref{lem:P}.
+In $S_3$ let $m$ be the size of the middle level and $j,k$ those of the outer ones, $j+k=n-m$. Since
+$f(j,m)f(m,k)\le2^{m(n-m)}$ and $\sum_j\binom{n-m}j=2^{n-m}$, we get $S_3\le P(n)$. Conversely, the
+terms of $P(n)$ with $|m-n/2|>n/8$ add up to at most $2^{Q+2n-n^{\scriptstyle 2}/64}=o(P(n))$. For the other
+$m$ we have $n-m\ge3n/8$, so the subsets of an $(n-m)$-set with $j<n/16$ or $k<n/16$ form an
+exponentially small share of all $2^{n-m}$ subsets. When $j,k,m\ge n/16$, the union bound
+$f(i,j)\ge2^{ij}(1-i2^{-j}-j2^{-i})$ shows that $f(j,m)f(m,k)\ge2^{m(n-m)}(1-4n2^{-n/16})$. Hence
+$S_3\ge(1-o(1))P(n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+$\sum_{h\ge4}S_h=o(P(n))$.
+\end{lemma}
+
+\begin{proof}
+Let $s$ and $t=n-s$ be the total sizes of the odd and of the even levels. Then
+\[
+  \sum_i n_in_{i+1}=st-M=Q-(s-n/2)^2-M,\qquad M=\sum n_in_j,
+\]
+where $M$ runs over pairs of levels of opposite parity at distance at least $3$. Let
+$\Lambda=n\log_2n$. There are at most $n^n=2^\Lambda$ ordered partitions of the nodes, so those with
+$(s-n/2)^2+M\ge\Lambda$ contribute at most $2^Q=o(P(n))$. Assume from now on that
+$(s-n/2)^2+M<\Lambda$. Then $|s-n/2|<\sqrt\Lambda$, and $s,t\ge n/3$ for large $n$.
+
+\emph{Two levels hold almost all of each class.} For an odd level $i$ let $x_i$ be the number of
+nodes in even levels other than $i\pm1$. Then $\sum_{i\ \mathrm{odd}}n_ix_i=M<\Lambda$ and
+$\sum_{i\ \mathrm{odd}}n_i=s\ge n/3$, so $x_i<L:=3\log_2n$ for some odd $i$. Thus all but $L$ of the
+nodes in even levels lie in levels $u=i-1$ and $u+2$. In the same way, all but $L$ of the nodes in odd
+levels lie in two levels $p$ and $p+2$ with $p$ odd. (Levels outside $1,\dots,h$ are empty.)
+
+\emph{One class sits almost entirely in one level.} If $p<u$, then $p$ and $u+2$ have opposite
+parity and distance at least $3$. If $p>u$, the same holds for $u$ and $p+2$. In either case the
+product of the two sizes is at most $M<\Lambda$, so one of these levels has fewer than $\sqrt\Lambda$
+nodes. Hence one of the two classes, say $X$, has all but at most $K=L+\sqrt\Lambda$ nodes in a
+single level.
+
+\emph{Counting.} Fix the set of nodes in odd levels. The level numbers $h,p,u$, the exceptional
+nodes of both classes and their levels can be chosen in at most $n^{O(K)}=2^{o(n)}$ ways, because
+$K\log n=o(n)$. What remains is to split the rest $Y'$ of the other class $Y$ between its two levels
+$q$ and $q+2$. If one of these lies outside $1,\dots,h$, there is one way. Otherwise, as $h\ge4$, one
+of the levels $q+3$ and $q-1$ exists and is nonempty. It has distance $3$ from $q$, respectively from
+$q+2$, so $M$ is at least the number of nodes of $Y'$ put into that level. The splits, each
+weighted by $2^{-M}$, therefore add up to at most $\sum_k\binom{|Y'|}k2^{-k}=(3/2)^{|Y'|}$, and
+$|Y'|\le n/2+\sqrt\Lambda$. Summing over the choice of the odd class, the total is at most
+\[
+  2^{o(n)}\sum_s\binom ns2^{st}\,(3/2)^{n/2}\le2^{Q+n+o(n)}\,(3/2)^{n/2}=o(P(n)),
+\]
+since $P(n)$ has order $2^{Q+n}\,2^{n/2}/\sqrt n$.
+\end{proof}
+
+Lemmas~\ref{lem:P}, \ref{lem:three} and \ref{lem:four} give the two limits.
+
+\begin{lemma}\label{lem:gap}
+$A+B=\sum_k2^{-k^{\scriptstyle 2}/4}$ and $A-B=\sum_k(-1)^k2^{-k^{\scriptstyle 2}/4}>0$.
+\end{lemma}
+
+\begin{proof}
+Even $k=2l$ give $2^{-l^{\scriptstyle 2}}$, and odd $k=2l+1$ give $2^{-(l+1/2)^{\scriptstyle 2}}$; this proves both identities. With
+$q=2^{-1/4}$, Jacobi's triple product gives
+$\sum_k(-1)^kq^{k^{\scriptstyle 2}}=\prod_{m\ge1}(1-q^{2m})(1-q^{2m-1})^2$, and every factor is positive.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}. In rational arithmetic the script finds
+$A-B>5.5\cdot10^{-6}$. \qed
+
+\section{Verification}
+
+The script \texttt{verify.py} runs in about twelve seconds.
+\begin{enumerate}
+\item It computes $a(n)$ for $n\le200$ by a recursion on the size of the top level, and
+  reproduces the $19$ listed terms. For $1\le n\le12$ it also evaluates \eqref{eq:def} directly over
+  all compositions, and the two agree.
+\item It compares exact values of $a(n)$ and $P(n)$. The relative difference is
+  $-5.0\cdot10^{-5}$ at $n=100$ and $-5.7\cdot10^{-11}$ at $n=200$, as
+  Lemmas~\ref{lem:three} and \ref{lem:four} predict.
+\item It bounds $A$ from below and $B$ from above by rational numbers and checks $A-B>5.5\cdot10^{-6}$.
+\item As an independent numerical check, it extrapolates the exact values
+  $P(n)\sqrt n/2^{Q+3n/2}$ to $n=\infty$, using eight even and eight odd values of $n$ between $300$ and
+  $1001$. The results are $2.02003640993$ (even) and $2.02004170138$ (odd). They match the proved limits
+  to within $10^{-9}$.
+\end{enumerate}
+The proof does not depend on the numerical steps.
+
+\section{Remarks}\label{sec:rem}
+
+By Lemma~\ref{lem:gap}, the mean of the two limits is
+$2^{1/4}\sqrt{2/\pi}\,(A+B)/2=\vartheta_3(0,2^{-1/4})/(\sqrt\pi\,2^{1/4})$, which is the conjectured
+$c$. So the conjecture gives the correct average, and it is true to within a relative error of
+$1.4\cdot10^{-6}$. The two limits differ only in the sixth decimal place, while $r(n)$ approaches them
+at a rate of about $1/n$ (at $n=158$ it is still $1.9926\ldots$), so the parity effect is easy to miss
+in a numerical fit. The correct statement has one constant for even $n$ and another for odd $n$.

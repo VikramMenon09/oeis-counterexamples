@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A196226: Divisor-power congruences fail at 690</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A071069.html">Previous</a><a href="A114111.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Three congruences for $\sigma_k(m)$ on A196226 fail at $m=690$</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $m$ is a term, then $\sigma_k(m)\equiv2^k+1+m/2\pmod m$ for $k=2$ (when $m\ge14$), $k=3$ (when $m\ge22$) and $k=4$ (when $m\ge38$).</p><p class="by">John W. Layman, 2011, in <a href="https://oeis.org/A196226">A196226</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The term $m=690$ has $\sigma_2(690)\equiv380$, $\sigma_3(690)\equiv426$ and $\sigma_4(690)\equiv668\pmod{690}$, instead of the predicted $350$, $354$ and $362$.</p></section></div>
+<p class="tex sum">Among even numbers whose divisor sum leaves remainder 3 + m/2 on division by m, it was conjectured that sums of squares, cubes and fourth powers of divisors follow the same pattern. All three predictions fail at m = 690, the first such number that is not twice a prime.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 514; fails at 690"><i class="seen" style="width:15.95%"></i><i class="held" style="width:16.70%"></i></div><b>690</b><p class="by">Terms listed in the OEIS reach 514. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A196226.pdf">Open the PDF</a><a href="../pdf/A196226.pdf" download>Download</a><a href="../code/A196226.py" download>Download the checking program</a></p>
+<object data="../pdf/A196226.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A196226.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A196226: even m with sigma(m) mod m = 3 + m/2.  Layman (2011) conjectured, for terms m:
+#  (1) m&gt;=14: sigma_2(m) = 5+m/2,  (2) m&gt;=22: sigma_3(m) = 9+m/2,  (3) m&gt;=38: sigma_4(m) = 17+m/2  (mod m).
+# All three fail at m = 690, the smallest counterexample.  Exact integer arithmetic only.
+from sympy import factorint
+DATA = [8,10,14,22,26,34,38,46,58,62,74,82,86,94,106,118,122,134,142,146,158,166,178,194,202,206,
+        214,218,226,254,262,274,278,298,302,314,326,334,346,358,362,382,386,394,398,422,446,454,458,
+        466,478,482,502,514]
+THRESH = {2: 14, 3: 22, 4: 38}
+
+def sig_formula(k, m):                       # method 1: multiplicativity
+    r = 1
+    for p, e in factorint(m).items():
+        r *= (p**(k*(e + 1)) - 1)//(p**k - 1)
+    return r
+def sig_brute(k, m):                         # method 2: add up all divisors
+    return sum(d**k for d in range(1, m + 1) if m % d == 0)
+
+N = 2000
+terms = [m for m in range(2, N + 1, 2) if sig_brute(1, m) % m == 3 + m//2]
+assert terms[:len(DATA)] == DATA and 690 in terms
+for m in terms:
+    assert sig_formula(1, m) == sig_brute(1, m)
+
+m = 690
+assert factorint(m) == {2: 1, 3: 1, 5: 1, 23: 1}
+assert sig_formula(1, m) == sig_brute(1, m) == 1728 and 1728 % 690 == 348 == 3 + 345
+for k, pred, got in [(2, 5 + 345, 380), (3, 9 + 345, 426), (4, 17 + 345, 668)]:
+    s1, s2 = sig_formula(k, m), sig_brute(k, m)
+    assert s1 == s2 and s1 % m == got != pred
+    print(&quot;sigma_%d(690) = %d = %d (mod 690), conjecture predicts %d&quot; % (k, s1, got, pred))
+
+# 690 is the smallest counterexample: every smaller term &gt;= 14 has the form 2p (where the
+# conjectures hold by (1+2^k)(1+p^k) = 2^k+1+p mod 2p), and direct checks agree
+for m in terms:
+    for k, t in THRESH.items():
+        ok = sig_brute(k, m) % m == (2**k + 1 + m//2) % m
+        if m &lt; 690 and m &gt;= t:
+            assert ok
+            f = factorint(m); assert len(f) == 2 and f[2] == 1 and max(f.values()) == 1
+        if m == 690:
+            assert not ok
+print(&quot;terms up to&quot;, N, &quot;:&quot;, len(terms), &quot;; counterexamples among them:&quot;,
+      [m for m in terms if m &gt;= 14 and sig_formula(2, m) % m != 5 + m//2])
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Even legs of Pythagorean triangles]{Even legs of primitive Pythagorean triangles grow sublinearly: a counterexample to a conjecture of Selle}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11D09, 11N37, 11A41}
+\keywords{Pythagorean triples, counting function, asymptotic density, reciprocals of primes}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the $n$-th smallest even leg of a primitive Pythagorean triangle, counted with multiplicity (sequence A120427). Selle conjectured that $a(n)/n\to1/\pi$. We prove that $a(n)/n\to0$: an elementary count over legs $2pm$ with $p$ prime, together with the divergence of $\sum1/p$, shows that the number of even legs up to $Y$ exceeds every constant multiple of $Y$. Numerically $a(n)\approx\pi^2n/\log n$, and the ratio is still above $1/\pi$ at $n\approx3\cdot10^{13}$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Every primitive Pythagorean triangle has exactly one even leg, and it can be written uniquely as $y=2mn$ with
+\[ m>n\ge1,\qquad \gcd(m,n)=1,\qquad m-n\ \mathrm{odd}; \]
+the other leg is $m^2-n^2$ and the hypotenuse is $m^2+n^2$. Sequence \oeis{A120427} lists these even legs in increasing order, each repeated as often as it occurs: $4,8,12,12,16,20,20,\dots$. (The entry defines the terms as the $y$ for which $x-y$ and $x+y$ are coprime squares, with the parametrisation $x=r^2+2rk+2k^2$, $y=2k(k+r)$; this is the same list with $m=k+r$, $n=k$.) The entry lists $64$ terms, up to $a(64)=128$, and states \cite{oeis}:
+\begin{quote}
+``Conjecture: lim\_\{n->oo\} a(n)/n = 1/Pi.''
+\end{quote}
+\begin{conjecture}[Selle, 2022]
+$\lim_{n\to\infty}a(n)/n=1/\pi$.
+\end{conjecture}
+\noindent Over the listed terms $a(n)/n$ falls from $4$ to $2$, and an earlier comment in the entry notes that $a(n)<n$ from about $n=16700$ on. So the ratio does decrease, but it does not settle at $1/\pi$.
+
+\section{The limit is zero}
+For $Y\ge1$ let $N(Y)=\#\{n:\ a(n)\le Y\}$, the number of pairs $(m,n)$ as above with $2mn\le Y$.
+\begin{lemma}
+Let $p\ge3$ be prime and $Y\ge1$. The number of pairs $(m,p)$ counted by $N(Y)$ is at least $\dfrac{Y}{6p}-\dfrac p2-1$.
+\end{lemma}
+\begin{proof}
+With $n=p$ odd, every even $m$ with $p<m\le X=Y/(2p)$ and $p\nmid m$ gives a pair. There are at least $X/2-1$ even $m\le X$, at most $X/(2p)$ of them are multiples of $p$, and at most $p/2$ are $\le p$. So the count is at least $\frac{Y}{4p}\bigl(1-\frac1p\bigr)-\frac p2-1\ge\frac{Y}{6p}-\frac p2-1$, using $1-1/p\ge2/3$.
+\end{proof}
+\begin{theorem}
+$N(Y)/Y\to\infty$ as $Y\to\infty$, and therefore $a(n)/n\to0$. In particular the conjecture is false.
+\end{theorem}
+\begin{proof}
+Different pairs $(m,n)$ are counted separately, so summing the lemma over the odd primes $p\le P$ gives
+\[ N(Y)\ \ge\ \frac Y6\sum_{3\le p\le P}\frac1p\ -\ P^2 , \]
+since there are fewer than $P$ such primes and $p/2+1\le P$ for each. Let $C>0$. Since $\sum_p 1/p$ diverges (Euler), we can choose $P$ with $\sum_{3\le p\le P}1/p\ge12C$. Then $N(Y)\ge2CY-P^2\ge CY$ for all $Y\ge P^2/C$.
+
+Now let $n$ be large enough that $a(n)-1\ge P^2/C$. Fewer than $n$ terms are smaller than $a(n)$, so $n>N(a(n)-1)\ge C\,(a(n)-1)$, that is, $a(n)/n<1/C+1/n$. Hence $\limsup a(n)/n\le1/C$ for every $C$, and $a(n)/n\to0$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix enumerates the pairs $(m,n)$ with $2mn\le128$ and reproduces the $64$ listed terms; it also checks that the entry's own parametrisation gives coprime squares $x\pm y$. It computes $N(Y)$ in two independent ways: by listing all pairs (for $Y\le3\cdot10^5$), and by inclusion--exclusion over the odd prime divisors of $n$, counting $m$ of the right parity in $(n,Y/(2n)]$ that are coprime to $n$. The two agree, and the second gives $N(10^6)=1413908$, $N(10^7)=16471962$ and $N(10^8)=188049889$. Finally it checks the inequality of the lemma for several $p$ and $Y$. All arithmetic is in integers, and the run takes under a second.
+
+The theorem does not depend on these computations; they only confirm the definitions and the lemma.
+
+\section{Remarks}
+The argument shows more: the same count with all $n$ instead of primes gives $N(Y)\sim\frac{1}{\pi^2}Y\log Y$, because pairs $m>n$ with $mn\le Y/2$ number about $\frac Y4\log Y$, and the conditions $\gcd(m,n)=1$, $m-n$ odd have density $\frac6{\pi^2}\cdot\frac23=\frac4{\pi^2}$. We have not written out the error terms, so we state the consequence $a(n)\sim\pi^2n/\log n$ only as the expected rate. The data fit it well. With the compiled version of the inclusion--exclusion count:
+\begin{center}
+\begin{tabular}{rrcc}
+$Y$ & $N(Y)$ & $Y/N(Y)$ & $\pi^2/\log Y$\\\hline
+$10^{4}$ & $9480$ & $1.0549$ & $1.0716$\\
+$10^{7}$ & $16471962$ & $0.6071$ & $0.6123$\\
+$10^{10}$ & $23471010840$ & $0.4261$ & $0.4286$\\
+$10^{13}$ & $30470030005960$ & $0.3282$ & $0.3297$
+\end{tabular}
+\end{center}
+Since $Y/N(Y)$ is the value of $a(n)/n$ at the last index with $a(n)=Y$, this explains why $1/\pi$ looked plausible. At $n\approx3\cdot10^{13}$ the ratio is still about $0.328$, and it reaches $1/\pi$ only around $n\approx8\cdot10^{13}$: for instance, the same program gives $N(Y_0)=79908116757213$ for $Y_0=25435543550144$, so $a(n)/n<1/\pi$ at $n=79908116757213$. These last values come from one program only and are not used in the proof. The constant $1/\pi$ does not appear for even legs. Counting primitive triangles by hypotenuse instead gives a count that grows linearly, which may be where a constant involving $1/\pi$ came from; we have not checked the source of the conjecture.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} N. J. A. Sloane, Sequence A120427: For each y >= 1 there are only finitely many values of x >= 1 such that x-y and x+y are both squares; list all such pairs (x,y) with gcd(x,y) = 1 ordered by values of y; sequence gives y values, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A120427}. Conjecture by L. Selle, 2022.
+\end{thebibliography}
+\end{document}

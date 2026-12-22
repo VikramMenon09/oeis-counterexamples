@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A090893: A floor equation with ratio sqrt 3</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A090892.html">Previous</a><a href="A120427.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The solutions of a floor equation with ratio sqrt 3 do not stay within bounded distance of 3n</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $a(n)$ is the $n$th solution $x$ of $\lfloor xr\lfloor x/r\rfloor\rfloor=\lfloor (x/r)\lfloor xr\rfloor\rfloor$ with $r=\sqrt3$, then $a(n)=3n+O(1)$.</p><p class="by">Benoit Cloitre, 2004, in <a href="https://oeis.org/A090893">A090893</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The difference $a(n)-3n$ is unbounded by Kesten&#x27;s theorem, and at an explicit $58$-digit index it equals $-104$.</p></section></div>
+<p class="tex sum">The numbers x that solve this floor equation turn out to be those for which x divided by the square root of 3 has fractional part below one third. About one number in three qualifies, but a classical theorem of Kesten says the count cannot stay within a fixed distance of one third of the range, so the n-th solution drifts arbitrarily far from 3n, though only logarithmically slowly.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A090893.pdf">Open the PDF</a><a href="../pdf/A090893.pdf" download>Download</a><a href="../code/A090893.py" download>Download the checking program</a></p>
+<object data="../pdf/A090893.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A090893.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A090893: x &gt;= 0 with floor(x*r*floor(x/r)) = floor(x/r*floor(x*r)), r = sqrt(3).
+# Conjecture (Cloitre 2004): a(n) = 3n + O(1).  We exhibit n with a(n) - 3n = -104,
+# using two independent exact counts C(X) = #{x &lt;= X in the sequence}.
+from math import isqrt
+
+DATA = [0,1,2,4,7,9,14,16,21,23,26,28,30,33,35,40,42,47,49,52,54,56,59,61,66,
+        68,73,75,78,80,85,87,92,94,97,99,101,104,106,111,113,118,120,123,125,
+        127,130,132,137,139,144,146,149,151,156,158,163,165,170,172,175,177]
+
+def direct(x):          # the definition, in exact integer arithmetic
+    q, p = isqrt(x*x // 3), isqrt(3*x*x)           # floor(x/r), floor(x*r)
+    return isqrt(3*x*x*q*q) == isqrt(x*x*p*p // 3)
+
+def rule(x):            # Lemma 1: x &lt; 2 or 3 divides floor(x*sqrt 3)
+    return x &lt; 2 or isqrt(3*x*x) % 3 == 0
+
+assert [x for x in range(178) if direct(x)] == DATA
+assert all(direct(x) == rule(x) for x in range(200000))
+
+def floor_sum(n, m, a, b):   # sum_{i&lt;n} floor((a*i+b)/m), a, b &gt;= 0
+    s = 0
+    while True:
+        if a &gt;= m: s += n*(n-1)//2*(a//m); a %= m
+        if b &gt;= m: s += n*(b//m); b %= m
+        y = a*n + b
+        if y &lt; m: return s
+        n, b, m, a = y//m, y % m, a, m
+
+def C1(X):              # sum over x of [floor(x/r) - floor(x/r - 1/3)], x = 2..X
+    if X &lt; 2: return X + 1
+    q = 10**(2*len(str(X)) + 6); p = isqrt(q*q // 3)     # 0 &lt; 1/r - p/q &lt; 1/q
+    return 2 + floor_sum(X-1, q, p, 2*p) - floor_sum(X-1, 3*q, 3*p, 6*p - q)
+
+def C2(X):              # dual count: x in [m*r, (3m+1)/r) for m = 0..M, plus x = 1
+    if X &lt; 2: return X + 1
+    M = isqrt(X*X // 3)                                   # floor(X/r)
+    s = 10**(2*len(str(X)) + 6); r = isqrt(3*s*s)        # 0 &lt; r_ - r/s &lt; 1/s
+    full = floor_sum(M, 3*s, 3*r, r) - floor_sum(M, s, r, 0) + 1
+    lo, hi = isqrt(3*M*M) + (M &gt; 0), isqrt((3*M+1)**2 // 3)   # ceil(M r), floor((3M+1)/r)
+    return 1 + full + max(0, min(X, hi) - lo + 1)
+
+cnt = 0
+for X in range(5000):
+    cnt += rule(X)
+    assert C1(X) == C2(X) == cnt
+
+X = 1234960030599837928682339736709998512373739432964939784151
+assert rule(X) and C1(X) == C2(X)
+n = C1(X) - 1                      # X = a(n)
+print(&quot;n =&quot;, n)
+print(&quot;a(n) - 3n =&quot;, X - 3*n)
+assert X - 3*n == -104
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

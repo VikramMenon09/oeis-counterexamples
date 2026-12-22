@@ -1,0 +1,83 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Odd non-unitary divisor sums]{Odd non-unitary divisor sums need not divide non-unitary divisor sums: a counterexample to a conjecture of Ianakiev}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A25, 11Y70, 11B83}
+\keywords{non-unitary divisors, divisor power sums, divisibility, counterexample}
+\begin{document}
+\begin{abstract}
+Sequence A319927 lists the numbers $k$ for which the sum of the squares of the odd non-unitary divisors of $k$ divides the sum of the squares of all non-unitary divisors of $k$. Ianakiev conjectured that for these $k$ the same divisibility holds for $p$-th powers with every $p\ge0$. We prove that the conjecture holds for every term not divisible by $4$, which covers all listed terms, and that it fails at the first term divisible by $4$, namely $a(1305)=9216=2^{10}3^2$, already for $p=1$: the odd non-unitary divisor sum is $3$ and the non-unitary divisor sum is $16361\equiv2\pmod 3$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A divisor $d$ of $k$ is \emph{unitary} if $\gcd(d,k/d)=1$ and \emph{non-unitary} otherwise. Write $N(k)$ for the set of non-unitary divisors of $k$ and, for $p\ge0$,
+\[ S_p(k)=\sum_{d\in N(k)}d^p,\qquad O_p(k)=\sum_{d\in N(k),\ d\ \mathrm{odd}}d^p .\]
+Sequence \oeis{A319927}, contributed by Ivan N. Ianakiev on October 2, 2018, lists the $k$ with $O_2(k)>0$ and $O_2(k)\mid S_2(k)$. It begins $9,18,25,27,45,49,50,54,\dots$, and the entry lists $58$ terms, up to $405$. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: For any nonnegative integer power p the sum of the p-th powers of the odd non-unitary divisors of a(n) divides the sum of the p-th powers of the non-unitary divisors of a(n).''
+\end{quote}
+\begin{conjecture}[Ianakiev, 2018]
+If $k$ is a term of \oeis{A319927}, then $O_p(k)\mid S_p(k)$ for every integer $p\ge0$.
+\end{conjecture}
+\noindent A later comment in the entry, by Peter Munn (2020), notes that although every listed term is a nonsquarefree number not divisible by $4$, some larger terms are divisible by $4$, the example given being $a(1305)=9216=2^{10}\cdot3^2$. The conjecture was not re-examined at those terms. We show that the conjecture is a theorem for terms not divisible by $4$ and fails at $9216$.
+
+\section{The counterexample}
+\begin{proposition}\label{prop:easy}
+If $4\nmid k$ and $O_p(k)>0$, then $O_p(k)\mid S_p(k)$ for every $p\ge0$.
+\end{proposition}
+\begin{proof}
+Write $k=2^e m$ with $e\in\{0,1\}$ and $m$ odd. A divisor of $k$ is $d=2^i d'$ with $i\le e$ and $d'\mid m$, and $\gcd(d,k/d)=\gcd(2^i,2^{e-i})\gcd(d',m/d')=\gcd(d',m/d')$ because $e\le1$. So $d\in N(k)$ exactly when $d'\in N(m)$. The odd elements of $N(k)$ are the elements of $N(m)$, so $O_p(k)=S_p(m)$, while $S_p(k)=(1+2^p)^e S_p(m)$.
+\end{proof}
+
+All $58$ listed terms are odd or twice an odd number, so the proposition explains why the conjecture holds for every listed term. The first term divisible by $4$ is the place to look.
+
+\begin{theorem}
+The number $k=9216=2^{10}\cdot3^2$ is the term $a(1305)$ of \oeis{A319927}, and $O_1(k)\nmid S_1(k)$. Hence the conjecture is false. It is the smallest term at which the conjecture fails, and $p=1$ is the smallest exponent that fails there.
+\end{theorem}
+\begin{proof}
+The divisors of $k$ are $2^a3^b$ with $0\le a\le10$, $0\le b\le2$. Such a divisor is unitary exactly when $a\in\{0,10\}$ and $b\in\{0,2\}$. The only odd non-unitary divisor is $3$ ($a=0$, $b=1$). Hence $O_p(k)=3^p$, and $S_p(k)$ is $\sigma_p(k)$ minus the sum over the four unitary divisors:
+\[ S_p(k)=\frac{2^{11p}-1}{2^p-1}\,(1+3^p+9^p)-(1+2^{10p})(1+9^p). \]
+For $p=2$ this gives $S_2(k)=1398101\cdot91-1048577\cdot82=41243877=9\cdot4582653$, and $O_2(k)=9$, so $k$ is a term of the sequence. For $p=1$,
+\[ S_1(k)=2047\cdot13-1025\cdot10=26611-10250=16361=3\cdot5453+2, \]
+while $O_1(k)=3$. So $O_1(k)\nmid S_1(k)$. The same reduction modulo $3$ can be read off directly: $2047\equiv13\equiv1$ and $1025\cdot10\equiv2\pmod3$.
+
+Every term below $9216$ is not divisible by $4$ (Section~\ref{sec:ver}), so by Proposition~\ref{prop:easy} the conjecture holds for all of them. At $k=9216$ the exponent $p=0$ gives $O_0=1$, which divides everything, so $p=1$ is the smallest failing exponent. Counting the terms up to $9216$ gives the index $1305$.
+\end{proof}
+
+\section{Verification}\label{sec:ver}
+Two independent computations were made in exact integer arithmetic. The first enumerates all divisors $d$ of $k$ and tests $\gcd(d,k/d)>1$ directly. The second factors $k$ and uses multiplicativity: $S_p(k)=\sigma_p(k)-\prod_{q^e\parallel k}(1+q^{pe})$, and $O_p(k)$ is the same expression for the odd part of $k$. The second method reproduces the $58$ listed terms and all terms up to $9216$. The first method gives the same terms below $3000$ and the same values $S_p(9216)$ and $O_p(9216)$ for $0\le p\le6$. The program in the appendix confirms that $9216$ is the $1305$th term and the first one divisible by $4$, checks the divisibility for every earlier term and $0\le p\le12$ as a consistency check of Proposition~\ref{prop:easy}, and confirms $S_1(9216)=16361$ and $O_1(9216)=3$.
+
+\section{Remarks}
+At $k=9216$ the divisibility fails for every $p$ with $1\le p\le20$ except $p=2$, so membership in the sequence is the only reason it holds at $p=2$. A search of the terms divisible by $4$ up to $3\cdot10^5$ found sixteen of them, and each fails the conjecture, already at $p=1$. The structural reason is visible in the proof of Proposition~\ref{prop:easy}. When $4\mid k$, powers of $2$ can themselves create non-unitary divisors, so $S_p(k)$ no longer factors as a multiple of the odd contribution. The listed terms, all odd or exactly divisible by $2$, sit entirely in the range where the conjecture is a theorem. The entry, as of December 2026, records no counterexample.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} I. N. Ianakiev, Sequence A319927: Numbers $k$ such that the sum of the squares of the odd non-unitary divisors of $k$ divides the sum of the squares of the non-unitary divisors of $k$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A319927}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Gaussian primes with real part n]{Gaussian primes with a given real part can outnumber the rational primes up to it}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11N32, 11A41, 11R04}
+\keywords{Gaussian primes, sums of two squares, prime counting function, Bateman-Horn heuristic, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the number of Gaussian primes $n+bi$ with $0\le b\le n$ (OEIS A057368). T. D. Noe conjectured that $\pi(n)/5\le a(n)\le\pi(n)$ for all $n>1$. We show that $a(512720)=42666$ exceeds $\pi(512720)=42493$, and that $512720$ is the least counterexample. A heuristic of Bateman--Horn type explains why $a(n)/\pi(n)$ is large when $n$ has many small prime factors $p\equiv1\pmod 4$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A Gaussian integer $n+bi$ with $n\ge1$ and $0\le b\le n$ lies in the first half-quadrant $0\le\arg z\le\pi/4$. Sequence \oeis{A057368}, contributed by Robert G. Wilson v in 2000, counts the Gaussian primes of this form with a given real part $n$. For $b\ge1$, the number $n+bi$ is a Gaussian prime exactly when $n^2+b^2$ is a rational prime, and $n+0i$ is a Gaussian prime exactly when $n$ is a rational prime with $n\equiv3\pmod4$. Hence
+\begin{equation}\label{eq:a}
+a(n)=\#\{b: 1\le b\le n,\ n^2+b^2\in\mathcal P\}+\varepsilon(n),
+\end{equation}
+where $\mathcal P$ is the set of primes, $\varepsilon(n)=1$ if $n$ is a prime with $n\equiv3\pmod4$, and $\varepsilon(n)=0$ otherwise.
+The sequence begins $1,1,2,1,2,2,2,3,1,4,3,1,4,\dots$, and the entry links a table of $a(n)$ for $n\le10000$ by T.~D.~Noe. The entry \cite{oeis} contains the following comment by Noe, dated February 26, 2007:
+\begin{quote}
+``Stronger conjecture: Let pi(n) be the prime counting function (A000720). Then pi(n) >= a(n) >= pi(n)/5 for n>1, with the following equalities: pi(2)=a(2), pi(3)=a(3), pi(10)=a(10) and a(12)=pi(12)/5.''
+\end{quote}
+\begin{conjecture}
+For every $n>1$, $\pi(n)/5\le a(n)\le\pi(n)$.
+\end{conjecture}
+We refute the upper bound $a(n)\le\pi(n)$. The lower bound holds in the range we checked.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+For $n=512720=2^4\cdot5\cdot13\cdot17\cdot29$ we have $a(n)=42666$ and $\pi(n)=42493$, so $a(n)>\pi(n)$ and the upper bound of the conjecture fails.
+\end{theorem}
+\begin{proof}
+Since $n$ is even and composite, \eqref{eq:a} gives $a(n)=\#\{b: 1\le b\le n,\ n^2+b^2\in\mathcal P\}$. The numbers $n^2+b^2$ with $1\le b\le n$ lie below $2n^2<5.3\cdot10^{11}$, so each is prime exactly when it has no prime factor $p\le\sqrt2\,n<725100$. An odd prime $p\equiv3\pmod 4$ divides $n^2+b^2$ only if it divides both $n$ and $b$; no such prime divides $n$. The prime $2$ divides $n^2+b^2$ exactly when $b$ is even. A prime $p\equiv1\pmod4$ that divides $n$ divides $n^2+b^2$ exactly when $p\mid b$, and a prime $p\equiv1\pmod 4$ that does not divide $n$ divides $n^2+b^2$ exactly when $b\equiv\pm\,\iota_p n\pmod p$, where $\iota_p^2\equiv-1\pmod p$. Removing these residue classes from $\{1,\dots,n\}$ (and keeping $b$ when $n^2+b^2=p$ itself, which cannot happen here since $n^2+b^2>725100$) leaves exactly 42666 values of $b$. The value $\pi(512720)=42493$ is obtained by the sieve of Eratosthenes. Both counts were confirmed by the independent method of Section~\ref{sec:ver}.
+\end{proof}
+
+\section{Verification}\label{sec:ver}
+The program in the appendix computes $a(n)$ in two independent ways. The first is the sieve described in the proof, using square roots of $-1$ modulo each prime $p\equiv1\pmod4$. The second tests each $n^2+b^2$ for primality with the Miller--Rabin test to the bases $2,3,5,7,11,13,17$, which is deterministic below $3.4\cdot10^{14}$; all our numbers lie below $5.3\cdot10^{11}$. Both methods reproduce the $91$ listed terms of \oeis{A057368}, and both give $a(512720)=42666$. The program runs in about three seconds.
+
+A separate exhaustive computation in C, using the first method, checked $\pi(n)/5\le a(n)\le\pi(n)$ for every $n$ with $2\le n<512720$ and found no failure. So $512720$ is the least counterexample to the conjecture, and the lower bound holds for all $n<512720$ as well. Among $10^4<n\le1.2\cdot10^6$ we found $13$ values of $n$ with $a(n)>\pi(n)$, beginning $512720, 544765, 640900, 801125,\dots$; this search covered only the $n$ for which the factor $F(n)$ defined below exceeds $1.45$, so that list may be incomplete above $512720$.
+
+\section{Remarks}
+The following heuristic, in the spirit of the Bateman--Horn conjecture, explains the failure; it is not a proof. The number $n^2+b^2$ has size about $n^2$, so a random number of that size is prime with probability about $1/(2\log n)$, which suggests $a(n)\approx \tfrac{n}{2\log n}\,S(n)$, where $S(n)$ is a product of local factors. The factor at $2$ equals $1$. For an odd prime $p\nmid n$ the factor is $p/(p-1)$ if $p\equiv3\pmod4$ and $(p-2)/(p-1)$ if $p\equiv1\pmod4$, while for $p\mid n$ it is $1$. So $S(n)=C\,F(n)$ with
+\[F(n)=\prod_{\substack{p\mid n\\ p\equiv1\,(4)}}\frac{p-1}{p-2}\prod_{\substack{p\mid n\\ p\equiv3\,(4)}}\frac{p-1}{p},\]
+where $C\approx1.3728$ is the constant in the Hardy--Littlewood conjecture for primes of the form $x^2+1$. Since $\pi(n)\approx n/\log n$, the ratio $a(n)/\pi(n)$ should be roughly $\tfrac{C}{2}F(n)\approx0.69\,F(n)$, up to lower-order terms that make it somewhat smaller for $n$ of this size. For $n$ divisible by many small primes $p\equiv1\pmod 4$, $F(n)$ is unbounded, because the product of $(p-1)/(p-2)$ over these primes diverges. For our $n$, $F(n)=\tfrac43\cdot\tfrac{12}{11}\cdot\tfrac{16}{15}\cdot\tfrac{28}{27}\approx1.609$. For $10<n\le10^4$, the range of the published table, the largest ratio is $0.945\dots$, attained at $n=5525=5^2\cdot13\cdot17$, so the table does not show a failure. At $n=32045=5\cdot13\cdot17\cdot29$ the ratio is already $0.994\dots$.
+
+An earlier comment of Noe in the same entry conjectures only that $a(n)/\pi(n)$ lies between two positive constants. Our example does not refute that. The heuristic suggests that it is false too: $F(n)$ is unbounded above along products of primes $p\equiv1\pmod4$ and tends to $0$ along products of primes $p\equiv3\pmod4$. We have no proof of either statement.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} R. G. Wilson v, Sequence A057368: Number of Gaussian primes (in the first half-quadrant; i.e., 0 to 45 degrees) with real part $=n$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A057368}.
+\end{thebibliography}
+\end{document}

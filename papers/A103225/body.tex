@@ -1,0 +1,37 @@
+
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the number of Gaussian integers $z$ with $\abs{z}<n$ and $\gcd(n,z)=1$ in $\Z[i]$. This analogue of Euler's function is \oeis{A103225}, with first terms $1,4,24,24,44,48,144,96,\dots$. The entry contains the following comment \cite{A103225}, prompted by the lines visible in the plot of the sequence.
+
+\begin{conjecture}[McEachen, 2025]
+$a(n)<\pi n^2$ for all $n$.
+\end{conjecture}
+
+The entry lists 49 terms and links to a table of 1000 terms, and none of them violates the bound. Let
+\[G(n)=\#\{(x,y)\in\Z^2: x^2+y^2<n^2\},\]
+which is \oeis{A051132}. If $n$ is a prime congruent to $3$ modulo $4$, then $n$ is a Gaussian prime, and every nonzero $z$ with $\abs z<n$ is coprime to it because $n\mid z$ would give $\abs z\ge n$. Hence
+\begin{equation}\label{G}
+a(n)=G(n)-1\qquad(n\equiv3\bmod 4,\ n\ \mbox{prime}),
+\end{equation}
+as the entry also notes. For such $n$ the conjecture says that the error term $G(n)-\pi n^2$ of the Gauss circle problem never exceeds $1$.
+
+\section{The counterexample}
+\begin{theorem}
+Let $n=6203$. Then $a(n)=120879728>\pi n^2$. No smaller $n$ violates the bound.
+\end{theorem}
+\begin{proof}
+The number $6203=4\cdot1550+3$ is prime (it has no divisor $d$ with $2\le d\le78$), so \eqref{G} applies. Put $R=n^2-1=38477208$. By Jacobi's two-square theorem,
+\[G(n)=1+4\sum_{m\ge0}\left(\floor*{\frac{R}{4m+1}}-\floor*{\frac{R}{4m+3}}\right)=120879729 ,\]
+a finite sum of integers. The row count $G(n)=\sum_{\abs x<n}\bigl(2\floor{\sqrt{R-x^2}}+1\bigr)$ gives the same number. So $a(n)=120879728$. On the other hand $\pi<3.1415926536$, and
+\[3.1415926536\cdot 6203^2<120879718 .\]
+This proves the inequality, with an excess $a(n)-\pi n^2=10.87\ldots$.
+
+For minimality, let $n<6203$. If $n$ is a prime congruent to $3$ modulo $4$, then \eqref{G} gives $a(n)$ exactly. If $n>1$ is any other integer, let $p$ be its least prime factor. Some Gaussian prime $\varpi\mid n$ has norm $q=p^2$ when $p\equiv3\pmod 4$ and $q=p$ otherwise. The multiples of $\varpi$ in the disc number $\#\{(x,y):x^2+y^2\le(n^2-1)/q\}$, and none of them is coprime to $n$, so
+\[a(n)\le G(n)-\#\{(x,y):x^2+y^2\le(n^2-1)/q\}.\]
+Computing these integers for all $n<6203$ shows that the bound is below $3.1415926535\,n^2$ every time, and $a(1)=1<\pi$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix first recomputes $a(1),\dots,a(30)$ directly from the definition, with the Euclidean algorithm in $\Z[i]$, and compares them with the entry. It evaluates $G(6203)$ in the two ways given above. It then tabulates the number of lattice points with $x^2+y^2\le k$ for every $k<6203^2$ and runs the minimality check. All comparisons with $\pi$ are between integers, using $3.1415926535<\pi<3.1415926536$.
+
+\section{Remarks}
+The conjecture concerns only the densest line of the plot. For $n$ with a Gaussian prime factor of small norm, $a(n)/n^2$ is well below $\pi$. For primes $n\equiv3\pmod 4$ the main term is exactly $\pi n^2$, and the sign of the difference is decided by the oscillating circle-problem error. An upper bound of the form $a(n)<\pi n^2$ therefore had no structural reason to hold. Violations are nonetheless rare at this size: a separate search over the primes $n\equiv3\pmod4$ found no other one below $20000$. The open disc omits the points on its boundary circle, which biases the count downward. We offer this as a heuristic for the late first failure, not as a proof.

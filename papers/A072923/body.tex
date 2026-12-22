@@ -1,0 +1,105 @@
+\section{Introduction}
+
+For $n\ge1$ let $a(n)$ be the number of $k\in\{1,\dots,n\}$ for which
+$\lfloor(1+1/k)^n\rfloor$ is prime. Each $k$ is counted, so a prime value that occurs for several $k$
+is counted several times; the entry's example $a(15)=7$ (values $7,5,3,3,3,2,2$) fixes this
+reading. This is sequence \oeis{A072923}, contributed by B.~Cloitre in 2002 \cite{oeis72923}, which
+begins $1,1,2,3,3,5,5,4,6,5,8,\dots$ and records the following.
+
+\begin{conjecture}[Cloitre, 2002]
+$a(n)$ is asymptotic to $Cn$ with $C=0.47\ldots$.
+\end{conjecture}
+
+We prove that $a(n)/n$ does converge, but to
+\[
+  C_0=1-\frac1{\log 3}+\sum_{p\ge3}\Bigl(\frac1{\log p}-\frac1{\log(p+1)}\Bigr)\approx0.461 ,
+\]
+the sum running over primes, and we certify $C_0<0.4625$. So the limit does not begin $0.47$.
+The first two digits are not a rounding issue either, since $C_0$ rounds to $0.46$.
+
+\section{The counterexample}
+
+For an integer $v\ge2$ let $K_n(v)$ be the set of $k\le n$ with $\lfloor(1+1/k)^n\rfloor=v$, so
+that $a(n)=\sum_{p}\#K_n(p)$. The map $k\mapsto n\log(1+1/k)$ is decreasing, and
+$2\le(1+1/n)^n<e<3$. Hence $K_n(v)$ is an interval of integers,
+\[
+  K_n(v)=\bigl(\kappa_n(v+1),\,\kappa_n(v)\bigr]\cap[1,n],\qquad
+  \kappa_n(v)=\frac{1}{e^{(\log v)/n}-1},
+\]
+and $K_n(2)=(\kappa_n(3),n]$. From $1/(e^y-1)=1/y-1/2+O(y)$ as $y\to0$ we get, for each fixed $v$,
+\begin{equation}\label{eq:fixed}
+  \#K_n(v)=n\Bigl(\frac1{\log v}-\frac1{\log(v+1)}\Bigr)+O_v(1)\ (v\ge3),\qquad
+  \#K_n(2)=n\Bigl(1-\frac1{\log3}\Bigr)+O(1).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+$a(n)/n\to C_0$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Fix $V\ge3$. By \eqref{eq:fixed}, the primes $p\le V$ contribute
+$n\bigl(1-1/\log3+\sum_{3\le p\le V}(1/\log p-1/\log(p+1))\bigr)+O_V(1)$. It remains to bound the
+primes $p>V$. Since $\#K_n(p)\le \kappa_n(p)-\kappa_n(p+1)+1$ when $K_n(p)\ne\emptyset$, their
+contribution is at most
+\[
+  \sum_{p>V}\bigl(\kappa_n(p)-\kappa_n(p+1)\bigr)\;+\;\#\{p>V:\ K_n(p)\neq\emptyset\}.
+\]
+Write $h(x)=1/(e^{x/n}-1)$, so that $-h'(x)=\frac1n e^{x/n}/(e^{x/n}-1)^2\le e\,n/x^2$ for
+$0<x\le n$, using $e^{y}-1\ge y$. Every value is at most $2^n$, so only $p<e^n$ matter. Then
+$\kappa_n(p)-\kappa_n(p+1)\le e\,n\log(1+1/p)/\log^2p\le e\,n/(p\log^2 p)$, and the first sum is at
+most $e\,n\sum_{p>V}1/(p\log^2p)$. The sets $K_n(p)$ are disjoint, and a nonempty one for $p>V$
+contains some $k\le\kappa_n(V)\le n/\log V$. So the second term is at most $n/\log V$. Therefore
+\[
+  \limsup_{n\to\infty}\Bigl|\frac{a(n)}n-C_0\Bigr|\le
+  \sum_{p>V}\Bigl(\frac1{\log p}-\frac1{\log(p+1)}\Bigr)+e\sum_{p>V}\frac1{p\log^2p}+\frac1{\log V},
+\]
+and the right side tends to $0$ as $V\to\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:value}
+$0.4571<C_0<0.4625$. In particular $C_0$ does not begin $0.47$.
+\end{proposition}
+
+\begin{proof}
+Let $f(t)=1/\log t-1/\log(t+1)$ and $X=10^5$. Interval arithmetic with $30$ significant digits gives
+\[
+  1-\frac1{\log3}+\sum_{3\le p<X}f(p)\in[0.4571623253,\ 0.4571623254].
+\]
+For the tail, $-f'(t)=g(t)-g(t+1)\le -g'(t)=(\log t+2)/(t^2\log^3t)$, where
+$g(u)=1/(u\log^2u)$ is decreasing and convex for $u\ge2$. We use partial summation and the bound
+$\pi(t)<1.25506\,t/\log t$ for $t>1$ of Rosser and Schoenfeld \cite{rs62}:
+\[
+  0<\sum_{p>X}f(p)\le\int_X^\infty\pi(t)\,(-f'(t))\,dt
+  \le 1.25506\Bigl(\frac1{2\log^2X}+\frac2{3\log^3X}\Bigr)<0.00529 .
+\]
+Adding the two gives the claim.
+\end{proof}
+
+A floating-point evaluation of the sum over all primes below $10^8$ gives $0.45946$, and the
+tail bound above adds at most $0.00199$, so $0.45946\le C_0\le0.46145$. Replacing the tail by
+$\int_{10^8}^\infty dt/(t\log^3t)=1/(2\log^210^8)$, as the density $1/\log t$ of the primes suggests,
+gives the estimate $C_0\approx0.4609$.
+
+\section{Verification}
+
+The script \texttt{verify.py} runs in about three seconds and does the following.
+\begin{enumerate}
+\item It computes $a(n)$ in exact integer arithmetic, as $\lfloor(1+1/k)^n\rfloor=\lfloor(k+1)^n/k^n\rfloor$,
+  in two ways. Method 1 tests every $k$ with \texttt{gmpy2}. Method 2 uses the block structure behind
+  the proof: it walks down from $k=n$, finds each interval $K_n(v)$ by binary search, and tests $v$
+  once with \texttt{sympy}. Both reproduce all $75$ listed terms and agree at $n=500$ and $n=2000$,
+  where $a(n)=231$ and $934$. The primality tests used are BPSW tests, which are not proofs for
+  large values. They affect only these illustrative values, not the theorem.
+\item It certifies the interval in Proposition~\ref{prop:value} with \texttt{mpmath} interval
+  arithmetic and the explicit tail bound, and asserts $C_0<0.4625$.
+\end{enumerate}
+Method 1 also gives $a(3000)=1392$, $a(5000)=2303$, $a(8000)=3688$ and $a(10000)=4629$. The
+ratios $0.464$, $0.461$, $0.461$, $0.463$ lie close to $C_0$, and none is near $0.47$ or above it.
+
+\section{Remarks}
+
+For small $n$ the ratio $a(n)/n$ fluctuates around $0.47$, which presumably suggested the
+constant. The fluctuation comes from the floors in $\#K_n(p)$ for the many primes $p$ whose
+interval has length $O(1)$. These floor errors make the convergence slow. The limit itself is an
+explicit sum over primes. The prime $2$ is special: its interval is cut off at $k=n$, which is why
+$C_0$ starts with $1-1/\log3$ rather than $1/\log2-1/\log3$.

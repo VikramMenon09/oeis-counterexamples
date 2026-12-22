@@ -1,0 +1,87 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Non-squarefree values from A001566]{The numbers $(L(2^{n+1})-7)/40$ are not all squarefree}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11B39, 11A51, 11Y55}
+\keywords{Lucas numbers, squarefree, iterated quadratic map, counterexample}
+\begin{document}
+\begin{abstract}
+The sequence $a(0)=3$, $a(n)=a(n-1)^2-2$ consists of the Lucas numbers $L(2^{n+1})$, and for $n\ge1$ every term has the form $40c_n+7$. McGarvey conjectured in the OEIS that every $c_n$ is squarefree. We show that $19^2$ divides $c_{10}$, a number of $427$ digits, and that in fact $19^2\mid c_n$ for every $n\equiv1\pmod 9$ with $n\ge10$, and $5^2\mid c_n$ for every $n\equiv1\pmod{10}$ with $n\ge11$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $a(0)=3$ and $a(n)=a(n-1)^2-2$ for $n\ge1$. This is sequence \oeis{A001566} \cite{oeis}:
+\[ 3,\ 7,\ 47,\ 2207,\ 4870847,\ 23725150497407,\ \dots \]
+With $\varphi=\frac{1+\sqrt5}2$ one has $a(n)=\varphi^{2^{n+1}}+\varphi^{-2^{n+1}}=L_{2^{n+1}}$, the Lucas number of index $2^{n+1}$. For $n\ge1$ every term is $\equiv7\pmod{40}$, so we may write
+\[ a(n)=40c_n+7,\qquad c_1,c_2,c_3,c_4,\ldots=0,\ 1,\ 55,\ 121771,\ \dots \]
+In August 2004 G.~McGarvey added the following comment to the entry:
+\begin{quote}
+``Starting with 7, the terms end with 7,47,07,47,07,..., of the form 8a+7 where a = 0,1,55,121771,... Conjecture: Every a is squarefree, every other a is divisible by 55, the a's are a subset of A046194, the heptagonal triangular numbers''
+\end{quote}
+The listed values $0,1,55,121771$ are exactly $(a(n)-7)/40$, so ``$8a+7$'' is a slip for $40a+7$; with the reading $(a(n)-7)/8$ the third value would be $275=5^2\cdot11$, already contradicting the conjecture inside the listed terms. The value $c_1=0$ is degenerate, so we read the first claim as follows.
+\begin{conjecture}
+For every $n\ge2$ the integer $c_n=(L_{2^{n+1}}-7)/40$ is squarefree.
+\end{conjecture}
+The entry lists $a(0),\dots,a(7)$, so the conjecture was based on $c_2,\dots,c_7$; $c_7$ has $52$ digits.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+$19^2$ divides $c_{10}$, a number of $427$ digits, and $19^3$ does not. Moreover $19^2\mid c_n$ for every $n\ge10$ with $n\equiv1\pmod9$, and $5^2\mid c_n$ for every $n\ge11$ with $n\equiv1\pmod{10}$. In particular infinitely many $c_n$ are not squarefree, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Since $a(n)$ is determined by $a(n-1)$ through $x\mapsto x^2-2$, the residues of $a(n)$ modulo any $M$ are obtained by iterating this map modulo $M$. Take $M=40\cdot19^2=14440$. Starting from $a(0)=3$ one finds
+\[ a(0),\dots,a(10)\equiv 3,\ 7,\ 47,\ 2207,\ 4567,\ 6127,\ 10567,\ 11407,\ 807,\ 1447,\ 7 \pmod{14440}. \]
+For instance $2207^2-2=4870847=337\cdot14440+4567$. Hence $a(10)\equiv7\pmod{40\cdot19^2}$, that is $19^2\mid c_{10}$. Because $a(10)\equiv a(1)$, the residues repeat with period $9$ from $n=1$ on, so $a(n)\equiv7\pmod{14440}$ for all $n\equiv1\pmod 9$.
+
+In the same way, modulo $1000=40\cdot5^2$,
+\[ a(0),\dots,a(11)\equiv 3,7,47,207,847,407,647,607,447,807,247,7\pmod{1000}, \]
+so $a(11)$ ends in the digits $007$, $5^2\mid c_{11}$, and the residues have period $10$ from $n=1$.
+
+Finally, the same iteration modulo $40\cdot19^3$ gives $a(10)\not\equiv7$, so $19^3\nmid c_{10}$.
+\end{proof}
+The mechanism is simple: $a(n)-7=a(n-1)^2-9=(a(n-1)-3)(a(n-1)+3)$, and $p^2\mid c_n$ as soon as $a(n-1)\equiv\pm3\pmod{p^2}$ for a prime $p\ne2,5$. In terms of $\varphi$ this means $\varphi^{2^{n}}\equiv\varphi^{\pm2}$, a condition on $2^n$ modulo the multiplicative order of $\varphi$ modulo $p^2$, which recurs periodically in $n$ once it holds.
+
+\section{Verification}
+The program in the appendix uses only integer arithmetic. It reproduces the eight listed terms, the four values $0,1,55,121771$ of the comment, and then proves the theorem in two independent ways.
+\begin{itemize}
+\item[(1)] It forms the integers $a(10)$ and $a(11)$ exactly ($429$ and $857$ digits) and checks $c_{10}\equiv0\pmod{19^2}$, $c_{10}\not\equiv0\pmod{19^3}$ and $c_{11}\equiv0\pmod{25}$.
+\item[(2)] It computes $L_{2^{11}}$ and $L_{2^{12}}$ modulo $40\cdot19^2$, $40\cdot19^3$ and $1000$ from the Fibonacci numbers, via $L_m=2F_{m+1}-F_m$ and fast doubling, without the recurrence $x\mapsto x^2-2$. This route is first checked against the listed terms.
+\end{itemize}
+It also confirms the period $9$ modulo $14440$ for $n<200$. The run takes about three seconds.
+
+We do not know whether $c_{10}$ is the first non-squarefree value: $c_8$ and $c_9$ have $106$ and $213$ digits and we have not factored them. A separate check shows that no square of a prime below $10^6$ divides any of $c_2,\dots,c_9$, while $19^2\mid c_{10}$ and $5^2\mid c_{11}$. The entry does not mention a disproof.
+
+\section{Remarks}
+The other two claims of the comment survive the same range: for odd $n\le11$ we found $55\mid c_n$, and $c_2,\dots,c_7$ are triangular and heptagonal. The squarefree claim is the fragile one. The numbers $c_n$ grow doubly exponentially, so the data available in 2004 reached only $c_7$, and small primes can divide $c_n$ to the second power only at sparse indices: for $p=19$ the first such index is $10$, for $p=5$ it is $11$. Heuristically, a prime $p$ contributes a square factor along a whole residue class of indices once it does so at one index, so non-squarefree values should be common among large $n$, not exceptional. This heuristic is not a proof, but the theorem already gives two infinite families.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} N. J. A. Sloane, Sequence A001566: $a(0)=3$; thereafter, $a(n)=a(n-1)^2-2$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A001566}.
+\end{thebibliography}
+\end{document}

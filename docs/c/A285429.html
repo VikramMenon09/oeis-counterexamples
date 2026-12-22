@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A285429: The limit of a(n)/n in OEIS A285429</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A252782.html">Previous</a><a href="A289004.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The frequency of 1 in the fixed point of 0 to 11, 1 to 100: a correction to a conjecture of Kimberling</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $a(n)$ is the position of the $n$th $1$ in the fixed point of $0\to11$, $1\to100$, then $a(n)/n\to(82+\sqrt3)/47$.</p><p class="by">Clark Kimberling, 2017, in <a href="https://oeis.org/A285429">A285429</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">In fact $a(n)/n\to(3+\sqrt{17})/4=1.78077\ldots$, while $(82+\sqrt3)/47=1.78153\ldots$.</p></section></div>
+<p class="tex sum">A numerical guess for the density of the 1s in a word built by a simple substitution rule was off in the fourth digit. The exact value, computed from the rule&#x27;s 2 by 2 matrix, is (3 + sqrt 17)/4.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A285429.pdf">Open the PDF</a><a href="../pdf/A285429.pdf" download>Download</a><a href="../code/A285429.py" download>Download the checking program</a></p>
+<object data="../pdf/A285429.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A285429.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A285429: positions of 1 in the fixed point w of s: 0 -&gt; 11, 1 -&gt; 100.
+# Conjecture (Kimberling, 2017): a(n)/n -&gt; (82 + sqrt(3))/47 = 1.78153...
+# We check that the limit is (3 + sqrt(17))/4 = 1.78077..., a different number.
+from fractions import Fraction as Fr
+
+DATA = [1,4,5,6,7,8,11,14,17,20,23,24,25,26,27,30,31,32,33,34,37,38,39,40,41,44,
+        45,46,47,48,51,52,53,54,55,58,61,64,67,70,71,72,73,74,77,80,83,86,89,90,
+        91,92,93,96,99,102,105,108,109,110,111,112,115,118]
+S = {&quot;0&quot;: &quot;11&quot;, &quot;1&quot;: &quot;100&quot;}
+
+# method 1: build s^k(1) letter by letter (a prefix of w, since s(1) starts with 1)
+words = [&quot;1&quot;]
+while len(words[-1]) &lt; 3 * 10**5:
+    words.append(&quot;&quot;.join(S[c] for c in words[-1]))
+w = words[-1]
+pos = [i + 1 for i, c in enumerate(w) if c == &quot;1&quot;]
+assert pos[:len(DATA)] == DATA
+assert all(words[k+1].startswith(words[k]) for k in range(len(words) - 1))
+
+# method 2: letter counts from the matrix M = [[0,2],[2,1]] (column j = counts in s(j))
+z, o, counts = 0, 1, []
+for k in range(80):
+    counts.append((z, o)); z, o = 2*o, 2*z + o
+assert all(counts[k] == (words[k].count(&quot;0&quot;), words[k].count(&quot;1&quot;)) for k in range(len(words)))
+
+# exact comparison of the two constants: c = (3+sqrt17)/4 &lt; K = (82+sqrt3)/47
+# &lt;=&gt; 47 sqrt17 &lt; 187 + 4 sqrt3 &lt;=&gt; 37553 &lt; 35017 + 1496 sqrt3 &lt;=&gt; 2536^2 &lt; 3*1496^2
+assert 47**2 * 17 == 37553 and 187**2 + 48 == 35017 and 2536**2 &lt; 3 * 1496**2
+
+def below_c(q):     # exact test q &lt; (3+sqrt17)/4 for a positive rational q
+    t = 4*q - 3
+    return t &lt; 0 or t*t &lt; 17
+def below_K(q):     # exact test q &lt; (82+sqrt3)/47
+    t = 47*q - 82
+    return t &lt; 0 or t*t &lt; 3
+# r_k = |s^k(1)| / #1(s^k(1)) alternates around c, and lies below K for all k &gt;= 14
+for k in range(2, 80):
+    q = Fr(sum(counts[k]), counts[k][1])
+    assert below_c(q) == (k % 2 == 0)
+    if k &gt;= 14: assert below_K(q)
+# for even k, s^k(1) ends in 1, so a(o_k) = |s^k(1)| exactly
+assert all(words[k][-1] == &quot;1&quot; and pos[counts[k][1] - 1] == len(words[k])
+           for k in range(2, len(words), 2))
+for n in (10**3, 10**4, 10**5):
+    print(&quot;a(%d)/%d = %.6f&quot; % (n, n, pos[n-1] / n))
+print(&quot;r_78 =&quot;, float(Fr(sum(counts[78]), counts[78][1])),
+      &quot; r_79 =&quot;, float(Fr(sum(counts[79]), counts[79][1])))
+print(&quot;(3+sqrt17)/4 = 1.780776..., (82+sqrt3)/47 = 1.781533...&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

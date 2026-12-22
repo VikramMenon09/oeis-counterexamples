@@ -1,0 +1,65 @@
+\section{Introduction}
+Let $T$ be the map on $0$--$1$ words that reads a word from left to right and replaces
+\[ 00\mapsto0010,\qquad 01\mapsto011,\qquad 10\mapsto010 \]
+without overlaps. If the next two letters are $11$, no rule applies, so one letter $1$ is copied and reading continues with the next letter; a single letter left at the end is also copied. This is how the Mathematica command \texttt{StringReplace}, used in the entry, works. Put $w_0=00$ and $w_{n+1}=T(w_n)$:
+\[ 00,\ \ 0010,\ \ 0010010,\ \ 00100100110,\ \ 001001001100101010,\ \dots \]
+Each word is a prefix of the next, and the limit word is \oeis{A289128}. Let $a(n)$ be the position of its $n$-th $0$; this is \oeis{A289129}: $1,2,4,5,7,8,11,12,\dots$. The entry states \cite{oeis}:
+\begin{quote}
+``Conjecture: a(n)/n -$>$ 5/2..., and 0 $<$ 5/2 - a(n)/n $<$ 3/2 for n $>$= 1.''
+\end{quote}
+\begin{conjecture}[Kimberling, 2017]
+$\lim_{n\to\infty}a(n)/n=5/2$.
+\end{conjecture}
+\noindent For a fixed point of an ordinary primitive substitution such a limit always exists. Here pairs of letters are replaced, and the limit turns out not to exist.
+
+\section{The structure of the word}
+\begin{proposition}\label{p}
+For $m\ge2$ and $k=2^m-1$,
+\[ w_{2m}=w_{2m-1}\,(01)^k0,\qquad w_{2m+1}=w_{2m}\,(011)^k0. \]
+\end{proposition}
+\begin{proof}
+Call a word \emph{closed} if reading it ends with a replaced pair. If $u$ is closed, then $T(uv)=T(u)T(v)$ for every $v$. We prove the two formulas together with the statement that $w_{2m-1}$ is closed, by induction on $m$.
+
+\emph{Start.} $w_3=00100100110$ is read as $00|10|01|00|1|10$, so it is closed, and
+\[ w_4=0010\,010\,011\,0010\,1\,010=w_3\,(01)^30 . \]
+
+\emph{From $w_{2m}$ to $w_{2m+1}$.} Let $w_{2m-1}$ be closed and $w_{2m}=w_{2m-1}(01)^k0$. Then
+\[ w_{2m+1}=T(w_{2m-1})\,T\bigl((01)^k0\bigr)=w_{2m}\,(011)^k0 . \]
+Reading $w_{2m}$ leaves its last letter $0$ over. So $w_{2m}=u0$, where $u$ is closed, and $w_{2m+1}=T(u)0$.
+
+\emph{From $w_{2m+1}$ to $w_{2m+2}$.} Now $w_{2m+1}=u\cdot0(011)^k0$, and $0(011)^k0=00(110)^k$ is read as $00|1|10|1|10|\cdots|1|10$. So $w_{2m+1}$ is closed, and
+\[ w_{2m+2}=T(u)\,0010\,(1010)^k=T(u)\,0\cdot0(10)^{2k+1}=w_{2m+1}\,(01)^{2k+1}0 , \]
+because $0(10)^j=(01)^j0$. Since $2k+1=2^{m+1}-1$, this is the first formula for $m+1$.
+\end{proof}
+\begin{theorem}
+For $m\ge2$,
+\[ a(3\cdot2^m-1)=7\cdot2^m-3m-4,\qquad a(4\cdot2^m-1)=10\cdot2^m-3m-6 . \]
+Hence $a(n)/n$ tends to $7/3$ along $n=3\cdot2^m-1$ and to $5/2$ along $n=4\cdot2^m-1$. The limit of $a(n)/n$ does not exist, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+The word $w_3$ has $11$ letters and $7$ zeros. The block $(01)^k0$ with $k=2^m-1$ has $2^{m+1}-1$ letters and $2^m$ zeros, and $(011)^k0$ has $3\cdot2^m-2$ letters and $2^m$ zeros. By Proposition~\ref{p}, $w_{2m+1}$ has
+\[ 11+\sum_{i=2}^m(5\cdot2^i-3)=10\cdot2^m-3m-6\ \mathrm{\ letters\ and\ }\ 7+\sum_{i=2}^m2\cdot2^i=4\cdot2^m-1\ \mathrm{\ zeros}. \]
+Removing the last block, $w_{2m}$ has $7\cdot2^m-3m-4$ letters and $3\cdot2^m-1$ zeros. Both words are prefixes of the limit word and end in $0$, so the position of their last zero is their length. This gives the two formulas, and the limits follow.
+\end{proof}
+\begin{corollary}
+Every number in $[7/3,5/2]$ is a limit point of $a(n)/n$.
+\end{corollary}
+\begin{proof}
+The word has no $111$, so $a(n+1)-a(n)\le3$ and consecutive values of $a(n)/n$ differ by $O(1/n)$. The ratio comes close to $7/3$ and to $5/2$ infinitely often, so it passes close to every number in between infinitely often.
+\end{proof}
+
+\section{Verification}
+The program in the appendix builds $w_0,\dots,w_{27}$ letter by letter with the replacement rule, reproduces the $62$ listed terms and the value $a(10000)=24058$ from the table linked in the entry. Independently it builds the word from the blocks of Proposition~\ref{p}, compares the two words, and checks the length, the number of zeros and both formulas of the theorem for $2\le m\le13$. All arithmetic is exact.
+\begin{center}
+\begin{tabular}{rrcrc}
+$m$ & $n=3\cdot2^m-1$ & $a(n)/n$ & $n=4\cdot2^m-1$ & $a(n)/n$\\\hline
+$5$ & $95$ & $2.157895$ & $127$ & $2.354331$\\
+$9$ & $1535$ & $2.314658$ & $2047$ & $2.485100$\\
+$13$ & $24575$ & $2.331679$ & $32767$ & $2.498703$
+\end{tabular}
+\end{center}
+
+\section{Remarks}
+The value $5/2$ is what one sees if the word is cut off after an odd number of steps, as in the entry's Mathematica program, which uses $w_{11}$. After an even number of steps one would guess $7/3$.
+
+The complementary sequence \oeis{A289130}, the positions of the $1$s, is conjectured to satisfy $a(n)/n\to5/3$. The same counts show that it has the subsequence limits $5/3$ and $7/4$, so that limit does not exist either.

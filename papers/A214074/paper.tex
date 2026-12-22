@@ -1,0 +1,84 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[A counterexample in A214074]{The least $m$ with $\gcd(2^n-m,3^n-m)=1$ equals $3$ at $n=1186095$, outside the conjectured class $n\equiv121\pmod{330}$}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A05, 11A07, 11Y55}
+\keywords{greatest common divisor, multiplicative order, powers of 2 and 3, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least $m\ge1$ such that $2^n-m$ and $3^n-m$ are coprime. Kimberling's OEIS entry A214074 conjectures that $a(n)=3$ exactly when $n\equiv121\pmod{330}$. We show that $a(1186095)=3$ although $1186095\equiv75\pmod{330}$: the primes $88681$ and $1210483$ divide $\gcd(2^n-1,3^n-1)$ and $\gcd(2^n-2,3^n-2)$ respectively, and $\gcd(2^n-3,3^n-3)=1$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the least integer $m\ge1$ such that $2^n-m$ and $3^n-m$ are coprime. This is sequence \oeis{A214074} \cite{oeis}, contributed by Clark Kimberling on July 27, 2012, with a table of $a(1),\dots,a(1000)$. The first terms are
+\[ 1,1,1,2,1,2,1,2,1,2,2,2,1,1,1,2,1,2,1,2,\dots \]
+For instance $\gcd(2^6-1,3^6-1)=\gcd(63,728)=7$ and $\gcd(62,727)=1$, so $a(6)=2$. The value $3$ first occurs at $n=121$. The entry states:
+\begin{quote}
+``Conjecture: a(n) = 3 if and only if n = 330*k-209 for some k$>$=1.''
+\end{quote}
+\begin{conjecture}
+$a(n)=3$ if and only if $n\equiv121\pmod{330}$.
+\end{conjecture}
+The ``if'' direction has a clear source. A prime $p$ divides $\gcd(2^n-m,3^n-m)$ exactly when $2^n\equiv3^n\equiv m\pmod p$, and for fixed $p$ and $m$ the set of such $n$ is empty or a residue class modulo $\operatorname{lcm}(\operatorname{ord}_p2,\operatorname{ord}_p3)$. For $p=23$ both $2$ and $3$ have order $11$, so $23\mid\gcd(2^n-1,3^n-1)$ whenever $11\mid n$. For $p=331$ we have $\operatorname{ord}_{331}2=30$, $\operatorname{ord}_{331}3=330$ and $3^{121}\equiv2\pmod{331}$, so $331\mid\gcd(2^n-2,3^n-2)$ exactly when $n\equiv121\pmod{330}$. Since $121=11^2$, every $n\equiv121\pmod{330}$ is a multiple of $11$, and therefore $a(n)\ge3$ on the whole class. The conjecture asserts that no other pair of primes ever blocks both $m=1$ and $m=2$.
+
+\section{The counterexample}
+\begin{theorem}
+Let $n=1186095=3\cdot5\cdot107\cdot739$. Then $a(n)=3$, while $n\equiv75\pmod{330}$. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+The numbers $p=88681$ and $q=1210483$ are prime (trial division up to their square roots).
+
+\emph{$m=1$ fails.} Modulo $p$, both $2$ and $3$ have order $11085=3\cdot5\cdot739$ (note $p-1=2^3\cdot3\cdot5\cdot739$). Since $n=107\cdot11085$, we get $2^n\equiv3^n\equiv1\pmod p$, so $p\mid\gcd(2^n-1,3^n-1)$.
+
+\emph{$m=2$ fails.} Modulo $q$, the order of $2$ is $182$ and the order of $3$ is $403494=182\cdot2217$; here $q-1=2\cdot3^2\cdot7\cdot13\cdot739$. Because $n-1=182\cdot6517$, we have $2^n\equiv2\pmod q$. Because $n=379107+2\cdot403494$ and $3^{379107}\equiv2\pmod q$, we have $3^n\equiv2\pmod q$. So $q\mid\gcd(2^n-2,3^n-2)$.
+
+\emph{$m=3$ succeeds.} A direct computation gives $\gcd(2^n-3,3^n-3)=1$; see Section~3.
+
+Therefore $a(n)=3$. Finally $1186095=330\cdot3594+75$, and $330k-209\equiv121\pmod{330}$, so $n$ is not of the conjectured form.
+\end{proof}
+
+\noindent In fact $\gcd(2^n-1,3^n-1)=88681$ and $\gcd(2^n-2,3^n-2)=1210483$ exactly. The integers $n$ for which $q$ blocks $m=2$ form the class $n\equiv379107\pmod{403494}$. Its first two members, $379107$ and $782601$, have $\gcd(2^n-1,3^n-1)=1$ and so $a(n)=1$. The third member, $1186095$, is also a multiple of $11085$, so $p$ blocks $m=1$ as well.
+
+\section{Verification}
+\emph{Method 1.} With the GMP library (through \texttt{gmpy2}) we computed $\gcd(2^n-m,3^n-m)$ for $m=1,2,3$ and $n=1186095$, obtaining $88681$, $1210483$ and $1$, in about one second. The operands have about $1.19$ and $1.88$ million bits.
+
+\emph{Method 2.} The program in the appendix uses only Python's built-in integers, whose gcd routine is independent of GMP. It reproduces the $99$ listed terms of the entry from the definition, checks the conjecture for $n\le2000$, verifies the order and residue facts used in the proof with modular exponentiation, and recomputes the three gcds. It finishes in about $14$ seconds.
+
+\emph{Range checked.} Computing $a(n)$ directly from the definition for every $n\le 150000$ gives no counterexample, so the least counterexample lies in $(150000,\,1186095]$. We do not know whether $1186095$ is the least one. A separate search shows that the only primes $q<2\cdot10^6$ that divide $\gcd(2^n-2,3^n-2)$ for some $n$ are $331$ and $1210483$.
+
+\section{Remarks}
+For $a(n)\ge3$ some prime must divide both $2^n-2$ and $3^n-2$, which forces $2^{n-1}\equiv1$ and $3^n\equiv2$ modulo that prime. Such primes are rare: below $2\cdot10^6$ there are only $331$ and $1210483$. The first one acts on a class of modulus $330$, which every table up to $n=1000$ shows clearly. The second acts on a class of modulus $403494$, and it only produces $a(n)=3$ where it meets a blocking prime for $m=1$ too. Here that prime is $88681$, which divides $\gcd(2^n-1,3^n-1)$ for every $n\equiv0\pmod{11085}$. Both moduli share the factor $739$, which is what makes the two classes compatible at a moderate size.
+
+What survives is the ``if'' direction: $a(n)\ge3$ for every $n\equiv121\pmod{330}$, and $a(n)=3$ there unless $2^n-3$ and $3^n-3$ also share a factor. The conjecture's form is natural for an extrapolation from $1000$ terms, where every value $3$ comes from the primes $23$ and $331$.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} C. Kimberling, Sequence A214074: Least $m>0$ such that $2^n-m$ and $3^n-m$ are relatively prime, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A214074}.
+\end{thebibliography}
+\end{document}

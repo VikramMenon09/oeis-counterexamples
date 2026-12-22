@@ -1,0 +1,36 @@
+{
+ "id": "A071069",
+ "title": "A counterexample to the weak conjecture in OEIS A071069 on cubes just above squares",
+ "short_title": "The weak conjecture of A071069 fails",
+ "msc": "11D25 (primary); 11Y50 (secondary)",
+ "keywords": "Hall's conjecture, Mordell equation, cubes and squares, OEIS A071069, counterexample",
+ "abstract": "For a positive integer $k$ let $f(k)$ be the amount by which the smallest cube that is at least $k^2$ exceeds $k^2$, and let $a(n)$ be the least $f(k)$ over the integers $k$ strictly between $n^3$ and $(n+1)^3$ (OEIS A071069). Cloitre conjectured in 2002 that $a(n) > n$ for every $n$. We show that $a(606) = 207$, coming from the identity $367806^3 = 223063347^2 + 207$, and that $n = 606$ is the smallest counterexample. The identity is one of the known good examples for Hall's conjecture.",
+ "refs": [
+  [
+   "oeis71069",
+   "B.~Cloitre, \\emph{Minimum of A070923(k) over the integers k between consecutive cubes}, The On-Line Encyclopedia of Integer Sequences, entry A071069 (2002)."
+  ],
+  [
+   "oeis70923",
+   "\\emph{The smallest nonnegative value of the form x\\textasciicircum 3 minus n\\textasciicircum 2}, The On-Line Encyclopedia of Integer Sequences, entry A070923."
+  ],
+  [
+   "oeis199496",
+   "\\emph{Good examples of a tightened Hall's conjecture}, The On-Line Encyclopedia of Integer Sequences, entry A199496."
+  ]
+ ],
+ "area": "Diophantine",
+ "conjecture_verbatim": "Weak conjecture : a(n)>n for any n.",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "For every $n\\ge1$ and every integer $k$ with $n^3<k<(n+1)^3$, the least nonnegative value of $x^3-k^2$ exceeds $n$.",
+ "counterexample_tex": "For $n=606$ and $k=223063347$ one has $367806^3-k^2=207<606$, so $a(606)=207$.",
+ "summary": "The conjecture says a cube can never sit just above the square of a number k by less than about the cube root of k. The cube of 367806 exceeds the square of 223063347 by only 207, while the cube root of 223063347 is about 606.",
+ "verify_seconds": 3,
+ "listed_terms": 53,
+ "first_failure": "a(606) = 207 < 606",
+ "oeis": "A071069",
+ "listed_n": 53,
+ "fail_n": 606,
+ "fail_label": null
+}

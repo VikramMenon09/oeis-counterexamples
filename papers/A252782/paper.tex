@@ -1,0 +1,114 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Growth of the Euler transform diagonal]{Euler transforms of $n$-th powers grow like $3^{n^2/3}$: a conjectured constant corrected}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{05A16 (primary); 05A17, 11P82 (secondary)}
+\keywords{asymptotic enumeration, partitions, Euler transform, growth constant, OEIS A252782}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the coefficient of $x^n$ in $\prod_{k\ge1}(1-x^k)^{-k^n}$ (OEIS A252782). The entry conjectures that $a(n)^{1/n^{\scriptstyle 2}}$ tends to $e^{1/e}=1.444667\ldots$. We prove $3^{nm}/m^m\le a(n)\le2^{n-1}3^{n^{\scriptstyle 2}/3}$ with $m=\lfloor n/3\rfloor$, so the limit is $3^{1/3}=1.442249\ldots$ and the conjecture is false.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $a(n)$ be the coefficient of $x^n$ in $\displaystyle \prod_{k\ge1}(1-x^k)^{-k^n}$. This is sequence \oeis{A252782}
+\cite{oeis252782}, which begins $1,1,5,36,490,12729,689896,\dots$ at $n=0$. The entry records:
+
+\begin{conjecture}[Kotesovec, 2016]
+$\lim_{n\to\infty}a(n)^{1/n^{\scriptstyle 2}}=\exp(\exp(-1))=1.444667861\ldots$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:main}
+For all $n\ge3$, with $m=\lfloor n/3\rfloor$,
+\begin{equation}\label{eq:bounds}
+  \frac{3^{nm}}{m^m}\le a(n)\le2^{n-1}\,3^{n^{\scriptstyle 2}/3}.
+\end{equation}
+Hence $a(n)^{1/n^{\scriptstyle 2}}\to3^{1/3}=1.442249570\ldots$, and the conjecture is false. In particular
+$a(n)^{1/n^{\scriptstyle 2}}<1.44466<e^{1/e}$ for every $n\ge416$.
+\end{theorem}
+
+\section{Proof}
+
+Expanding the product gives a sum over the partitions of $n$. If the partition has $m_k$ parts
+equal to $k$, then
+\begin{equation}\label{eq:sum}
+  a(n)=\sum_{\sum_kk\,m_k=n}\;\prod_k\binom{k^n+m_k-1}{m_k}.
+\end{equation}
+
+\emph{Upper bound.} The number $\binom{N+m-1}m$ counts multisets of size $m$ from $N$ colours, and there are $N^m$ sequences
+of length $m$, so $\binom{N+m-1}m\le N^m$. So the term of a partition with parts
+$\lambda_1,\dots,\lambda_r$ is at most $\prod_k(k^n)^{m_k}=(\lambda_1\cdots\lambda_r)^n$. For every
+integer $k\ge1$ we have $k^3\le3^k$: equality holds at $k=3$, the cases $k=1,2$ are clear, and for
+$k\ge3$ the ratio $(k+1)^3/k^3\le64/27$ is less than $3$. Thus $k\le3^{k/3}$ and
+$\lambda_1\cdots\lambda_r\le3^{n/3}$, so each term is at most $3^{n^{\scriptstyle 2}/3}$. The number of partitions of
+$n$ is at most the number of compositions, $2^{n-1}$. This gives the right side of \eqref{eq:bounds}.
+
+\emph{Lower bound.} Write $n=3m+r$ with $r\in\{0,1,2\}$. Keep only the partition with $m$ parts equal
+to $3$ and, if $r>0$, one part equal to $r$. Its term is at least $\binom{3^n+m-1}{m}$, because the other factor $\binom{r^n}1$ is at least $1$. Since
+$\binom{N+m-1}m\ge N^m/m!\ge N^m/m^m$, the term is at least $3^{nm}/m^m$.
+
+\emph{Limit.} The $n^2$-th root of the upper bound is at most $2^{1/n}\,3^{1/3}$. For the lower bound,
+$nm/n^2\to1/3$ and $(m\log m)/n^2\to0$. Both sides tend to $3^{1/3}$.
+
+\emph{Comparison with $e^{1/e}$.} The function $x^{1/x}$ on $x>0$ has its only maximum at $x=e$, so
+$3^{1/3}<e^{1/e}$. For explicit numbers, $1.44225^3>3$ gives $3^{1/3}<1.44225$, and a partial sum of the
+exponential series gives $e^{1/e}>1.44466$. Finally $2\cdot1.44225^{416}<1.44466^{416}$, so
+$2^{1/n}\cdot1.44225<1.44466$ for all $n\ge416$. \qed
+
+\section{Verification}
+
+The script \texttt{verify.py} runs in about ten seconds and uses only integers and fractions.
+\begin{enumerate}
+\item It computes $a(n)$ by multiplying truncated power series and reproduces the $16$ listed
+  terms.
+\item It recomputes $a(n)$ for $n\le30$ from \eqref{eq:sum} by enumerating partitions. The values
+  agree, and the bound on each single term is checked as well.
+\item It checks both inequalities in \eqref{eq:bounds} for $3\le n\le80$ and for $n=120,180,240$.
+\item It checks $1.44225^3>3$, $e^{1/e}>1.44466$ and $2\cdot1.44225^{416}<1.44466^{416}$ exactly.
+\end{enumerate}
+The statement concerns a limit, so no single term refutes it. The published table stops at $n=80$, where
+$a(n)^{1/n^{\scriptstyle 2}}=1.42782\ldots$ is still below both candidate limits.
+
+\section{Remarks}
+
+In words, $a(n)$ counts the multisets of coloured parts with sum $n$ in which a part of size $k$ comes in
+$k^n$ colours. The number of colours is so large that the colouring dominates everything else, and the
+count is governed by the partition of $n$ with the largest product of parts. That is the classical problem
+solved by using threes. The conjectured value has a natural source. If parts of any real size $x$ were allowed, the largest
+product of parts with sum $n$ would be $(x^{1/x})^n$ with $x=e$, which would give the limit $e^{1/e}$. Parts
+are integers, though, and the best integer part is $3$. The two constants differ by less than $0.2\%$,
+and the factor $m^m$ in \eqref{eq:bounds} makes the convergence slow: at $n=240$ the root is still only
+$1.43541\ldots$. That is why the numbers alone do not settle the question. The same argument applies to \oeis{A270917}, where the parts of
+each colour must be distinct.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis252782} A.~P.~Heinz, \emph{a(n) = n-th term of Euler transform of n-th powers}, The On-Line Encyclopedia of Integer Sequences, entry A252782 (2014).
+\end{thebibliography}
+\end{document}

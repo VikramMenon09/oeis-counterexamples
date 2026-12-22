@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Records in a divisor-count permutation]{Record positions in a divisor-count permutation of the integers do not follow the conjectured recurrence}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A25, 11B83, 11B37}
+\keywords{number of divisors, greedy permutation, records, linear recurrence}
+\begin{document}
+\begin{abstract}
+Let $b(1)=1$ and let $b(n)$ be the least unused positive integer whose number of divisors differs by exactly $1$ from that of $b(n-1)$. Wu conjectured in the OEIS that the positions $a(n)$ of the records of $b$ satisfy $a(n)=2a(n-1)-a(n-2)$ for $n>23$, so that from $9687$ on every second term is a record. We show that this holds up to the record $b(13283)=29^6$ and then fails: the next record is at $13299$, not at $13285$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Write $d(m)$ for the number of divisors of $m$. Sequence \oeis{A111390}, due to Leroy Quet, is defined by $b(1)=1$ and the greedy rule
+\[b(n)=\min\{k\ge1:\ k\ne b(1),\dots,b(n-1),\ |d(k)-d(b(n-1))|=1\}.\]
+It begins $1,2,4,3,9,5,25,6,16,8,49,7,121,\dots$. Sequence \oeis{A114111}, due to Klaus Brockhaus, lists the positions $a(1)<a(2)<\cdots$ at which $b$ takes a value larger than all earlier ones. The entry \cite{oeis} lists $51$ terms:
+\[1,2,3,5,7,11,13,19,29,31,\dots,41,67,69,71,73,75,77,9687,9689,\dots,9743,9745 .\]
+From $a(22)=9687$ on, every second position in the list is a record. The entry records the following conjecture of Chai Wah Wu (July 27, 2022), together with the equivalent rational generating function.
+\begin{conjecture}
+$a(n)=2a(n-1)-a(n-2)$ for $n>23$.
+\end{conjecture}
+\noindent Since $a(22)=9687$ and $a(23)=9689$, the conjecture says that $a(n)=9687+2(n-22)$ for all $n\ge22$.
+
+\section{The counterexample}
+\begin{lemma}\label{lem:parity}
+$b(n)$ is a perfect square if and only if $n$ is odd.
+\end{lemma}
+\begin{proof}
+The numbers $d(b(1)),d(b(2)),\dots$ start at $1$ and change by $\pm1$ at each step, so $d(b(n))$ is odd exactly when $n$ is odd. A positive integer has an odd number of divisors exactly when it is a square.
+\end{proof}
+So the conjecture says that from position $9687$ on, the squares in the sequence appear in increasing order.
+\begin{theorem}\label{thm:main}
+The conjecture is false. We have $a(n)=9687+2(n-22)$ for $22\le n\le1820$, so that $a(1820)=13283$, but $a(1821)=13299$ instead of $13285$.
+\end{theorem}
+\begin{proof}
+The sequence $b$ is computed exactly from its definition, as described in Section~\ref{sec:ver}. The values around the failure are as follows.
+\begin{center}
+\begin{tabular}{rrlr}
+$n$ & $b(n)$ & factorisation & $d(b(n))$\\\hline
+$13280$ & $26529$ & $3\cdot37\cdot239$ & $8$\\
+$13281$ & $594628225$ & $5^2\cdot4877^2$ & $9$\\
+$13282$ & $26537$ & $7\cdot17\cdot223$ & $8$\\
+$13283$ & $594823321$ & $29^6$ & $7$\\
+$13284$ & $244$ & $2^2\cdot61$ & $6$\\
+$13285$ & $163047361$ & $113^4$ & $5$\\
+$13286$ & $245$ & $5\cdot7^2$ & $6$\\
+$13287$ & $260144641$ & $127^4$ & $5$
+\end{tabular}
+\end{center}
+Positions $9687,9689,\dots,13283$ all carry records, and $b(13283)=29^6$ is the largest value so far. Since $b(13285)=113^4<29^6$, position $13285$ is not a record. Positions $13287,13289,\dots,13297$ carry $127^4,131^4,137^4,139^4,149^4,151^4$. All are below $29^6$, because $151^4=519885601$. The even positions from $13284$ to $13298$ carry non-squares below $320$. Finally $b(13299)=157^4=607573201>29^6$, so the next record is at $13299$.
+\end{proof}
+The table shows why the pattern breaks. During the long run of records the sequence mostly alternates between $d=8$ and $d=9$. After a term with $d=8$ the rule takes the smaller of two numbers: the least unused number with nine divisors and the least unused number with seven, which is a sixth power $p^6$. After $b(13282)$ these are $24394^2=595067236$ and $29^6=24389^2=594823321$, so $29^6$ wins. (Among the roots $24386,\dots,24394$ only $24394=2\cdot12197$ has a square with nine divisors.) From $d=7$ the next term has $d=6$ or $d=8$, and small numbers with six divisors are still unused. So $244$ is taken, and then the choice is between $113^4$ and $31^6$. The sequence now runs through fourth powers of primes that are far below the current record.
+
+\section{Verification}\label{sec:ver}
+The program in the appendix computes $b(1),\dots,b(13301)$ twice, with integers only.
+\emph{Method A} obtains $d(m)$ for $m\le10^5$ and $d(m^2)=\sum_{k\mid m}2^{\omega(k)}$ for $m\le30000$ by sieving, and keeps one increasing queue for each number of divisors. \emph{Method B} obtains the divisor counts from a search over prime factorisations and applies the greedy rule literally, by scanning all unused candidates in increasing order. By Lemma~\ref{lem:parity} only squares compete at odd positions and only non-squares at even positions. All chosen squares are below $30000^2$ and all chosen non-squares are below $10^5$, so no candidate outside the tables could have been smaller. The two methods agree in all $13301$ terms. They reproduce the $64$ listed terms of \oeis{A111390}, the terms $b(65),\dots,b(76)$ given there in a comment by Brockhaus, and the $51$ listed terms of \oeis{A114111}. The run takes about $1.6$ seconds. The computation covers every $n\le1821$, so $n=1821$ is the first failure.
+
+\section{Remarks}
+The entry \cite{perm} states, without proof, that $b$ is a permutation of the positive integers. If so, no later run of this kind can last forever. Suppose that from some position on every odd position is a record. Then all sufficiently large squares appear in increasing order, so $p^2$ and $(p+1)^2$ occupy consecutive odd positions for every large prime $p$, and their divisor counts differ by at most $2$. But for a prime $p\equiv5\pmod6$ we have $d(p^2)=3$, while $36\mid(p+1)^2$ gives $d((p+1)^2)\ge9$. This is a contradiction. So, granting the permutation property, the recurrence cannot hold from any point on.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} K. Brockhaus, Sequence A114111: Where records occur in A111390, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A114111}.
+\bibitem{perm} L. Quet, Sequence A111390, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A111390}.
+\end{thebibliography}
+\end{document}

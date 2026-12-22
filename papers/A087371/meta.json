@@ -1,0 +1,32 @@
+{
+ "id": "A087371",
+ "title": "The least $k$ with $10^k+2n-1$ prime is unbounded: a counterexample to a conjecture of Murthy",
+ "short_title": "Least $k$ with $10^k+2n-1$ prime",
+ "msc": "11A41, 11N13, 11Y11",
+ "keywords": "primes of special form, Chinese remainder theorem, Dirichlet's theorem, covering congruences",
+ "abstract": "Let $a(n)$ be the least $k$ such that $10^k+2n-1$ is a prime greater than $10$, or $0$ if there is no such $k$. Murthy conjectured in the OEIS that $a(n)$ is bounded. We show with the Chinese remainder theorem and Dirichlet's theorem on primes in progressions that every positive integer is a value of $a$. Explicitly, $a(176)=263$, with $10^{263}+351$ proved prime, and $a(1267391619451)=24$.",
+ "refs": [
+  [
+   "oeis",
+   "A. Murthy, Sequence A087371: Smallest $k$ such that $10^k+2n-1$ is a prime $>10$, or $0$ if no such $k$ exists, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A087371}."
+  ],
+  [
+   "pari",
+   "The PARI~Group, \\emph{PARI/GP}, version 2.15, Univ.\\ Bordeaux, \\url{https://pari.math.u-bordeaux.fr/}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: There exists a finite M such that a(n) < M for all n.",
+ "proposer": "Amarnath Murthy",
+ "year": 2003,
+ "conjecture_tex": "There is a finite bound $M$ such that the least $k$ making $10^k+2n-1$ a prime greater than $10$ (or $0$ if none exists) is less than $M$ for every $n$.",
+ "counterexample_tex": "For every $K\\ge1$ infinitely many $n$ have $a(n)=K$; for instance $a(176)=263$, since $10^k+351$ is composite for $k<263$ and $10^{263}+351$ is prime.",
+ "summary": "Adding an odd number to a power of 10 was conjectured to give a prime after a bounded number of tries. In fact the number of tries can be as large as you like: the odd number 351 needs 263 tries, and congruences can force any given number of failures before the first prime.",
+ "verify_seconds": 3.5,
+ "listed_terms": 105,
+ "first_failure": "unbounded; first value above the data maximum 6 is a(176) = 263",
+ "oeis": "A087371",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "no bound exists"
+}

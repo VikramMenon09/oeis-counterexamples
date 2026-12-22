@@ -1,0 +1,32 @@
+{
+ "id": "A072923",
+ "title": "The proportion of k up to n with floor of (1+1/k) to the n-th power prime tends to 0.461, not 0.47",
+ "short_title": "Prime integer parts of (1+1/k) to the n",
+ "msc": "11N05 (primary); 11A41, 11B83 (secondary)",
+ "keywords": "prime values, floor functions, asymptotic constants, Rosser--Schoenfeld bounds",
+ "abstract": "Let $a(n)$ be the number of $k\\le n$ for which $\\lfloor(1+1/k)^n\\rfloor$ is prime (OEIS A072923). Cloitre conjectured in 2002 that $a(n)\\sim Cn$ with $C=0.47\\ldots$. We prove that $a(n)/n$ tends to $C_0=1-1/\\log3+\\sum_{p\\ge3}(1/\\log p-1/\\log(p+1))$, the sum over primes, and certify $0.4571<C_0<0.4625$ with interval arithmetic and an explicit tail bound. A floating-point evaluation gives $C_0\\approx0.461$, so the conjectured constant is wrong in its second digit.",
+ "refs": [
+  [
+   "oeis72923",
+   "B.~Cloitre, \\emph{Number of primes of the form floor($(1+1/k)^n$), $1\\le k\\le n$}, The On-Line Encyclopedia of Integer Sequences, entry A072923 (2002)."
+  ],
+  [
+   "rs62",
+   "J.~B.~Rosser and L.~Schoenfeld, \\emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. 6 (1962), 64--94."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: a(n) is asymptotic to C*n with C = 0.47......",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "The number of $k\\le n$ for which $\\lfloor(1+1/k)^n\\rfloor$ is prime is asymptotic to $Cn$, where $C=0.47\\ldots$.",
+ "counterexample_tex": "The proportion does converge, but to an explicit constant $C_0$ with $0.4571<C_0<0.4625$.",
+ "summary": "As k runs from 1 to n, the integer part of (1+1/k)^n takes each small prime value on a whole block of consecutive k, and the length of each block can be computed. Adding up the blocks shows that the proportion of k giving a prime tends to about 0.461, not the conjectured 0.47.",
+ "verify_seconds": 3,
+ "listed_terms": "n = 1..75 (b-file to n = 10000)",
+ "first_failure": "No finite failure exists for an asymptotic claim; the limit is about 0.461, and a(n)/n is 0.4629 at n = 10000",
+ "oeis": "A072923",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong constant"
+}

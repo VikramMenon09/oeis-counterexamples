@@ -1,0 +1,101 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Palindromes with palindromic prime factors]{A counterexample to a finiteness conjecture of Pfoertner on palindromes with palindromic prime factors}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A63, 11A51}
+\keywords{palindrome, palindromic prime, factorization, digits, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the smallest decimal palindrome with exactly $n$ prime factors, counted with multiplicity, all of them palindromic. Terms are known for $n\le13$ and $n=15,16,20$, and Pfoertner conjectured that no others exist. We give an explicit 54-digit palindrome with exactly $17$ palindromic prime factors, so $a(17)$ exists. The same method shows that $a(14)$ and $a(21)$ exist.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $a(n)$ be the smallest decimal palindrome that is a product of exactly $n$ palindromic primes, counted with multiplicity. This is \oeis{A046385}, with terms
+\[1,2,4,8,88,252,2772,82728,2112,4224,8448,236989632,48384,2977792\]
+for $0\le n\le13$. A comment in the entry adds three further values, $a(15)=405504$, $a(16)=40955904$ and $a(20)=677707776$, notes that any other term would have at least 18 digits, and continues \cite{A046385}:
+
+\begin{conjecture}[Pfoertner, 2019]
+The sequence is finite and has no other terms than those shown here.
+\end{conjecture}
+
+In particular the conjecture asserts that no palindrome has exactly $17$ prime factors, all palindromic. We construct one.
+
+\section{The counterexample}
+\begin{lemma}\label{l}
+Let $M$ be a palindrome with $\ell$ digits whose last digit is not $0$, and let
+\[Q=10^{2b}+10^{2b-a}+10^{b}+10^{a}+1,\qquad a\ge\ell,\quad b-a\ge\ell .\]
+Then $Q$ and $MQ$ are palindromes.
+\end{lemma}
+\begin{proof}
+The exponents $0,a,b,2b-a,2b$ are symmetric about $b$, and consecutive ones differ by $a$ or $b-a$, hence by at least $\ell$. So $MQ$ is written as five non-overlapping copies of $M$, separated by blocks of $a-\ell$, $b-a-\ell$, $b-a-\ell$ and $a-\ell$ zeros. This string is symmetric because $M$ is.
+\end{proof}
+
+If moreover $Q$ is prime and $M$ is a product of $n$ palindromic primes, then $MQ$ is a palindrome with exactly $n+1$ prime factors, all palindromic.
+
+\begin{theorem}
+The number $Q=10^{46}+10^{33}+10^{23}+10^{13}+1$ is a palindromic prime, and
+\[X=40955904\cdot Q=409559040000040955904004095590400409559040000040955904\]
+is a palindrome with exactly $17$ prime factors, all palindromic:
+\[X=2^{12}\cdot3^2\cdot11\cdot101\cdot Q .\]
+Hence $a(17)$ exists, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Take $M=40955904=2^{12}\cdot3^2\cdot11\cdot101$, with $12+2+1+1=16$ prime factors, $\ell=8$, $a=13$ and $b=23$. Then $a\ge8$ and $b-a=10\ge8$, so Lemma~\ref{l} applies. It remains to prove that $Q$ is prime. We have
+\[Q-1=2^{13}\cdot5^{13}\cdot17\cdot1229\cdot5030702572783\cdot U ,\]
+where $5030702572783$ is prime by trial division. The product $F$ of the displayed factors other than $U$ exceeds $\sqrt Q$. For each prime $s\mid F$ the base
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$s$ & $2$ & $5$ & $17$ & $1229$ & $5030702572783$\\
+$g$ & $3$ & $2$ & $2$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+satisfies $g^{Q-1}\equiv1\pmod Q$ and $\gcd(g^{(Q-1)/s}-1,Q)=1$. By Pocklington's criterion $Q$ is prime.
+\end{proof}
+
+\begin{corollary}
+The terms $a(14)$ and $a(21)$ also exist.
+\end{corollary}
+\begin{proof}
+Use the same $Q$ with $M=a(13)=2977792$, which has $7$ digits, and with $M=a(20)=677707776$, which has $9$ digits. The conditions $a=13\ge\ell$ and $b-a=10\ge\ell$ hold in both cases.
+\end{proof}
+
+\section{Verification}
+The program in the appendix checks that the 14 listed terms are palindromes with the stated factor counts, and recomputes $a(n)$ from the definition for $1\le n\le6$ and $8\le n\le10$. It then runs the Pocklington proof with trial division for the auxiliary primes, multiplies out the factors of the three palindromes and tests each factor and each product for symmetry. The digit string of $X$ is confirmed a second time by concatenating copies of $40955904$ and zeros. The primality of $Q$ was also confirmed with the proving routine of PARI/GP.
+
+\section{Remarks}
+We do not claim that $X$ is the smallest palindrome with $17$ palindromic prime factors, only that one exists. The construction can be repeated with $M=X$ and a longer sparse prime $Q'$. Since the number of admissible pairs $(a,b)$ is unlimited, one expects heuristically that primes $Q'$ of this shape always turn up, and then $a(n)$ would exist for every $n$. The conjecture was natural because an exhaustive search over small palindromes only sees products with very smooth cofactors. Large sparse palindromic primes lie far beyond the range of such a search.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{A046385} OEIS Foundation Inc., \emph{Smallest palindrome with exactly $n$ palindromic prime factors (counted with multiplicity), and no other prime factors}, entry A046385 in The On-Line Encyclopedia of Integer Sequences, P. De Geest, Jun 15 1998; conjecture of H. Pfoertner, Aug 13 2019.
+\end{thebibliography}
+\end{document}

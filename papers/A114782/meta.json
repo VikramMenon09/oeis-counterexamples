@@ -1,0 +1,28 @@
+{
+ "id": "A114782",
+ "title": "Primes $p\\equiv1\\pmod 3$ for which $10^k+p$ is never prime",
+ "short_title": "Primes $p$ with $10^k+p$ never prime",
+ "msc": "11A41, 11A07, 11A63",
+ "keywords": "covering congruences, primes, decimal digits, counterexample",
+ "abstract": "If a prime $p$ is $2$ modulo $3$, then $10^k+p$ is always divisible by $3$. Murthy conjectured in the OEIS that for every other prime $p$ some $10^k+p$, with $k$ at least the number of digits of $p$, is prime. We show that $p=58905109$ is a counterexample: every $10^k+p$ is divisible by one of $11$, $73$, $101$, $137$. There are infinitely many such primes.",
+ "refs": [
+  [
+   "oeis",
+   "A. Murthy, Sequence A114782: Smallest prime of the form $10^k+\\mathrm{prime}(n)$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A114782}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture a(n) = 0 iff prime(n) + 1 == 0 (mod 3).",
+ "proposer": "Amarnath Murthy",
+ "year": 2005,
+ "conjecture_tex": "For the $n$th prime $p$, the numbers $10^k+p$ (with $10^k>p$) are all composite if and only if $p\\equiv2\\pmod3$.",
+ "counterexample_tex": "The prime $p=58905109$ is $\\equiv1\\pmod3$, yet every $10^k+p$ is divisible by $11$, $73$, $101$ or $137$.",
+ "summary": "Put a 1 and enough zeros in front of a prime: unless 3 always divides the result, a prime was expected to turn up eventually. For 58,905,109 it never does, because 11, 73, 101 or 137 always divides.",
+ "verify_seconds": 0.1,
+ "listed_terms": 62,
+ "first_failure": "prime(n) = 58905109 (explicit; not claimed smallest)",
+ "oeis": "A114782",
+ "listed_n": 293,
+ "fail_n": 58905109,
+ "fail_label": null
+}

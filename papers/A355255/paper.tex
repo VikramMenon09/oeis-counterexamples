@@ -1,0 +1,78 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Differences of binary necklaces]{A counterexample to a power-of-two conjecture of Kagey on differences of binary necklaces}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{05A05, 37B15, 11T06}
+\keywords{necklace, first differences modulo 2, cellular automaton, period, finite field, counterexample}
+\begin{document}
+\begin{abstract}
+Start with the binary necklace of length $m$ containing a single $1$ and repeatedly take first differences modulo $2$. Let $a(m,1)$ be the number of distinct necklaces that appear. Kagey conjectured that $a(m,1)$ is a power of $2$ whenever $m$ is not. We prove that $a(37,1)=87382=2\cdot43691$, so the conjecture is false, and that $m=37$ is the smallest exception.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Given a binary word $x_0x_1\cdots x_{m-1}$ arranged in a circle, replace it by the word of cyclic first differences modulo $2$, with entries $x_i+x_{i+1}$. Words that differ by a rotation represent the same necklace. In the table \oeis{A355255}, $a(m,k)$ is the number of distinct necklaces met when this step is repeated, starting from the $m$-bead word given by $k$ in binary. For $k=1$ the starting necklace has a single $1$. The entry lists $a(m,1)$ for $1\le m\le30$ as
+\[2,3,2,5,4,4,8,9,8,8,32,8,64,16,16,17,16,16,512,16,64,64,2048,16,1024,\dots\]
+and states \cite{A355255}:
+
+\begin{conjecture}[Kagey, 2022]
+$a(m,1)$ is a power of $2$ whenever $m$ is not a power of $2$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}
+$a(37,1)=87382=2\cdot43691$. This is not a power of $2$, so the conjecture is false. For every $m<37$ that is not a power of $2$, $a(m,1)$ is a power of $2$.
+\end{theorem}
+\begin{proof}
+Identify words with elements of $A=\mathbb F_2[x]/(x^{37}-1)$. After a reflection, which does not change the count, one step is multiplication by $u=1+x$, and rotations are multiplications by powers of $x$. We start at $1$, so the necklaces met are the classes of $u^0,u^1,u^2,\dots$ modulo rotation. For $i\ge1$ the word $u^i$ has an even number of ones, so the class of $u^0=1$ never returns.
+
+On the ideal $I=uA$ of even-weight words, multiplication by $u$ is invertible: as $37$ is odd, $u^2$ generates the same ideal as $u$, because $x^{37}-1$ is squarefree. Hence the classes of $u,u^2,\dots$ are purely periodic. Let $t$ be their period, the least $t\ge1$ with $u^{t+1}=x^su$ for some $s$. Then
+\[a(37,1)=1+t ,\]
+and $u^{e+1}$ is a rotation of $u$ exactly when $t\mid e$.
+
+The order of $2$ modulo $37$ is $36$, so $2^{18}\equiv-1\pmod{37}$ and
+\[u^{2^{18}}=1+x^{2^{18}}=1+x^{-1}=x^{-1}u .\]
+Hence $t\mid2^{18}-1=262143=3^3\cdot7\cdot19\cdot73$. If $t$ were equal to $2^{18}-1$ we would have $a(37,1)=2^{18}$. However, repeated squaring in $A$ gives
+\[u^{87382}=x^{12}u,\qquad 87381=\tfrac13(2^{18}-1)=3^2\cdot7\cdot19\cdot73 ,\]
+so $t\mid87381$. The four elements $u^{1+87381/p}$ with $p=3,7,19,73$ are not rotations of $u$. Hence $t=87381$ and $a(37,1)=87382$.
+
+The assertion for $m<37$ is a finite computation, described below.
+\end{proof}
+
+\section{Verification}
+The program in the appendix recomputes the 127 listed entries of the table from the definition. It then finds $a(37,1)$ in two unrelated ways. The first follows the procedure literally, storing the least rotation of each word until a necklace repeats, and finds $87382$ distinct necklaces. The second carries out the polynomial computation in the proof. The values of $a(m,1)$ for $m\le23$ are found by direct enumeration. Those for $24\le m\le36$ are found from the length of the pre-period, which is the largest power of $2$ dividing $m$, plus the period of the rotation classes.
+
+\section{Remarks}
+The computation shows why the pattern looks convincing. For odd $m$, if some power $2^j\equiv-1\pmod m$, the period of the rotation classes divides $2^j-1$ for the least such $j$. If there is no such $j$ it divides $2^j-1$, where $j$ is the order of $2$. When the period is as large as this allows, $a(m,1)=2^j$. For $m=37$ the element $1+\zeta$, with $\zeta$ a primitive $37$th root of unity, is a cube in $\mathbb F_{2^{36}}$, and one third of the maximal period results. Exceptions are inherited by doubling in the case we checked: $a(74,1)=174764=2\cdot87382$. What survives for odd $m>1$ is the divisibility $a(m,1)-1\mid 2^j-1$. The entry's other conjecture, $a(2^m,1)=2^m+1$, is not affected.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{A355255} OEIS Foundation Inc., \emph{Irregular table read by rows: $a(n,k)$ gives the number of distinct necklaces that appear in the following procedure: \dots}, entry A355255 in The On-Line Encyclopedia of Integer Sequences, P. Kagey, Jun 26 2022.
+\end{thebibliography}
+\end{document}

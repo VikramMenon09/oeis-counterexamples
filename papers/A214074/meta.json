@@ -1,0 +1,28 @@
+{
+ "id": "A214074",
+ "title": "The least $m$ with $\\gcd(2^n-m,3^n-m)=1$ equals $3$ at $n=1186095$, outside the conjectured class $n\\equiv121\\pmod{330}$",
+ "short_title": "A counterexample in A214074",
+ "msc": "11A05, 11A07, 11Y55",
+ "keywords": "greatest common divisor, multiplicative order, powers of 2 and 3, counterexample",
+ "abstract": "Let $a(n)$ be the least $m\\ge1$ such that $2^n-m$ and $3^n-m$ are coprime. Kimberling's OEIS entry A214074 conjectures that $a(n)=3$ exactly when $n\\equiv121\\pmod{330}$. We show that $a(1186095)=3$ although $1186095\\equiv75\\pmod{330}$: the primes $88681$ and $1210483$ divide $\\gcd(2^n-1,3^n-1)$ and $\\gcd(2^n-2,3^n-2)$ respectively, and $\\gcd(2^n-3,3^n-3)=1$.",
+ "refs": [
+  [
+   "oeis",
+   "C. Kimberling, Sequence A214074: Least $m>0$ such that $2^n-m$ and $3^n-m$ are relatively prime, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A214074}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: a(n) = 3 if and only if n = 330*k-209 for some k>=1.",
+ "proposer": "Clark Kimberling",
+ "year": 2012,
+ "conjecture_tex": "$a(n)=3$ if and only if $n=330k-209$ for some $k\\ge1$, where $a(n)$ is the least $m\\ge1$ with $\\gcd(2^n-m,3^n-m)=1$.",
+ "counterexample_tex": "$a(1186095)=3$, but $1186095\\equiv75\\pmod{330}$.",
+ "summary": "For each n, take the smallest m for which 2^n - m and 3^n - m share no factor. The value m = 3 was conjectured to occur only when n leaves remainder 121 on division by 330. It also occurs at n = 1,186,095, which leaves remainder 75.",
+ "verify_seconds": 14,
+ "listed_terms": 99,
+ "first_failure": "n = 1186095 (least failure not determined; none for n <= 150000)",
+ "oeis": "A214074",
+ "listed_n": 99,
+ "fail_n": 1186095,
+ "fail_label": null
+}

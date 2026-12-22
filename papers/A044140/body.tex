@@ -1,0 +1,44 @@
+\section{Introduction}
+Sequence \oeis{A044140}, due to Clark Kimberling \cite{oeis}, lists the integers $k\ge1$ such that the block $02$ occurs in the base-$7$ representation of $k$ but not in that of $k-1$. Representations have no leading zeros. The entry lists $42$ terms:
+\[51,100,149,198,247,296,345,357,394,443,492,541,590,639,\dots,1729,1766,1815 .\]
+For example $51=102_7$. The entry contains the following conjecture of Colin Barker (May 20, 2019), together with the equivalent rational generating function.
+\begin{conjecture}
+$a(n)=a(n-1)+a(n-8)-a(n-9)$ for $n>9$.
+\end{conjecture}
+\noindent In other words, $a(n)-a(n-8)$ is constant for $n\ge9$. The constant is $a(9)-a(1)=343=7^3$.
+
+\section{The counterexample}
+Let $E$ be the set of integers whose base-$7$ representation contains the block $02$. The block stands at the places of $7^{i+1}$ and $7^i$ exactly when
+\begin{equation}\label{eq:block}
+k\ge7^{i+2}\quad\mbox{and}\quad 2\cdot7^i\le k\bmod 7^{i+2}<3\cdot7^i .
+\end{equation}
+The terms of the sequence are the $k\in E$ with $k-1\notin E$.
+\begin{theorem}\label{thm:main}
+The recurrence holds for $10\le n\le57$. At $n=58$ it predicts
+\[a(57)+a(50)-a(49)=2452+2158-2109=2501,\]
+but $a(58)=2499$.
+\end{theorem}
+\begin{proof}
+First let $k<7^4+2\cdot7^2=2499$. By \eqref{eq:block} the block can occur only with $i=0$ or $i=1$. The case $i=2$ needs $k\ge7^4$ and $k\bmod 7^4\ge98$, that is, $k\ge2499$. The case $i\ge3$ needs $k\ge7^5$. So $k\in E$ if and only if one of the following holds:
+\begin{itemize}
+\item $k=49j+2$ with $j\ge1$;
+\item $343m+14\le k\le343m+20$ with $m\ge1$.
+\end{itemize}
+The residues modulo $49$ are $2$ in the first case and $14,\dots,20$ in the second, so these sets are disjoint and never adjacent. Hence the terms below $2499$ are exactly the numbers $49j+2$ with $j\ge1$ and $343m+14$ with $m\ge1$. There are $50$ of the first kind, up to $49\cdot50+2=2452$, and $7$ of the second kind, up to $343\cdot7+14=2415$. So there are $57$ terms, and $a(57)=2452$.
+
+This list is unchanged by the shift $k\mapsto k+343$, apart from its beginning and end. The first eight terms are $51,\dots,345,357$. They are followed by $394=51+343$, and each interval of length $343$ contains seven terms of the first kind and one of the second. So $a(n)=a(n-8)+343$ for $9\le n\le57$, and the recurrence holds for $10\le n\le57$. The last ones used below are $a(49)=a(1)+6\cdot343=2109$ and $a(50)=a(2)+6\cdot343=2158$.
+
+Finally, $2498=10166_7\notin E$ and $2499=10200_7\in E$. So $2499$ is the next term, $a(58)=2499$. The number $2501=10202_7$ is not a term at all, because $2500=10201_7$ also contains $02$.
+\end{proof}
+\begin{proposition}
+The gaps $a(n+1)-a(n)$ are unbounded. Hence the recurrence does not hold from any point on.
+\end{proposition}
+\begin{proof}
+For $j\ge4$ let $s=7^j+2\cdot7^{j-2}$. The numbers $s,s+1,\dots,s+7^{j-2}-1$ all begin with the digits $102$, so they lie in $E$. Therefore none of $s+1,\dots,s+7^{j-2}-1$ is a term, and there is a gap of length at least $7^{j-2}$. If the recurrence held for all $n>n_0$, then $a(n)-a(n-8)$ would be constant for large $n$, and the gaps would be bounded.
+\end{proof}
+
+\section{Verification}
+The program in the appendix finds all terms below $7^6=117649$ twice, with integers only. \emph{Method A} writes out the base-$7$ digits of every number and searches for the block. \emph{Method B} never computes digits. It marks the intervals given by \eqref{eq:block} and reads off where they begin. The two lists are equal and reproduce the $42$ listed terms. The recurrence is confirmed for $10\le n\le57$, so $n=58$ is the first failure. The run takes about $0.2$ seconds.
+
+\section{Remarks}
+The listed terms stop at $1815$, below $7^4=2401$, so in them the block $02$ is always in one of the two lowest positions that allow it. The pattern with period $343$ describes exactly these two positions. The third position comes into play at $2499$, which is $16$ terms after the end of the list.

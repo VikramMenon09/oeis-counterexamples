@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A071069: The weak conjecture of A071069 fails</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A178375.html">Previous</a><a href="A196226.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A counterexample to the weak conjecture in OEIS A071069 on cubes just above squares</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">For every $n\ge1$ and every integer $k$ with $n^3&lt;k&lt;(n+1)^3$, the least nonnegative value of $x^3-k^2$ exceeds $n$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A071069">A071069</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For $n=606$ and $k=223063347$ one has $367806^3-k^2=207&lt;606$, so $a(606)=207$.</p></section></div>
+<p class="tex sum">The conjecture says a cube can never sit just above the square of a number k by less than about the cube root of k. The cube of 367806 exceeds the square of 223063347 by only 207, while the cube root of 223063347 is about 606.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 53; fails at 606"><i class="seen" style="width:10.14%"></i><i class="held" style="width:16.37%"></i></div><b>606</b><p class="by">Terms listed in the OEIS reach 53. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A071069.pdf">Open the PDF</a><a href="../pdf/A071069.pdf" download>Download</a><a href="../code/A071069.py" download>Download the checking program</a></p>
+<object data="../pdf/A071069.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A071069.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A071069: a(n) = min { A070923(k) : n^3 &lt; k &lt; (n+1)^3 }, where
+# A070923(k) = ceil(k^(2/3))^3 - k^2 is the least x^3 - k^2 &gt;= 0.
+# Weak conjecture (Cloitre, 2002): a(n) &gt; n for every n.
+# We show a(606) = 207, coming from 367806^3 - 223063347^2 = 207.
+from math import isqrt
+
+DATA = [2,4,11,13,7,28,47,49,74,76,60,109,146,148,191,193,207,207,233,301,362,364,
+        63,433,506,212,587,174,674,368,503,769,866,766,971,368,1082,1071,1199,1201,
+        1322,648,1144,1453,1586,535,508,944,991,1478,2027,2029,215]
+
+def icbrt(m):                         # floor(m^(1/3)), exact
+    r = int(round(m ** (1/3)))
+    while r**3 &gt; m: r -= 1
+    while (r+1)**3 &lt;= m: r += 1
+    return r
+
+def A070923(k):                       # least x^3 - k^2 &gt;= 0
+    x = icbrt(k*k - 1) + 1
+    return x**3 - k*k
+
+def a(n):                             # method 1: the definition, k by k
+    return min(A070923(k) for k in range(n**3 + 1, (n+1)**3))
+
+assert [a(n) for n in range(1, 54)] == DATA
+x, y = 367806, 223063347
+assert x**3 - y**2 == 207 and (x-1)**3 &lt; y**2 and 606**3 &lt; y &lt; 607**3
+assert A070923(y) == 207
+print(&quot;a(606) =&quot;, a(606))
+assert a(606) == 207 &lt; 606
+
+# method 2: scan by x. If A070923(k) = d &lt;= n = floor(k^(1/3)) &lt; k, then
+# x = ceil(k^(2/3)) and k = isqrt(x^3) (as (k+1)^2 - k^2 &gt; d), so every
+# such k appears below. All k &lt; 607^3 have x &lt;= 607^2.
+hits = []
+for x in range(2, 607**2 + 1):
+    k = isqrt(x**3); d = x**3 - k*k
+    if d and (x-1)**3 &lt; k*k:
+        n = icbrt(k)
+        if n**3 != k and d &lt;= n: hits.append((n, d, x, k))
+print(&quot;all k &lt; 607^3 with A070923(k) &lt;= floor(k^(1/3)):&quot;, hits)
+assert hits == [(606, 207, 367806, 223063347)]   # so n = 606 is the first failure
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

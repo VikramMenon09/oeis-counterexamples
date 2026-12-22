@@ -1,0 +1,48 @@
+
+\section{Introduction}
+Let $p_n$ be the $n$th prime and let $d$ be its number of decimal digits. Sequence \oeis{A114782}, due to Amarnath Murthy (2005), is defined by
+\begin{quote}
+``Smallest prime of the form 10\textasciicircum k + prime(n), k $\ge$ d, the number of digits in prime(n). 0 if no such primes exist.''
+\end{quote}
+So one asks whether the decimal string $1\,0\cdots0\,p_n$ is prime for some number of zeros. If $p_n\equiv2\pmod3$, then $3\mid10^k+p_n$ for every $k$, and $a(n)=0$. The entry \cite{oeis} proposes the converse:
+\begin{quote}
+``Conjecture a(n) = 0 iff prime(n) + 1 == 0 (mod 3).''
+\end{quote}
+\begin{conjecture}
+If $p$ is a prime with $p\not\equiv2\pmod3$, then $10^k+p$ is prime for some $k\ge d$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+Let $p=58905109$, a prime with $p\equiv1\pmod3$. Then $10^k+p$ is composite for every $k\ge0$. Hence $a(\pi(p))=0$, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Trial division up to $\sqrt p<7675$ shows that $p$ is prime, and its digit sum is $37$, so $p\equiv1\pmod3$. The powers of $10$ have the following periods, and $p$ the following residues.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$q$ & order of $10$ mod $q$ & $p$ mod $q$ & class of $k$ & $10^k$ mod $q$\\ \midrule
+11 & 2 & 10 & $k\equiv0\pmod2$ & 1\\
+101 & 4 & 91 & $k\equiv1\pmod4$ & 10\\
+73 & 8 & 22 & $k\equiv3\pmod8$ & 51\\
+137 & 8 & 41 & $k\equiv7\pmod8$ & 96\\ \bottomrule
+\end{tabular}
+\end{center}
+In each row the third and fifth entries add up to $q$, so $q\mid10^k+p$ for all $k$ in the stated class. The four classes cover all integers: the first contains the even numbers, the second the numbers $1,5$ modulo $8$, and the last two the numbers $3$ and $7$ modulo $8$. Since $10^k+p>137$, the divisor is always proper.
+\end{proof}
+\begin{corollary}
+There are infinitely many primes $p\equiv1\pmod3$ for which $10^k+p$ is composite for all $k\ge0$.
+\end{corollary}
+\begin{proof}
+The argument uses only the residues of $p$ modulo $11,73,101,137$ and $3$. By Dirichlet's theorem the class of $58905109$ modulo $3\cdot11\cdot73\cdot101\cdot137$ contains infinitely many primes.
+\end{proof}
+
+\section{Verification}
+The program in the appendix first recomputes the initial terms of the sequence with a deterministic Miller--Rabin test. It then checks the proof in three ways: the covering congruences themselves; an explicit division of $10^k+p$ by its predicted factor for $8\le k\le2000$; and a base-$2$ Fermat test for $8\le k<120$, which finds each number composite without using the covering.
+
+\section{Remarks}
+The covering rests on the factorisation
+\[ 10^8-1=3^2\cdot11\cdot73\cdot101\cdot137,\]
+and the method is the one used for Sierpi\'nski and Riesel numbers. The four classes can be assigned to the four primes in several ways. Among the eight assignments with this set of primes and these moduli, $58905109$ is the smallest prime obtained that is $1$ modulo $3$. We do not claim that it is the smallest counterexample. A smaller $p$ could have a covering with other primes, and for a given small $p$ the absence of primes $10^k+p$ cannot be settled by a finite search.
+
+The conjecture looks plausible from small cases because the first prime can appear late even when it exists. For $p=157$ the entry lists $10^{23}+157$.

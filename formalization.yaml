@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "Disproofs of four OEIS conjectures"
+  description: >-
+    Counterexamples to four conjectures recorded in the OEIS: Cloitre's weak
+    conjecture on cubes near squares (A071069), Hilliard's claim that
+    3^(3^n)+2 is squarefree (A083020), Shevelev's Conjecture 3 on redundant
+    divisors of near-perfect numbers (A181595), and Detlefs' binomial
+    congruence test for odd primes (A051924).
+  authors: ["Vikram Menon"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Vikram Menon"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11A07", "11B65", "11D25"]
+
+sources:
+  - title: "Counterexamples to four OEIS conjectures, first presented here"
+    type: original-proof
+    relationship: other
+  - title: "OEIS A071069, weak conjecture (Cloitre, 2002)"
+    location: "https://oeis.org/A071069"
+    relationship: background
+  - title: "OEIS A083020, conjecture (Hilliard, 2003)"
+    location: "https://oeis.org/A083020"
+    relationship: background
+  - title: "OEIS A181595, Conjecture 3 (Shevelev, 2010)"
+    location: "https://oeis.org/A181595"
+    relationship: background
+  - title: "OEIS A051924, comment (Detlefs, 2013)"
+    location: "https://oeis.org/A051924"
+    relationship: background
+  - title: "On perfect and near-perfect numbers"
+    authors: ["Vladimir Shevelev"]
+    id: "arXiv:1011.6160v3"
+    relationship: background
+
+status:
+  scope: >-
+    Each theorem states that the conjecture, quantified as in the OEIS entry,
+    is false. Minimality of the counterexamples is not formalized. The number
+    pair for A071069 and the fact that 16843^2 passes the related congruence
+    were already known; only their link to these conjectures is claimed as new.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Claude found the counterexamples and wrote the Lean proofs, using core Lean only."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Asked to disprove conjectures autonomously, then to write Lean proofs for selected ones."
+  spend_usd: "not tracked"
+  notes: "The author initiated and directed the project. The mathematics and Lean code were produced by the AI system."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "The AI system that wrote the proofs also compared the statements with the OEIS entries. No independent review yet."
+
+alignment:
+  namespace: "OEISDisproofs"
+  statements:
+    - source: "OEIS A071069, weak conjecture (Cloitre, 2002)"
+      lean: "OEISDisproofs.A071069_weak_conjecture_false"
+      module: "Solution"
+      status: "proved (conjecture is false)"
+      note: "States the bound for every cube at or above k^2, which is the same as bounding the nearest one."
+    - source: "OEIS A083020, conjecture (Hilliard, 2003)"
+      lean: "OEISDisproofs.A083020_conjecture_false"
+      module: "Solution"
+      status: "proved (conjecture is false)"
+      note: "Squarefree is defined as: no d other than 1 has d^2 dividing the number."
+    - source: "OEIS A181595, Conjecture 3 (Shevelev, 2010)"
+      lean: "OEISDisproofs.A181595_conjecture3_false"
+      module: "Solution"
+      status: "proved (conjecture is false)"
+      note: "The counterexample has an even redundant divisor. The restriction to odd divisors is not addressed."
+    - source: "OEIS A051924, comment (Detlefs, 2013)"
+      lean: "OEISDisproofs.A051924_conjecture_false"
+      module: "Solution"
+      status: "proved (conjecture is false)"
+      note: "Odd prime is written as prime and not equal to 2."
+
+acknowledgements: "The Lean theorem prover and the On-Line Encyclopedia of Integer Sequences."

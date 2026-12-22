@@ -1,0 +1,68 @@
+\section{Introduction}
+
+Every positive integer $n$ has a greedy expansion in the base whose place values are the squares $1,4,9,16,\dots$: with $k=\floor{\sqrt n}$ one writes down the digit $\floor{n/k^2}$ in the $k^2$ place, replaces $n$ by $n \bmod k^2$, and continues with the places $(k-1)^2,\dots,4,1$. The resulting digit strings form \oeis{A007961}; for example $8=2\cdot 4$ is written $20$, and $13=9+4$ is written $110$. Every digit is at most $3$, and the last digit is the remainder left when the process reaches the place $1$. We write $L(n)\in\{0,1,2,3\}$ for this last digit and put $L(0)=0$.
+
+The sequence \oeis{A376359}, contributed by Clark Kimberling in September 2024, lists the integers $n\ge1$ with $L(n)=2$:
+\[
+2,\ 6,\ 11,\ 15,\ 18,\ 22,\ 27,\ 31,\ 38,\ 42,\ 47,\ \dots
+\]
+Together with \oeis{A376357}, \oeis{A376358} and \oeis{A376360} (last digit $0$, $1$, $3$) it partitions the positive integers. The entry states:
+
+\begin{conjecture}[Kimberling, 2024]
+$\{a(n+1) - a(n) : n \ge 1\} = \{3,4,5,6,7,8,9,10\}$.
+\end{conjecture}
+
+The entry lists $57$ terms, up to $a(57)=240$; in that range the differences are $3,4,5,6,7$ and $8$ only. The difference $10$ first appears at $33116$ and the difference $9$ at $39993$, so the conjecture is a statement about long-range behaviour that small tables cannot settle. We show that it fails.
+
+\section{The counterexample}
+
+The key fact is that, just below and just above a square, the last digit is copied from a small number.
+
+\begin{lemma}\label{lem:copy}
+Let $k\ge4$. Then $L(k^2-t)=L(2k-1-t)$ for $1\le t\le 2k-1$, and $L(k^2+j)=L(j)$ for $0\le j\le 2k$.
+\end{lemma}
+
+\begin{proof}
+If $1\le t\le 2k-1$ then $(k-1)^2\le k^2-t<k^2$, so the expansion of $k^2-t$ starts in the $(k-1)^2$ place. Since $k^2-t<2(k-1)^2$ for $k\ge 4$, that digit is $1$, and the remainder is $r=2k-1-t\le 2k-2<(k-1)^2$ (as $(k-1)^2-(2k-2)=(k-1)(k-3)>0$). From here on the greedy process is exactly the greedy expansion of $r$, padded with zeros in the places above $\floor{\sqrt r}^2$, so $L(k^2-t)=L(r)$. Similarly, for $0\le j\le 2k$ we have $k^2\le k^2+j<(k+1)^2$ and $k^2+j<2k^2$, so the leading digit is $1$ in the $k^2$ place and the remainder is $j<k^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+The integers $274332960$ and $274332971$ are consecutive terms of \textup{\oeis{A376359}}. They are $a(63874258)$ and $a(63874259)$, so the difference $11$ occurs and the conjecture is false.
+\end{theorem}
+
+\begin{proof}
+Take $k=16563$, so $k^2=274332969$ and $2k-1=33125$. A direct expansion of the eleven numbers $33116,\dots,33126$ gives the last digits
+\[
+L(33116),\dots,L(33126) \;=\; 2,\,3,\,0,\,0,\,1,\,0,\,0,\,1,\,0,\,1,\,2 .
+\]
+(These can be checked by hand: $33124=182^2$, so by Lemma~\ref{lem:copy} with $k=182$ they equal $L(355),\dots,L(362)$ followed by $L(0),L(1),L(2)$, and $355,\dots,362$ lie just below $19^2=361$ or just above it.) By Lemma~\ref{lem:copy} with $k=16563$ and $t=9,8,\dots,1$, the numbers $k^2-9,\dots,k^2-1$, that is $274332960,\dots,274332968$, have the last digits $L(33116),\dots,L(33124)$, namely $2,3,0,0,1,0,0,1,0$. With $j=0,1,2$ the numbers $k^2,k^2+1,k^2+2$ have last digits $0,1,2$. So $274332960=k^2-9$ ends in $2$, the next ten integers do not, and $274332971=k^2+2$ ends in $2$ again.
+
+The index $63874258$ of $274332960$ is the number of $n\le 274332960$ with $L(n)=2$, which we counted by computer (Section~\ref{sec:ver}).
+\end{proof}
+
+The same lemma shows that no finite set of differences can work.
+
+\begin{theorem}\label{thm:unbounded}
+If $u<v$ are consecutive terms with $v\ge 7$, put $k=\floor{(v+1)/2}$. Then $k^2-2k+1+u$ and $k^2+2$ are consecutive terms, and their difference $2k+1-u$ is at least $v-u+1$. Hence the differences $a(n+1)-a(n)$ are unbounded.
+\end{theorem}
+
+\begin{proof}
+We have $k\ge4$ and $u+3\le v\le 2k\le v+1$. Let $t_0=2k-1-u$, so $1\le t_0\le 2k-1$. By Lemma~\ref{lem:copy}, $L(k^2-t)=L(2k-1-t)$ for $1\le t\le t_0$; the arguments $2k-1-t$ run through $u,u+1,\dots,2k-2$, and $2k-2\le v-1$. So $k^2-t_0$ is a term and $k^2-t_0+1,\dots,k^2-1$ are not. Also $L(k^2)=0$, $L(k^2+1)=1$, $L(k^2+2)=2$. The difference is $k^2+2-(k^2-t_0)=2k+1-u\ge v+1-u$.
+\end{proof}
+
+Starting from the consecutive terms $33116,33126$, Theorem~\ref{thm:unbounded} gives exactly the pair of Theorem~\ref{thm:main}. Applied once more it gives the consecutive terms $18814644881588185$ and $18814644881588198$, a difference of $13$.
+
+\section{Verification}\label{sec:ver}
+
+The script in the appendix checks the result in two independent ways.
+\begin{enumerate}[nosep]
+\item \emph{Greedy expansion.} The full digit string of each $n$ is computed with integer square roots, top place first. This reproduces all $57$ listed terms and gives the last digits $2,3,0,0,1,0,0,1,0,0,1,2$ on $274332960,\dots,274332971$.
+\item \emph{Recursion.} By Lemma~\ref{lem:copy}, $L(n)=L(n-k^2)$ for $k^2\le n<(k+1)^2$, and $n-k^2\le 2k$. So a table of $L$ on $[0,33128]$ determines $L$ on every block $[k^2,(k+1)^2)$ with $k\le16563$; the script streams these blocks up to $274332971$. It finds the same window, confirms that $274332960$ is the $63874258$-th term, and shows that all differences between consecutive terms up to $274332960$ lie in $\{3,\dots,10\}$. So $11$ first occurs as $a(63874259)-a(63874258)$, and this is the smallest counterexample.
+\end{enumerate}
+The script also checks the identity of Lemma~\ref{lem:copy} on the window. It runs in about $3$ seconds. A separate C program using the recursion found no difference other than $3,\dots,11$ up to $10^9$.
+
+\section{Remarks}
+
+The conjecture fits the data well. The difference $10$ first occurs at $33116$, about $140$ times beyond the listed terms, and the construction of Theorem~\ref{thm:unbounded} turns a difference at $u$ into a larger one near $u^2/4$, which here means near $2.7\times10^8$. Records produced this way are spaced doubly exponentially, so any finite search tends to see a fixed small set of differences.
+
+The difference $11$ is rare: it does not occur at all below $2.7\times10^8$. The differences are nevertheless unbounded.

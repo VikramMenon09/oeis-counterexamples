@@ -1,0 +1,28 @@
+{
+ "id": "A120427",
+ "title": "Even legs of primitive Pythagorean triangles grow sublinearly: a counterexample to a conjecture of Selle",
+ "short_title": "Even legs of Pythagorean triangles",
+ "msc": "11D09, 11N37, 11A41",
+ "keywords": "Pythagorean triples, counting function, asymptotic density, reciprocals of primes",
+ "abstract": "Let $a(n)$ be the $n$-th smallest even leg of a primitive Pythagorean triangle, counted with multiplicity (sequence A120427). Selle conjectured that $a(n)/n\\to1/\\pi$. We prove that $a(n)/n\\to0$: an elementary count over legs $2pm$ with $p$ prime, together with the divergence of $\\sum1/p$, shows that the number of even legs up to $Y$ exceeds every constant multiple of $Y$. Numerically $a(n)\\approx\\pi^2n/\\log n$, and the ratio is still above $1/\\pi$ at $n\\approx3\\cdot10^{13}$.",
+ "refs": [
+  [
+   "oeis",
+   "N. J. A. Sloane, Sequence A120427: For each y >= 1 there are only finitely many values of x >= 1 such that x-y and x+y are both squares; list all such pairs (x,y) with gcd(x,y) = 1 ordered by values of y; sequence gives y values, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A120427}. Conjecture by L. Selle, 2022."
+  ]
+ ],
+ "area": "Diophantine",
+ "conjecture_verbatim": "Conjecture: lim_{n->oo} a(n)/n = 1/Pi.",
+ "proposer": "Lothar Selle",
+ "year": 2022,
+ "conjecture_tex": "If $a(n)$ is the $n$-th even leg of a primitive Pythagorean triangle, then $a(n)/n$ tends to $1/\\pi$.",
+ "counterexample_tex": "The number of even legs up to $Y$ grows faster than any multiple of $Y$, so $a(n)/n$ tends to $0$; it is already below $1/\\pi$ at $n=79908116757213$.",
+ "summary": "The even legs of primitive right triangles were conjectured to have about 1/pi as many entries as the integers below them would suggest. In fact they become ever denser, roughly like n divided by log n, so the ratio a(n)/n goes to zero and only gets down to 1/pi around n = 8*10^13.",
+ "verify_seconds": 0.6,
+ "listed_terms": 64,
+ "first_failure": "limit is 0, not 1/pi",
+ "oeis": "A120427",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong limit"
+}

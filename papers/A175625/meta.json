@@ -1,0 +1,36 @@
+{
+ "id": "A175625",
+ "title": "A Wieferich counterexample to a conjecture of McEachen on a base-2 primality test",
+ "short_title": "A Wieferich counterexample",
+ "msc": "11A07, 11A51",
+ "keywords": "pseudoprime, Wieferich prime, squarefree number, primality test, counterexample",
+ "abstract": "The sequence A175625 consists of the integers $k$ coprime to $6$ with $2^{k-1}\\equiv1\\pmod k$ and $2^{k-3}\\equiv1\\pmod{(k-1)/2}$. McEachen conjectured that $p-1$ is squarefree for every prime $p$ in the sequence. We show that the prime $p=106106334883$ is in the sequence although $p-1=2\\cdot3\\cdot113\\cdot131\\cdot1093^2$, and that it is the least such prime. The square comes from the Wieferich prime $1093$.",
+ "refs": [
+  [
+   "A175625",
+   "OEIS Foundation Inc., \\emph{Numbers $k$ such that $\\gcd(k,6)=1$, $2^{k-1}\\equiv1\\pmod k$ and $2^{k-3}\\equiv1\\pmod{(k-1)/2}$}, entry A175625 in The On-Line Encyclopedia of Integer Sequences, A. M. Alzhekeyev, Jul 28 2010; conjecture of B. McEachen, Dec 27 2023."
+  ],
+  [
+   "A039787",
+   "OEIS Foundation Inc., \\emph{Primes $p$ such that $p-1$ is squarefree}, entry A039787 in The On-Line Encyclopedia of Integer Sequences, 2026."
+  ],
+  [
+   "A001220",
+   "OEIS Foundation Inc., \\emph{Wieferich primes}, entry A001220 in The On-Line Encyclopedia of Integer Sequences, 2026."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: The prime values belong to A039787. - Bill McEachen, Dec 27 2023",
+ "proposer": "Bill McEachen",
+ "year": 2023,
+ "conjecture_tex": "If $p$ is a prime with $\\gcd(p,6)=1$ and $2^{p-3}\\equiv1\\pmod{(p-1)/2}$, then $p-1$ is squarefree.",
+ "counterexample_tex": "$p=106106334883$ is a prime term, and $p-1=2\\cdot3\\cdot113\\cdot131\\cdot1093^2$.",
+ "summary": "Every prime passing a certain base-2 test seemed to have p-1 free of square factors. A prime near 10^11 built from the Wieferich prime 1093 passes the test, yet 1093 squared divides p-1.",
+ "verify_seconds": 1,
+ "listed_terms": 48,
+ "first_failure": "p = 106106334883 (smallest prime counterexample)",
+ "oeis": "A175625",
+ "listed_n": 2543,
+ "fail_n": 106106334883,
+ "fail_label": null
+}

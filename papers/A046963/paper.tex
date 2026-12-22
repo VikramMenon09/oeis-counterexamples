@@ -1,0 +1,103 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Record small values of $|Y_0(n)|$]{Records of decrease of $|Y_0|$ at the integers do not follow the conjectured recurrence}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{33C10, 11B37, 11K60}
+\keywords{Bessel function of the second kind, linear recurrence, equidistribution, rational approximation to pi}
+\begin{document}
+\begin{abstract}
+Let $a(0)=1$ and let $a(n)$ be the least integer $k>a(n-1)$ with $|Y_0(k)|<|Y_0(a(n-1))|$. Wu conjectured in the OEIS that $a(n)=2a(n-1)-a(n-2)$ for $n>11$, so that the terms eventually advance by $355$. We show that the recurrence first fails at $n=83$: it predicts $26098$, but $|Y_0(26098)|$ exceeds $|Y_0(25743)|$ by about five parts in a million, and the true term is $26431$. We also prove that the sequence is not eventually an arithmetic progression.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Sequence \oeis{A046963}, contributed by Olivier G\'erard, lists the integers at which the Bessel function of the second kind $Y_0$ gets closer to zero than at the previous listed integer: $a(0)=1$, and $a(n)$ is the least integer $k>a(n-1)$ with $|Y_0(k)|<|Y_0(a(n-1))|$. The entry \cite{oeis} lists the $42$ terms
+\[1,4,26,29,51,73,95,117,139,161,183,538,893,1248,\dots,10833,11188 .\]
+From $183$ on the listed terms advance by $355$. The entry records the following conjecture of Chai Wah Wu (March 5, 2021), together with the equivalent rational generating function.
+\begin{conjecture}
+$a(n)=2a(n-1)-a(n-2)$ for $n>11$.
+\end{conjecture}
+\noindent Since $a(10)=183$ and $a(11)=538$, the conjecture says that $a(n)=183+355(n-10)$ for all $n\ge10$. The step $355$ comes from $355-113\pi=3.0144\ldots\cdot10^{-5}$: the phase of $Y_0$ moves by almost exactly a multiple of $\pi$, which only changes the sign.
+
+\section{The counterexample}
+\begin{theorem}\label{thm:main}
+The conjecture is false. It predicts $a(82)=25743$ and $a(83)=26098$, but $|Y_0(26098)|>|Y_0(25743)|$. The recurrence holds for $12\le n\le82$, and $a(82)=25743$, $a(83)=26431$.
+\end{theorem}
+\begin{proof}
+We use Hankel's expansion \cite{dlmf}. For real $x>0$ the remainders in its two component series are bounded by the first neglected terms, and keeping one term of each gives, with $\omega=x-\pi/4$,
+\begin{equation}\label{eq:hankel}
+g(x):=\sqrt{\frac{\pi x}{2}}\,Y_0(x)=\sin\omega-\frac{\cos\omega}{8x}+\rho(x),\qquad |\rho(x)|\le\frac{9}{128x^2}+\frac{225}{3072x^3}.
+\end{equation}
+For $x>25000$ this gives $|\rho(x)|<1.2\cdot10^{-10}$. Reduction modulo $\pi$ yields
+\[25743-\tfrac{\pi}{4}=8194\pi+0.00439832183\ldots,\qquad 26098-\tfrac{\pi}{4}=8307\pi+0.00442846619\ldots,\]
+and \eqref{eq:hankel} gives
+\[|g(25743)|=0.0043934520\ldots,\qquad |g(26098)|=0.0044236621\ldots\]
+with errors below $2\cdot10^{-10}$. Since $|Y_0(x)|^2=2g(x)^2/(\pi x)$, we compare the two ratios
+\[\Bigl(\frac{g(26098)}{g(25743)}\Bigr)^2>1.013799,\qquad \frac{26098}{25743}<1.013791 .\]
+The first ratio is larger, so $|Y_0(26098)|>|Y_0(25743)|$. If the conjecture held, both numbers would be consecutive terms and the opposite inequality would be true.
+
+The exact values $a(0),\dots,a(83)$ come from evaluating \eqref{eq:hankel}, with more terms, at all integers up to $26500$ in fixed-point arithmetic with error bounds. This is described in Section~\ref{sec:ver}.
+\end{proof}
+The mechanism is a contest between two small effects. At each step of $355$ the factor $\sqrt{2/(\pi x)}$ shrinks by the relative amount $355/(2x)$, while $|g|$ grows by about $3.02\cdot10^{-5}$. The record continues as long as the shrinking wins. The table shows the crossing point.
+\begin{center}
+\begin{tabular}{rrr}
+$x$ & $|g(x)|$ & $|Y_0(x)|$\\\hline
+$25033$ & $0.00433303$ & $2.185118\cdot10^{-5}$\\
+$25388$ & $0.00436324$ & $2.184917\cdot10^{-5}$\\
+$25743$ & $0.00439345$ & $2.184824\cdot10^{-5}$\\
+$26098$ & $0.00442366$ & $2.184834\cdot10^{-5}$\\
+$26431$ & $0.00439753$ & $2.158202\cdot10^{-5}$
+\end{tabular}
+\end{center}
+
+No other step can rescue the shape of the conjecture.
+\begin{theorem}\label{thm:ap}
+For no $N$ and $d\ge1$ do we have $a(n)=a(N)+d(n-N)$ for all $n\ge N$. In particular, $a(n)=2a(n-1)-a(n-2)$ does not hold from any point on.
+\end{theorem}
+\begin{proof}
+Suppose $x_k=m+dk$ is a term for every $k\ge0$, and that these are consecutive terms. Then $|Y_0(x_k)|$ decreases in $k$. Since $d/\pi$ is irrational, rotation by $d$ modulo $\pi$ is minimal. By compactness there is a $K$ such that any $K$ consecutive values of $k$ include one with $|\sin(x_k-\pi/4)|<0.1$ and one with $|\sin(x_k-\pi/4)|>0.9$. For any large $j$ choose $k\in[j,j+K)$ of the first kind and $k'\in[j+K,j+2K)$ of the second kind. Then $k<k'<k+2K$, and by \eqref{eq:hankel}
+\[\frac{|Y_0(x_{k'})|}{|Y_0(x_k)|}\ge\frac{0.9-o(1)}{0.1+o(1)}\sqrt{\frac{x_k}{x_{k'}}} .\]
+Since $x_k/x_{k'}\to1$ as $j\to\infty$, the right side tends to $9$. This contradicts the decrease. If the recurrence held from some point on, the sequence would be such a progression, with $d\ge1$ because it is increasing.
+\end{proof}
+
+\section{Verification}\label{sec:ver}
+The program in the appendix uses only the Python standard library.
+\emph{Method A} scans all integers $n\le26500$. For $n<60$ it sums the power series of $Y_0$ with $70$ digits. For $n\ge60$ it uses three terms of each component of Hankel's expansion, with $\cos n$ and $\sin n$ carried by the addition formulas in integers scaled by $2^{256}$. The error bound is twice the first omitted terms plus a rounding allowance. Every comparison is asserted to be decided by a margin larger than this bound. The scan reproduces all $42$ listed terms and returns $a(82)=25743$ and $a(83)=26431$, so $n=83$ is the first failure.
+\emph{Method B} does not use asymptotics. It computes $J_0(n),J_2(n),J_4(n),\dots$ by Miller's backward recurrence with $70$ digits, normalised by $J_0+2\sum_{k\ge1}J_{2k}=1$, and then Neumann's series
+\[Y_0(x)=\frac2\pi\Bigl(\ln\frac x2+\gamma\Bigr)J_0(x)-\frac4\pi\sum_{k\ge1}(-1)^k\frac{J_{2k}(x)}{k}.\]
+It gives $|Y_0(25743)|=2.18482356\ldots\cdot10^{-5}$, $|Y_0(26098)|=2.18483375\ldots\cdot10^{-5}$ and $|Y_0(26431)|=2.15820165\ldots\cdot10^{-5}$. Method B is a numerical check at high precision, without a formal error bound. The run takes less than a second.
+
+\section{Remarks}
+Theorem~\ref{thm:ap} rules out this recurrence, that is, eventual linearity. We do not claim that it rules out linear recurrences of higher order.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} O. G\'erard, Sequence A046963: Bessel function $|Y_0(n)|$ is a monotonically decreasing positive sequence, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A046963}.
+\bibitem{dlmf} \emph{NIST Digital Library of Mathematical Functions}, \S10.17, Asymptotic expansions for large argument, \url{https://dlmf.nist.gov/10.17}.
+\end{thebibliography}
+\end{document}

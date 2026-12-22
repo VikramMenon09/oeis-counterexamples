@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A072923: Prime integer parts of (1+1/k) to the n</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A070961.html">Previous</a><a href="A078613.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The proportion of k up to n with floor of (1+1/k) to the n-th power prime tends to 0.461, not 0.47</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">The number of $k\le n$ for which $\lfloor(1+1/k)^n\rfloor$ is prime is asymptotic to $Cn$, where $C=0.47\ldots$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A072923">A072923</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The proportion does converge, but to an explicit constant $C_0$ with $0.4571&lt;C_0&lt;0.4625$.</p></section></div>
+<p class="tex sum">As k runs from 1 to n, the integer part of (1+1/k)^n takes each small prime value on a whole block of consecutive k, and the length of each block can be computed. Adding up the blocks shows that the proportion of k giving a prime tends to about 0.461, not the conjectured 0.47.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A072923.pdf">Open the PDF</a><a href="../pdf/A072923.pdf" download>Download</a><a href="../code/A072923.py" download>Download the checking program</a></p>
+<object data="../pdf/A072923.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A072923.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A072923: a(n) = #{1 &lt;= k &lt;= n : floor((1+1/k)^n) is prime}.
+# Conjecture (Cloitre 2002): a(n) asymptotic to C*n with C = 0.47...  The paper proves
+# a(n)/n -&gt; C0 = 1 - 1/log 3 + sum_{p &gt;= 3} (1/log p - 1/log(p+1)); here we
+# certify C0 &lt; 0.4625 &lt; 0.47 and reproduce the data two ways.
+import gmpy2, sympy
+from math import log
+from mpmath import iv
+
+DATA = [1,1,2,3,3,5,5,4,6,5,8,5,7,6,7,7,10,8,9,8,11,12,10,12,14,10,15,13,13,
+        17,16,16,17,14,18,18,17,22,18,22,16,21,23,20,20,24,22,24,26,23,23,26,
+        25,26,25,28,25,31,29,26,31,27,28,31,32,31,37,32,29,32,34,31,35,34,32]
+
+def val(n, k): return (k + 1)**n // k**n          # floor((1+1/k)^n), exact
+
+def a1(n):                                          # method 1: every k
+    return sum(1 for k in range(1, n + 1) if gmpy2.is_prime(val(n, k)))
+
+def a2(n):                                          # method 2: blocks of equal value
+    total, k = 0, n
+    while k &gt;= 1:
+        v = val(n, k); lo, hi = 1, k                # val is nonincreasing in k
+        while lo &lt; hi:                              # least j with val(n, j) == v
+            mid = (lo + hi) // 2
+            if val(n, mid) == v: hi = mid
+            else: lo = mid + 1
+        if sympy.isprime(v): total += k - lo + 1
+        k = lo - 1
+    return total
+
+assert [a1(n) for n in range(1, 76)] == DATA == [a2(n) for n in range(1, 76)]
+for n in (500, 2000):
+    assert a1(n) == a2(n)
+    print(n, a1(n))
+
+# Certified bound for C0: exact interval sum over primes below X, plus tail.
+iv.dps = 30
+X = 10**5
+s = 1 - 1/iv.log(3)
+for p in sympy.primerange(3, X):
+    s += 1/iv.log(p) - 1/iv.log(p + 1)
+L = iv.log(X)
+tail = iv.mpf(&quot;1.25506&quot;) * (1/(2*L**2) + 2/(3*L**3))   # Rosser-Schoenfeld bound
+print(&quot;C0 in&quot;, s.a, (s + tail).b)
+assert (s + tail).b &lt; iv.mpf(&quot;0.4625&quot;) and s.a &gt; iv.mpf(&quot;0.457&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

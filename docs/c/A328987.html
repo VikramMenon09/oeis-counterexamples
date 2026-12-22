@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A328987: A greedy complementary triple</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A044140.html">Previous</a><a href="A307616.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A greedy complementary triple of sequences does not satisfy the conjectured recurrence</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Let $A(0)=1$, $B(0)=2$, $C(0)=3$, and for $n\ge1$ let $A(n)$ and $B(n)$ be the two smallest unused positive integers and $C(n)=n+A(n)+B(n)$. Then $C(n)=C(n-1)+C(n-12)-C(n-13)$ for all $n&gt;21$.</p><p class="by">Colin Barker; Stefano Spezia, 2019, in <a href="https://oeis.org/A328987">A328987</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">At $n=61$ the recurrence predicts $353+290-283=360$, but $C(61)=61+148+149=358$. In fact $C(n)/n$ tends to the irrational number $3+2\sqrt2$, so no such recurrence can hold from any point on.</p></section></div>
+<p class="tex sum">Three lists of whole numbers are built side by side by always taking the smallest numbers not yet used. The steps in the third list seemed to repeat every 12 terms. The pattern breaks at term 61, because the true growth rate involves the square root of 2 and can never settle into a repeating cycle.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 54; fails at 61"><i class="seen" style="width:10.19%"></i><i class="held" style="width:10.50%"></i></div><b>61</b><p class="by">Terms listed in the OEIS reach 54. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A328987.pdf">Open the PDF</a><a href="../pdf/A328987.pdf" download>Download</a><a href="../code/A328987.py" download>Download the checking program</a></p>
+<object data="../pdf/A328987.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A328987.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># A328987: A[n], B[n] = two smallest unused integers, C[n] = n + A[n] + B[n]; test the conjectured recurrence
+from math import isqrt
+
+DATA = [3, 10, 15, 20, 27, 32, 39, 44, 51, 56, 61, 68, 73, 80, 85, 90, 97, 102, 109, 114,
+        119, 126, 131, 138, 143, 150, 155, 160, 167, 172, 179, 184, 189, 196, 201, 208, 213, 220, 225, 230,
+        237, 242, 249, 254, 259, 266, 271, 278, 283, 290, 295, 300, 307, 312, 319]
+CONJ = [3, 7, 5, 5, 7, 5, 7, 5, 7, 5, 5, 7, 2, 0, 0, 0, 0, 0, 0, 0, -2, 2]
+N = 200000
+
+
+def greedy(count):
+    used, m, out = bytearray(6 * count + 100), 1, []
+    used[0] = 1
+    for n in range(count):
+        ab = []
+        while len(ab) &lt; 2:
+            if not used[m]:
+                used[m] = 1
+                ab.append(m)
+            m += 1
+        c = n + ab[0] + ab[1]
+        assert not used[c]
+        used[c] = 1
+        out.append((ab[0], ab[1], c))
+    return out
+
+
+def gf(count):
+    # expand CONJ(x) / (1 - x - x^12 + x^13)
+    c = []
+    for n in range(count):
+        v = CONJ[n] if n &lt; len(CONJ) else 0
+        for k, s in ((1, 1), (12, 1), (13, -1)):
+            if n &gt;= k:
+                v += s * c[n - k]
+        c.append(v)
+    return c
+
+
+# method A: the definition
+T = greedy(N)
+C = [t[2] for t in T]
+assert C[:55] == DATA
+
+# method B: closed form in integers, A[n] = n + 1 + floor(sqrt(2n(n+1)))
+for n, (a, b, c) in enumerate(T):
+    r = isqrt(2 * n * (n + 1))
+    assert (a, b, c) == (n + 1 + r, n + 2 + r, 3 * n + 3 + 2 * r)
+print(&quot;definition and closed form agree for n &lt;&quot;, N)
+
+G = gf(N)
+first = next(n for n in range(N) if C[n] != G[n])
+bad = [n for n in range(22, N) if C[n] != C[n - 1] + C[n - 12] - C[n - 13]]
+print(&quot;generating function first fails at n =&quot;, first, &quot;value&quot;, C[first], &quot;predicted&quot;, G[first])
+print(&quot;recurrence first fails at n =&quot;, bad[0], &quot;; failures below&quot;, N, &quot;:&quot;, len(bad))
+print(&quot;used:&quot;, C[60], C[49], C[48], &quot;; triple at 61:&quot;, T[61])
+assert first == bad[0] == 61 and C[61] == 358 and G[61] == 360
+assert (C[60], C[49], C[48]) == (353, 290, 283)
+
+# the slope: a(n) - 35n/6 drifts to minus infinity
+n = N - 1
+print(&quot;6*a(n) - 35*n at n =&quot;, n, &quot;is&quot;, 6 * C[n] - 35 * n)
+assert 6 * C[n] - 35 * n &lt; -5000
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

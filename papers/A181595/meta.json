@@ -1,0 +1,36 @@
+{
+ "id": "A181595",
+ "title": "A counterexample to a conjecture of Shevelev on suitable divisors of near-perfect numbers",
+ "short_title": "Suitable divisors of near-perfect numbers",
+ "msc": "11A25",
+ "keywords": "near-perfect numbers, abundance, sum of divisors, redundant divisor, counterexample",
+ "abstract": "A near-perfect number $n$ in the sense of the OEIS entry for this sequence is abundant with abundance $d=\\sigma(n)-2n$ a proper divisor of $n$. The entry, and a 2012 preprint of Shevelev, conjecture that a suitable divisor $d$ that is not a power of $2$ belongs to only one such $n$. We show that $d=136$ belongs to both $9112=136\\cdot67$ and $172923592=136\\cdot137\\cdot9281$, the second arising from the integer points of the hyperbola $(p-135)(q-135)=18292$. A computation up to $2\\cdot10^8$ shows that this is the first failure.",
+ "refs": [
+  [
+   "A181595",
+   "OEIS Foundation Inc., \\emph{Abundant numbers n for which the abundance d = sigma(n) - 2n is a proper divisor}, entry A181595 in The On-Line Encyclopedia of Integer Sequences, V. Shevelev, Nov 01 2010."
+  ],
+  [
+   "PS",
+   "P. Pollack and V. Shevelev, \\emph{On perfect and near-perfect numbers}, J. Number Theory 132 (2012), 3037--3046."
+  ],
+  [
+   "Shev",
+   "V.~Shevelev, \\emph{On perfect and near-perfect numbers}, preprint, \\href{https://arxiv.org/abs/1011.6160v3}{arXiv:1011.6160v3} [math.NT], 17 February 2012."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture 3. If the suitable (according to the definition) divisor d of an entry is not a power of 2, then it is not suitable divisor for any other entry.",
+ "proposer": "Vladimir Shevelev",
+ "year": 2010,
+ "conjecture_tex": "If the abundance $d=\\sigma(n)-2n$ of a near-perfect number $n$ is not a power of $2$, then no other near-perfect number has abundance $d$.",
+ "counterexample_tex": "Both $9112=136\\cdot67$ and $172923592=136\\cdot137\\cdot9281$ have abundance $136=2^3\\cdot17$, which divides each of them.",
+ "summary": "Near-perfect numbers are one divisor short of being perfect, and it was conjectured that the missing divisor, unless it is a power of 2, is never shared. The numbers 9112 and 172923592 both miss the same divisor, 136.",
+ "verify_seconds": 1.0,
+ "listed_terms": 42,
+ "first_failure": "n = 172923592 (repeats d = 136 of 9112)",
+ "oeis": "A181595",
+ "listed_n": 537248,
+ "fail_n": 172923592,
+ "fail_label": null
+}

@@ -1,0 +1,32 @@
+{
+ "id": "A046960",
+ "title": "Records of decrease of the Bessel function $J_0$ at the integers do not follow the conjectured recurrence",
+ "short_title": "Record small positive values of $J_0(n)$",
+ "msc": "33C10, 11B37, 11K60",
+ "keywords": "Bessel function, linear recurrence, equidistribution, rational approximation to pi",
+ "abstract": "Let $a(0)=1$ and let $a(n)$ be the least integer $k>a(n-1)$ with $0<J_0(k)<J_0(a(n-1))$. Wu conjectured in the OEIS that $a(n)=2a(n-1)-a(n-2)$ for $n>10$, so that the terms eventually advance by $710$. We show that the recurrence first fails at $n=46$, where it predicts $26442$ although $J_0(26442)<0$; the true term is $129725$. We also prove that the sequence is not eventually an arithmetic progression with any common difference.",
+ "refs": [
+  [
+   "oeis",
+   "O. G\\'erard, Sequence A046960: Bessel function $J_0(n)$ is a monotonically decreasing positive sequence, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A046960}."
+  ],
+  [
+   "dlmf",
+   "\\emph{NIST Digital Library of Mathematical Functions}, \\S10.17, Asymptotic expansions for large argument, \\url{https://dlmf.nist.gov/10.17}."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Conjectures from Chai Wah Wu, Mar 05 2021: a(n) = 2*a(n-1) - a(n-2) for n > 10. G.f.: (666*x^10 + 41*x^7 - 13*x^6 + 7*x^5 + 3*x^4 + 2*x^3 + 3*x^2 + 1)/(x - 1)^2.",
+ "proposer": "Chai Wah Wu",
+ "year": 2021,
+ "conjecture_tex": "If $a(0)=1$ and each $a(n)$ is the next integer at which the Bessel function $J_0$ is positive and smaller than at $a(n-1)$, then $a(n)=2a(n-1)-a(n-2)$ for all $n>10$.",
+ "counterexample_tex": "At $n=46$ the recurrence predicts $a(46)=26442$, but $J_0(26442)\\approx-1.38\\cdot10^{-7}$ is negative, and in fact $a(46)=129725$.",
+ "summary": "The places where the Bessel function J_0 reaches a new small positive value seem to move forward in steps of 710, because 710 is very close to a multiple of 2 pi. It is not an exact multiple, and after 36 such steps the pattern breaks: the next term is 129725 instead of 26442.",
+ "verify_seconds": 3.5,
+ "listed_terms": 40,
+ "first_failure": "n = 46 (offset 0): a(46) = 129725, predicted 26442",
+ "oeis": "A046960",
+ "listed_n": 39,
+ "fail_n": 46,
+ "fail_label": null
+}

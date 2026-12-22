@@ -1,0 +1,125 @@
+\section{Introduction}
+
+Let $r=\sqrt2$. Sequence \oeis{A090892}, contributed by B.~Cloitre in 2004 \cite{oeis90892}, lists
+the integers $x\ge0$ with
+\[
+  \bigl\lfloor x r\lfloor x/r\rfloor\bigr\rfloor=\bigl\lfloor (x/r)\lfloor x r\rfloor\bigr\rfloor ,
+\]
+indexed from $a(0)=0$; it begins $0,1,2,3,6,9,10,12,13,16,17,\dots$. A comment in the entry notes
+that the terms $\ge2$ are the $x$ with $\lfloor x\sqrt2\rfloor$ even, and S.~Fried \cite{fried22}
+studied the equivalent sequence A120752. The entry states the following.
+
+\begin{conjecture}[Cloitre, 2004]
+It seems that $a(n)=2n+o(n)$; conjecture: $a(n)=2n+O(1)$.
+\end{conjecture}
+
+The first statement is true, by equidistribution of $x/\sqrt2$ modulo $1$. We show that the
+second is false: $a(n)-2n$ is unbounded. The failure is slow, because the error grows only like
+$\log n$. Over the b-file range $0\le n\le 5000$ the difference stays between $-7$ and $3$, and for
+all terms below $10^9$ it never drops below $-14$. But at an explicit $n$ with $77$ digits,
+$a(n)-2n=-102$. The same method disproved the analogous conjecture for $r=\sqrt3$
+(sequence A090893).
+
+\section{The counterexample}
+
+\begin{lemma}\label{lem:rule}
+For $x\ge2$, $x$ is a term if and only if $\lfloor x\sqrt2\rfloor$ is even, that is, if and
+only if the fractional part $\{x/\sqrt2\}$ is less than $1/2$. The terms below $2$ are $0$ and $1$.
+\end{lemma}
+
+\begin{proof}
+Write $x/r=u+\alpha$ and $xr=v+\beta$ with $u,v$ integers and $\alpha,\beta\in[0,1)$. Since
+$xr=2(x/r)=2u+2\alpha$, we have $v=2u+\lfloor2\alpha\rfloor$ and $\beta=2\alpha-\lfloor 2\alpha\rfloor$.
+Now $xr\lfloor x/r\rfloor=xr(x/r-\alpha)=x^2-A$ with $A=xr\alpha$, and
+$(x/r)\lfloor xr\rfloor=x^2-B$ with $B=x\beta/r$. As $x^2$ is an integer, the defining equation says
+$\lceil A\rceil=\lceil B\rceil$. But
+\[
+  A-B=\frac{x}{r}\,(2\alpha-\beta)=\frac{x}{\sqrt2}\,\lfloor 2\alpha\rfloor .
+\]
+If $\lfloor2\alpha\rfloor=0$ then $A=B$ and $x$ is a term. Otherwise $A-B=x/\sqrt2\ge\sqrt2>1$ for
+$x\ge2$, so the ceilings differ. Finally $\lfloor 2\alpha\rfloor=0$ means $\alpha<1/2$, and
+$v=2u+\lfloor2\alpha\rfloor$ shows this is the same as $\lfloor x\sqrt2\rfloor=v$ being even. The
+cases $x=0,1$ are checked directly.
+\end{proof}
+
+So, apart from the constant $2$ coming from $x\in\{0,1\}$, the number $C(X)$ of terms
+$x$ with $0\le x\le X$ counts the $x$ with $2\le x\le X$ for which $x\alpha$, $\alpha=1/\sqrt2$,
+falls in the interval $I=[0,1/2)$ modulo $1$. If $a(n)=2n+O(1)$ held, then, since
+$a(C(X)-1)\le X<a(C(X))$, we would have $C(X)=X/2+O(1)$, so the discrepancy
+$\sum_{x\le X}(\mathbf 1_I(\{x\alpha\})-1/2)$ would be bounded. Kesten's theorem \cite{kesten66} says
+exactly when this happens.
+
+\begin{theorem}[Kesten, 1966]
+Let $\alpha$ be irrational and $I\subset[0,1)$ an interval. Then
+$\sum_{x=1}^{N}\bigl(\mathbf 1_I(\{x\alpha\})-|I|\bigr)$ is bounded in $N$ if and only if
+$|I|\equiv k\alpha\pmod 1$ for some integer $k$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+$a(n)-2n$ is unbounded, so $a(n)\ne 2n+O(1)$.
+\end{theorem}
+
+\begin{proof}
+Here $|I|=1/2$ and $\alpha=1/\sqrt2$. If $1/2-k/\sqrt2$ were an integer for some integer $k$,
+then $k\ne0$ (as $1/2\notin\mathbb Z$) and $\sqrt2$ would be rational. So by Kesten's theorem
+$C(X)-X/2$ is unbounded, and by the remark above so is $a(n)-2n$.
+\end{proof}
+
+The growth can be seen explicitly. Let
+\[
+  X=21669693148613788330547979729286307164015202768699465346081691992338845992696 .
+\]
+Then $X$ is a term, $X=a(N)$ with
+\[
+  N=10834846574306894165273989864643153582007601384349732673040845996169422996399 ,
+\]
+and $a(N)-2N=-102$. We found $X$ greedily as a sum of small multiples of the numbers
+$1,2,5,12,29,70,\dots$ and $1,3,7,17,41,99,\dots$ (the denominators and numerators of the
+convergents of $\sqrt2$), keeping each step that lowered $X+2-2C(X)$. Using the first
+$40,80,\dots,200$ of them gives values $-22,-42,-62,-82,-102$ at $16,31,46,62,77$ digits, a steady
+decrease of about $1.3$ per decimal digit, as the theory of bounded remainder sets predicts.
+
+\section{Verification}
+
+The script \texttt{verify.py} works in exact integer arithmetic throughout and runs in about one
+second. It does the following.
+\begin{enumerate}
+\item It computes the terms below $127$ from the definition, using
+  $\lfloor x\sqrt2\,\lfloor x/\sqrt2\rfloor\rfloor=\lfloor\sqrt{2x^2q^2}\rfloor$ and
+  $\lfloor (x/\sqrt2)\lfloor x\sqrt2\rfloor\rfloor=\lfloor\sqrt{\lfloor x^2p^2/2\rfloor}\rfloor$ with
+  $q=\lfloor x/\sqrt2\rfloor$ and $p=\lfloor x\sqrt2\rfloor$. It checks them against all $66$
+  listed terms.
+\item It checks Lemma~\ref{lem:rule} against the definition for every $x<2\cdot10^5$.
+\item It computes $C(X)$ in two independent ways, each in $O(\log X)$ steps with the standard
+  Euclid-type algorithm for sums $\sum_i\lfloor(ai+b)/m\rfloor$.
+  \begin{itemize}
+  \item \emph{Primal count.} $C(X)=2+\sum_{x=2}^{X}\bigl(\lfloor x/\sqrt2\rfloor-\lfloor x/\sqrt2-1/2\rfloor\bigr)$.
+  \item \emph{Dual count.} The terms $x\ge2$ are the integers in the intervals
+    $[m\sqrt2,(2m+1)/\sqrt2)$, $m\ge0$, so $C(X)$ is a sum over $m\le X/\sqrt2$ of
+    $\lceil(2m+1)/\sqrt2\rceil-\lceil m\sqrt2\rceil$, with the last interval cut off at $X$ and $1$
+    added for $x=1$.
+  \end{itemize}
+  In both, $1/\sqrt2$ and $\sqrt2$ are replaced by fractions $p/q$ and $r/s$ with
+  $q=s=10^{2d+6}$, where $d$ is the number of digits of $X$, $p=\lfloor q/\sqrt2\rfloor$ and
+  $r=\lfloor s\sqrt2\rfloor$. This changes no floor. For $1\le x\le X$ and integers $k$,
+  $|x/\sqrt2-k|=|x^2-2k^2|/(\sqrt2(x+k\sqrt2))>1/(3X)$ and
+  $|x/\sqrt2-1/2-k|=|2x^2-(2k+1)^2|/(2(x\sqrt2+2k+1))>1/(7X)$, and both numerators are nonzero
+  integers. The replacement moves each argument down by less than $X/q<10^{-6}/X$. The dual sum is
+  handled in the same way. The two counts agree with a direct count for every $X<20000$.
+\item It checks that $a(n)-2n$ lies in $[-7,3]$ over the b-file range $0\le n\le5000$.
+\item For the $77$-digit $X$ above it checks that $X$ is a term, that the two counts agree,
+  and that $N=C(X)-1$ satisfies $X-2N=-102$.
+\end{enumerate}
+
+Separately, a compiled scan of all $x<10^9$ using Lemma~\ref{lem:rule} recorded each new minimum
+of $a(n)-2n$: the values $-2,-3,\dots,-14$ are first reached at
+$n=$ $2$, $3$, $12$, $62$, $351$, $2033$, $11834$, $68956$, $401885$, $2342335$, $13652104$, $79570266$, $463769467$. The maximum over the
+range is $9$. We do not claim that $-102$ is the smallest value below the $77$-digit $X$.
+
+\section{Remarks}
+
+The successive record indices grow by a factor close to $3+2\sqrt2\approx5.83$, the fundamental
+unit of $\mathbb Z[\sqrt2]$, so the error drops by one each time $n$ is multiplied by about $5.83$.
+This is why the conjecture looked safe: no finite table can refute an $O(1)$ statement, and the
+error needs about $10^{77}$ terms to reach $-102$. The weaker statement $a(n)=2n+o(n)$ is true, and
+in fact $a(n)-2n=O(\log n)$ by the classical discrepancy bound for irrationals with bounded partial quotients, such as $1/\sqrt2$.

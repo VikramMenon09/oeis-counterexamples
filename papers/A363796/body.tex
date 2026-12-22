@@ -1,0 +1,41 @@
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the least prime $p$ such that $p^n+2n$ is prime, and $a(n)=-1$ if there is no such prime. This is sequence \oeis{A363796} by R.~Israel (June 2023) \cite{oeis}, which begins
+\[ 3,\ 3,\ 5,\ 3,\ 13,\ 31,\ 5,\ 3,\ 71,\ 3,\ 1279,\ -1,\ 641,\ \dots \]
+The entry explains the values $-1$ by a congruence. Let $q$ be an odd prime and
+\begin{equation}\label{form}
+n=\frac{q^2-1}2+k(q^2-q),\qquad k\ge0 .
+\end{equation}
+Then $(q-1)\mid n$ and $2n\equiv-1\pmod q$, so $p^n+2n\equiv1-1=0\pmod q$ for every prime $p\ne q$; only $p=q$ can work, and $a(n)=-1$ when $q^n+2n$ is composite. For example $n=12$ has the form with $q=5$, $k=0$. The entry continues:
+\begin{quote}
+``Conjecture: these are the only cases where a(n) = -1.''
+\end{quote}
+\begin{conjecture}
+If $a(n)=-1$, then $n$ has the form \eqref{form} for some odd prime $q$ and integer $k\ge0$.
+\end{conjecture}
+The entry lists $a(1),\dots,a(67)$ and has a b-file for $n\le400$. The Maple program in the entry assigns $-1$ only through \eqref{form}, and otherwise searches until it finds a prime, so every $-1$ in that range comes from \eqref{form}.
+
+\section{The counterexample}
+The conjecture accounts for obstructions by a single prime divisor. It overlooks algebraic factorisations of $p^n+2n$ that hold for every $p$ at once.
+\begin{theorem}\label{main}
+$a(320000)=-1$, and $320000$ is not of the form \eqref{form}. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+Let $n=320000$, $Y=20$ and, for a prime $p$, $X=p^{n/4}=p^{80000}$. Then $2n=640000=4\cdot20^4=4Y^4$, so by the identity of Sophie Germain
+\[ p^n+2n=X^4+4Y^4=(X^2+2XY+2Y^2)(X^2-2XY+2Y^2). \]
+The second factor is $(X-Y)^2+Y^2\ge Y^2=400>1$, and it is smaller than the first factor. Hence $p^n+2n$ is composite for every prime $p$, and $a(n)=-1$.
+
+Next, \eqref{form} with $k\ge0$ is equivalent to $n\ge(q^2-1)/2$ together with $n\equiv(q^2-1)/2\pmod{q(q-1)}$. As $\gcd(q,q-1)=1$ and $(q^2-1)/2=(q-1)\cdot\frac{q+1}2$, the congruence says exactly that $(q-1)\mid n$ and $2n\equiv-1\pmod q$. For $n=320000$ we have $2n+1=640001=29^2\cdot761$, so $q\in\{29,761\}$. But $28\nmid320000$ (the quotient is $11428\frac47$) and $760\nmid320000$ (the quotient is $421\frac1{19}$). So $n$ is not of the form \eqref{form}.
+\end{proof}
+
+\section{Verification}
+The program in the appendix reproduces the $67$ listed terms: for $n$ of the form \eqref{form} it checks the value $q$ or $-1$, and otherwise it searches primes $p$ in increasing order with the BPSW probable-prime test of sympy, so the primality of the values $a(n)^n+2n$ is only probable, as in the entry. It then proves the theorem by two independent routes.
+\begin{itemize}
+\item[(1)] It verifies the polynomial identity symbolically, and checks on the actual integers $p^{320000}+640000$ for $p=2,3,5,7$ (up to about $9\cdot10^5$ bits) that $X^2-40X+800$ is a proper divisor.
+\item[(2)] It decides \eqref{form} twice: by the definition, running over all odd primes $q$ with $q^2-1\le2n$; and directly, by checking for each such $q$ that some residue $r\not\equiv0$ has $r^n+2n\not\equiv0\pmod q$, so that no fixed prime $q$ divides $p^n+2n$ for all primes $p\ne q$.
+\end{itemize}
+The run takes about seven seconds.
+
+The same argument applies whenever $p^n+2n$ factors identically in $p$: by the Sophie Germain identity when $4\mid n$ and $n/2$ is a fourth power, which gives $n=32t^4$; and by $x^d+y^d=(x+y)(x^{d-1}-\dots+y^{d-1})$ when $d$ is an odd prime, $d\mid n$ and $2n=y^d$, which gives $n=108u^3$ for $d=3$, $n=50000u^5$ for $d=5$, and larger values for $d\ge7$. The program checks that all such $n<320000$, namely $32t^4$ for $t\le9$, $108u^3$ for $u\le14$ and $50000$, are of the form \eqref{form}, so they are explained by the entry. Thus $320000$ is the least counterexample of algebraic type. We cannot exclude smaller $n$ with $a(n)=-1$ for no structural reason, since that would require showing that $p^n+2n$ is composite for infinitely many $p$.
+
+\section{Remarks}
+The search in the entry stops at $n=400$, where the first algebraic case, $n=32$, is already covered by \eqref{form} with $q=5$; so are $108$, $512$, $864$ and the other small cases. This is why the conjecture fits all the data. The first algebraic case that escapes \eqref{form} is $n=32\cdot10^4$. The family $n=32t^4$ gives infinitely many counterexamples: for instance, by the same computation, $1620000=32\cdot15^4$ and $12500000=32\cdot25^4$ are not of the form \eqref{form}. A corrected conjecture should add the algebraic families above to the congruence obstruction, in the same way as Aurifeuillian factorisations are added to covering sets in Sierpi\'nski-type problems.

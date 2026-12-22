@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: Counterexamples to 50 OEIS conjectures
+message: Please cite this repository if you use a result from it.
+type: dataset
+authors:
+  - family-names: Menon
+    given-names: Vikram
+date-released: 2026-12-22
+url: https://vikrammenon09.github.io/oeis-counterexamples/
+repository-code: https://github.com/VikramMenon09/oeis-counterexamples
+abstract: Disproofs of 50 conjectures recorded in the OEIS, found and written by the AI system Claude in a project directed by Vikram Menon. Not peer reviewed.

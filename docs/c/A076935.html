@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A076935: A floor formula for a nested recurrence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A160268.html">Previous</a><a href="A363796.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A counterexample to a floor formula of Cloitre for a nested recurrence</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">$a(n)-\lfloor cn\rfloor\in\{0,1\}$ for all $n\ge1$, where $c$ is the real root of $1-2x+x^2-x^3+x^4-x^5$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A076935">A076935</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">$a(61371)=36670$ while $\lfloor 61371\,c\rfloor=36668$.</p></section></div>
+<p class="tex sum">A self-referential sequence was thought to stay within one unit of a straight line. It does for the first 61370 terms, then term 61371 is two units above.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 74; fails at 61,371"><i class="seen" style="width:11.00%"></i><i class="held" style="width:28.16%"></i></div><b>61,371</b><p class="by">Terms listed in the OEIS reach 74. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A076935.pdf">Open the PDF</a><a href="../pdf/A076935.pdf" download>Download</a><a href="../code/A076935.py" download>Download the checking program</a></p>
+<object data="../pdf/A076935.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A076935.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Counterexample to the conjecture of Cloitre in OEIS A076935:
+# a(n) = floor(c n) or floor(c n)+1, c the real root of 1-2x+x^2-x^3+x^4-x^5.
+DATA = [1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 13, 13, 14, 15, 15, 16, 17, 17, 18,
+        18, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 25, 25, 26, 26, 27, 28, 28, 29, 30, 30, 31, 31, 32, 33,
+        33, 34, 34, 35, 35, 36, 37, 37, 38, 39, 39, 40, 40, 41, 42, 42, 43, 43, 44, 44]
+N = 61371
+def floor_c(n):
+    # floor(c n) by bisection on integers: P is strictly decreasing, P(k/n) &gt; 0 iff k/n &lt; c
+    lo, hi = 0, n
+    while hi - lo &gt; 1:
+        k = (lo + hi) // 2
+        if n**5 - 2*k*n**4 + k**2*n**3 - k**3*n**2 + k**4*n - k**5 &gt; 0: lo = k
+        else: hi = k
+    return lo
+
+# Method 1: the recurrence as written
+a = [0, 1]
+for n in range(2, N + 1):
+    x1 = a[n-1]; x2 = a[x1]; x3 = a[x2]; x4 = a[x3]; x5 = a[x4]
+    a.append(n - x1 + x2 - x3 + x4 - x5)
+assert a[1:len(DATA)+1] == DATA
+assert (x1, x2, x3, x4, x5) == (36669, 21910, 13091, 7822, 4673)
+assert a[N] == 36670 and floor_c(N) == 36668
+bad = [n for n in range(1, N + 1) if a[n] - floor_c(n) not in (0, 1)]
+assert bad == [N]
+print(&quot;a(61371) =&quot;, a[N], &quot; floor(61371 c) =&quot;, floor_c(N), &quot; first failure:&quot;, bad[0])
+
+# Method 2: keep only the values v and the last index at which each occurs
+# (the sequence is nondecreasing with steps 0 or 1), and look a(x) up by bisection
+from bisect import bisect_left
+last = [0, 1]          # last[v] = largest n so far with a(n) = v
+def look(x): return bisect_left(last, x)
+val = 1
+for n in range(2, N + 1):
+    s, y = n, val
+    for sign in (-1, 1, -1, 1, -1):
+        s += sign * y
+        y = look(y)
+    assert s in (val, val + 1)
+    if s == val: last[val] = n
+    else: last.append(n); val = s
+assert val == 36670
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

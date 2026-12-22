@@ -1,0 +1,84 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[The least $k$ with $3^k+2n$ prime]{The least $k$ with $3^k+2n$ prime is unbounded}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A41, 11N13, 11A07}
+\keywords{primes, powers of three, Dirichlet theorem, Chinese remainder theorem, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least $k\ge1$ such that $3^k+2n$ is prime, or $0$ if there is none. Murthy conjectured in the OEIS that $a$ is bounded. We prove that every integer greater than $1$ is a value of $a$ infinitely often, so $a$ is unbounded, and we give explicit examples such as $a(15983)=44$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $a(n)$ be the smallest $k\ge1$ for which $3^k+2n$ is prime, with $a(n)=0$ if there is none. This is sequence \oeis{A087372}, contributed by Amarnath Murthy on September 9, 2003. (The listed value $a(1)=1$ shows that $k=0$ is not admitted, since $3^0+2$ is prime.) The entry \cite{oeis} notes that ``Most of the terms are 0, 1 or 2'' and adds:
+\begin{quote}
+``Conjecture: There exists a finite M such that a(n) $<$ M for all n.''
+\end{quote}
+Among the terms displayed there the largest value is $4$.
+\begin{conjecture}
+The sequence $a(n)$ is bounded.
+\end{conjecture}
+\noindent We show that it is not, and that every positive integer occurs.
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+For every $K\ge1$ there are infinitely many $n$ with $a(n)=K+1$. In particular $a$ is unbounded and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Choose distinct primes $q_1,\dots,q_K\geq5$ with
+\[ q_k\nmid 3^{K+1-k}-1\qquad(1\le k\le K). \]
+This is possible because each condition excludes finitely many primes. By the Chinese remainder theorem there is a residue class of integers $x$ modulo $R=2\cdot3\cdot q_1\cdots q_K$ with
+\[ x\equiv0\ (\mathrm{mod}\ 2),\qquad x\equiv1\ (\mathrm{mod}\ 3),\qquad x\equiv-3^k\ (\mathrm{mod}\ q_k)\quad(1\le k\le K). \]
+Consider $3^{K+1}+x$ for $x$ in this class. It is odd, it is $1$ modulo $3$, and modulo $q_k$ it is $3^{K+1}-3^k=3^k(3^{K+1-k}-1)\not\equiv0$. So it lies in a residue class coprime to $R$, and by Dirichlet's theorem it is prime for infinitely many $x>0$. Take such an $x$ larger than all $q_k$ and put $n=x/2$. For $1\le k\le K$ the number $3^k+2n$ is divisible by $q_k$ and exceeds it, so it is composite. As $3^{K+1}+2n$ is prime, $a(n)=K+1$.
+\end{proof}
+
+The construction is effective. Choosing the primes $q_k$ greedily gives, for example, the following values.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule $K$ & $n$ & $a(n)$\\ \midrule
+4&13148&5\\ 6&4407626&7\\ 8&15880763033&9\\ 10&39735360834161&11\\ 12&5760805210120118&13\\ \bottomrule
+\end{tabular}
+\end{center}
+Much smaller $n$ can already have large values: a direct search gives
+\[ a(148)=8,\quad a(278)=12,\quad a(1082)=19,\quad a(3226)=24,\quad a(11108)=37,\quad a(15983)=44. \]
+
+\section{Verification}
+The program in the appendix reproduces the first listed terms. For each $K\le12$ it builds $n$ from the congruences, checks the divisibilities $q_k\mid3^k+2n$, and then recomputes $a(n)$ from the definition without using them. The primality test is Miller--Rabin with the first twelve primes as bases, which is known to be deterministic below $3.3\cdot10^{24}$; all numbers tested for these values are smaller. The unboundedness itself is proved by Theorem~\ref{main} and does not depend on computation.
+
+\section{Remarks}
+The proof uses nothing special about the base $3$: small exponents can be blocked one at a time by congruences. The remark in the entry that most terms are small is not in conflict with this. Numbers $n$ divisible by $3$ have $a(n)=0$. For the others $3^k+2n$ is coprime to $6$, so the first prime usually comes early, and large values are rare.
+
+The theorem concerns values that are positive. A covering argument could also produce $n$ not divisible by $3$ with $a(n)=0$, but we do not pursue this.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} A. Murthy, Sequence A087372: Smallest $k$ such that $3^k+2n$ is a prime, or $0$ if no such $k$ exists, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A087372}.
+\end{thebibliography}
+\end{document}

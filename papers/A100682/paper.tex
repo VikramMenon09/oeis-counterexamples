@@ -1,0 +1,100 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Fourth roots of pentatope numbers]{The next exception in a floor formula for fourth roots of pentatope numbers}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11B83, 11D75, 11J68}
+\keywords{pentatope numbers, floor function, Diophantine approximation, counterexample}
+\begin{document}
+\begin{abstract}
+It was conjectured in the OEIS that $\lfloor\binom n4^{1/4}\rfloor=\lfloor (n-\frac32)/24^{1/4}\rfloor$ for all $n\ge0$ except $n=0,1,6,17,2403,5318$. We show that $n=634027531$ is a further exception. Exceptions correspond to very good rational approximations of $24^{1/4}$ with odd numerator and even denominator, and we list four more.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The pentatope numbers are the binomial coefficients $\binom{n}{4}$. Sequence \oeis{A100682} lists the integer parts of their fourth roots. Its entry in \cite{oeis} contains the following comment, dated May 1, 2012.
+\begin{quote}
+``Conjecture: a(n) = floor((n - 3/2)/24\textasciicircum(1/4)) for n not in \{0, 1, 6, 17, 2403, 5318\}.'' (Charles R Greathouse IV)
+\end{quote}
+
+\paragraph{Indexing.} The entry has offset $0$ and $a(n)=\floor{\binom{n+3}{4}^{1/4}}$. The formula and the exceptional set in the comment belong to a different normalisation, in which the $n$th term is
+\[ b(n)=\floor*{\tbinom{n}{4}^{1/4}}, \]
+so that $a(n)=b(n+3)$.
+With this reading the six listed numbers are exactly the exceptions with $0\le n\le 200000$, which leaves no doubt about what was meant. We therefore study
+\begin{conjecture}
+$b(n)=f(n)$ for all $n\ge0$ outside $\{0,1,6,17,2403,5318\}$, where $f(n)=\floor{(n-\tfrac32)/24^{1/4}}$.
+\end{conjecture}
+\noindent In the indexing of the entry the claim is $a(n)=\floor{(n+\frac32)/24^{1/4}}$ with $n+3$ outside the same set.
+
+\section{The counterexample}
+\begin{lemma}\label{crit}
+Let $n\ge4$, $P=2n-3$ and $k=f(n)$. Then $b(n)\le k$, and $b(n)<k$ if and only if
+\[ P^4-24(2k)^4<10P^2-9 .\]
+\end{lemma}
+\begin{proof}
+Since $n(n-3)=\frac{P^2-9}{4}$ and $(n-1)(n-2)=\frac{P^2-1}{4}$,
+\[ \binom n4=\frac{(P^2-1)(P^2-9)}{384}=\frac{P^4-10P^2+9}{384}. \]
+By definition $k$ is the largest integer with $384k^4\le P^4$. As $P\geq5$, we have $\binom n4<P^4/384<(k+1)^4$, so $b(n)\le k$. Finally $b(n)<k$ means $\binom n4<k^4$, that is, $P^4-10P^2+9<384k^4$.
+\end{proof}
+\begin{theorem}
+For $n=634027531$ one has $f(n)=286454273$ but $b(n)=286454272$. Hence the conjecture is false. In the indexing of \oeis{A100682} the failure is at index $634027528$.
+\end{theorem}
+\begin{proof}
+Put $k=286454273$ and $P=2n-3=1268055059$. Integer arithmetic gives
+\begin{align*}
+P^4-24(2k)^4&=12408053285773462417,\\
+10P^2-9&=16079636326554934801 .
+\end{align*}
+The first number is positive, so $384k^4<P^4$. Also $384(k+1)^4>P^4$, so $f(n)=k$. The first number is smaller than the second, so $b(n)<k$ by Lemma~\ref{crit}. Explicitly $k^4-\binom n4=9561414168701751>0$, and $(k-1)^4\le\binom n4$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix reproduces the listed terms of the entry, confirms that the exceptions with $n\le200000$ are the six known ones, and checks the counterexample twice: by exact integer fourth roots of $\binom n4$ and of $P^4/384$, and by the criterion of Lemma~\ref{crit}.
+
+A separate search over all even $Q=2k<6\cdot10^8$, with every candidate confirmed in exact integers, found no exception between $5318$ and $634027531$. The value above is therefore the next one after the listed six. The program also confirms four larger exceptions:
+\begin{center}
+\begin{tabular}{rr}
+\toprule $n$ & $f(n)=b(n)+1$\\ \midrule
+1705327318 & 770468590\\
+55292025086 & 24980992325\\
+526662551856 & 237946668541\\
+2224492839112 & 1005028093218\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Remarks}
+Lemma~\ref{crit} shows that an exception is an unusually good rational approximation to $24^{1/4}$. If $Q=2k$, the condition reads approximately
+\[ 0<\frac PQ-24^{1/4}<\frac{5}{2\cdot 24^{1/4}\,Q^2}\approx\frac{1.13}{Q^2} \]
+with $P$ odd and $Q$ even.
+Approximations of this quality come from the continued fraction of $24^{1/4}$ and their denominators grow geometrically, which explains the long gap after $5318$. Heuristically one expects infinitely many exceptions, about a constant times $\log x$ up to $x$; we do not prove this. The inequality $f(n)-1\le b(n)\le f(n)$ does hold for every $n\ge4$: a deficit of $2$ would need $384(k-1)^4>P^4-10P^2+9$ with $384k^4\le P^4$, and $k^4-(k-1)^4$ is far larger than $P^2/38$ (small $n$ are covered by the computation).
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} J. V. Post, Sequence A100682: Floor of 4th root of pentatope numbers, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A100682}.
+\end{thebibliography}
+\end{document}

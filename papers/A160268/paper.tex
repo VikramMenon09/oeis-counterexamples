@@ -1,0 +1,82 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Cyclotomic cosets and squares]{Squares do not preserve a Collatz-type inequality for cyclotomic cosets}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A07, 11B83}
+\keywords{cyclotomic cosets, multiplicative order, Collatz map, counterexample}
+\begin{document}
+\begin{abstract}
+Let $C(m)$ be the number of nonzero cyclotomic cosets of $2$ modulo an odd number $m$. Shevelev's OEIS sequence A160268 lists the odd $k$ with $C(k)<C(\operatorname{odd}(3k+1))$, and he conjectured that $k^2$ is a term whenever $k$ is. We show that $147$ and the prime $149$ are terms while $147^2$ and $149^2$ are not, and that these are the least counterexamples overall and among primes.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For an odd integer $m\ge1$ let $C(m)$ be the number of cyclotomic cosets of $2$ modulo $m$ other than $\{0\}$, that is, the number of orbits of the map $x\mapsto 2x$ on $(\Z/m\Z)\setminus\{0\}$. Sequence \oeis{A006694} lists $C(2n+1)$. Grouping the nonzero residues by their order $d=m/\gcd(x,m)$ gives the classical formula
+\begin{equation}\label{eq:C}
+C(m)=\sum_{\substack{d\mid m\\ d>1}}\frac{\varphi(d)}{\operatorname{ord}_d(2)} .
+\end{equation}
+Write $\operatorname{odd}(x)$ for the odd part of $x$. Sequence \oeis{A160268}, contributed by Vladimir Shevelev on May 7, 2009 and extended by R.~J. Mathar, consists of the odd $k$ with
+\begin{equation}\label{eq:def}
+C(k)<C\bigl(\operatorname{odd}(3k+1)\bigr).
+\end{equation}
+It begins $11,23,37,41,43,59,61,79,83,97,103,107,113,121,139,143,147,149,\dots$, and its DATA section ends at $379$. The comparison of $k$ with $\operatorname{odd}(3k+1)$ is the step of the Collatz map, which is the motivation for this family of sequences. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: For every k in the sequence, the number k\^{}2 is in the sequence as well.''
+\end{quote}
+Among the listed terms, $121=11^2$, $169=13^2$ and $289=17^2$ appear, and $11$ and $17$ are themselves terms.
+\begin{conjecture}
+If $k$ satisfies \eqref{eq:def}, then so does $k^2$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+The numbers $147$ and $149$ belong to \oeis{A160268}, but $147^2=21609$ and $149^2=22201$ do not. Hence the conjecture is false. Moreover $147$ is the least counterexample and $149$ is the least prime counterexample.
+\end{theorem}
+\begin{proof}
+We begin with $k=149$, which is prime. One checks that $2$ is a primitive root modulo $149$ (its order divides $148=2^2\cdot37$ and $2^{74}\equiv-1$, $2^{4}\not\equiv1\pmod{149}$) and that $2^{148}\not\equiv1\pmod{149^2}$, so $2$ is also a primitive root modulo $149^2$, of order $22052$. By \eqref{eq:C},
+\[ C(149)=\frac{148}{148}=1,\qquad C(22201)=\frac{148}{148}+\frac{22052}{22052}=2. \]
+Next, $\operatorname{odd}(3\cdot149+1)=\operatorname{odd}(448)=7$ and $C(7)=6/3=2>1$, so $149$ is a term. On the other hand $\operatorname{odd}(3\cdot22201+1)=\operatorname{odd}(66604)=16651$, which is prime, and $16650=2\cdot3^2\cdot5^2\cdot37$ with $2^{16650/q}\not\equiv1\pmod{16651}$ for $q=2,3,5,37$. So $2$ is a primitive root modulo $16651$ and $C(16651)=1$. Since $C(22201)=2\not<1$, the square $22201$ is not a term.
+
+For $k=147=3\cdot7^2$ the orders of $2$ modulo the divisors $3,7,21,49,147$ are $2,3,6,21,42$, so $C(147)=1+2+2+2+2=9$, while $\operatorname{odd}(442)=221=13\cdot17$ gives $C(221)=1+2+8=11$. Thus $147$ is a term. For $147^2=21609=3^2\cdot7^4$, formula \eqref{eq:C} over its $14$ divisors greater than $1$ gives $C(21609)=42$, while $\operatorname{odd}(3\cdot21609+1)=16207=19\cdot853$ gives $C(16207)=1+1+6=8$ (the orders of $2$ are $18$, $852$ and $2556$). So $21609$ is not a term.
+
+Finally, every term $k<147$ satisfies $C(k^2)<C(\operatorname{odd}(3k^2+1))$, by direct computation; the primes $k<149$ in the sequence are among these.
+\end{proof}
+
+\section{Verification}
+The program in the appendix computes $C(m)$ in two independent ways: by counting the orbits of $x\mapsto2x$ on $\Z/m\Z$ directly, and by formula \eqref{eq:C} with $\varphi$ and the multiplicative order computed from factorizations by trial division. The first method reproduces all $56$ listed terms of \oeis{A160268}. Both methods confirm the values $C(147)=9$, $C(221)=11$, $C(21609)=42$, $C(16207)=8$, $C(149)=1$, $C(7)=2$, $C(22201)=2$, $C(16651)=1$, and both confirm that the implication holds for every term below $147$. All arithmetic is exact; the program runs in a fraction of a second.
+
+\section{Remarks}
+The failures are not rare. Among the $3896$ terms below $20000$, the square of $1116$ of them (about $29\%$) is not a term; among the $1642$ prime terms below $20000$, $161$ fail. The listed failures begin $147,149,163,173,177,183,203,251,\dots$.
+
+The mechanism is visible in the example $k=149$. When $2$ is a primitive root modulo a prime $p$ and modulo $p^2$, we get $C(p)=1$ and $C(p^2)=2$. Then $p$ is a term as soon as $C(\operatorname{odd}(3p+1))\ge2$, and $p^2$ fails to be a term as soon as $C(\operatorname{odd}(3p^2+1))\le2$. Since $\operatorname{odd}(3p+1)$ and $\operatorname{odd}(3p^2+1)$ have unrelated factorizations, there is no reason for these two events to be linked. Heuristically, then, the conjecture should fail for a positive proportion of the terms. The small terms $11$ and $17$, whose squares are listed in the DATA section, fit the pattern only by chance.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} V. Shevelev, Sequence A160268: Odd numbers $k$ for which A006694$((k-1)/2)<$ A006694$((\mathrm{A000265}(3k+1)-1)/2)$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A160268}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+{
+ "id": "A223911",
+ "title": "Tiered orders have two asymptotic constants, one for each parity",
+ "short_title": "Two constants for tiered orders",
+ "msc": "05A16 (primary); 06A07 (secondary)",
+ "keywords": "graded posets, tiered orders, asymptotic enumeration, theta functions, OEIS A223911",
+ "abstract": "Let $a(n)$ be the number of tiered orders on $n$ labelled nodes (OEIS A223911). The entry conjectures $a(n)\\sim c\\,2^{n^{\\scriptstyle 2}/4+3n/2}/\\sqrt n$ with $c=\\vartheta_3(0,2^{-1/4})/(\\sqrt\\pi\\,2^{1/4})=2.020039\\ldots$. We prove that the ratio has two different limits, $2.0200364\\ldots$ along even $n$ and $2.0200417\\ldots$ along odd $n$. So no constant $c$ works; the conjectured one is exactly the mean of the two.",
+ "refs": [
+  [
+   "oeis223911",
+   "J.~Arndt, \\emph{Number of tiered orders on n nodes}, The On-Line Encyclopedia of Integer Sequences, entry A223911 (2013)."
+  ]
+ ],
+ "area": "Combinatorics",
+ "conjecture_verbatim": "Conjecture: a(n) ~ c * 2^(n^2/4 + 3*n/2) / sqrt(n), where c = EllipticTheta[3, 0, 1/2^(1/4)] / (sqrt(Pi) * 2^(1/4)) = 2.020039... (based on the numerical analysis of 600 terms).",
+ "proposer": "Vaclav Kotesovec",
+ "year": 2015,
+ "conjecture_tex": "The number $a(n)$ of tiered orders on $n$ labelled nodes satisfies $a(n)\\sim c\\,2^{n^2/4+3n/2}/\\sqrt n$ with a single constant $c=2.020039\\ldots$.",
+ "counterexample_tex": "The ratio $a(n)\\sqrt n/2^{n^2/4+3n/2}$ tends to $2.0200364\\ldots$ along even $n$ and to $2.0200417\\ldots$ along odd $n$, so it has no limit.",
+ "summary": "The number of layered partial orders on n labelled points follows the conjectured growth law almost exactly, but the constant in front depends on whether n is even or odd. The two values differ in the sixth decimal place, and the conjectured constant is their average.",
+ "verify_seconds": 12,
+ "listed_terms": "n = 0..18 (b-file to n = 100)",
+ "first_failure": "No finite failure exists for an asymptotic claim; the even and odd limits differ by more than 5e-6",
+ "oeis": "A223911",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "no such limit"
+}

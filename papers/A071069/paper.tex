@@ -1,0 +1,95 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[The weak conjecture of A071069 fails]{A counterexample to the weak conjecture in OEIS A071069 on cubes just above squares}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11D25 (primary); 11Y50 (secondary)}
+\keywords{Hall's conjecture, Mordell equation, cubes and squares, OEIS A071069, counterexample}
+\begin{document}
+\begin{abstract}
+For a positive integer $k$ let $f(k)$ be the amount by which the smallest cube that is at least $k^2$ exceeds $k^2$, and let $a(n)$ be the least $f(k)$ over the integers $k$ strictly between $n^3$ and $(n+1)^3$ (OEIS A071069). Cloitre conjectured in 2002 that $a(n) > n$ for every $n$. We show that $a(606) = 207$, coming from the identity $367806^3 = 223063347^2 + 207$, and that $n = 606$ is the smallest counterexample. The identity is one of the known good examples for Hall's conjecture.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+For a positive integer $k$ let
+\[
+f(k)=\ceil{k^{2/3}}^3-k^2 ,
+\]
+the least nonnegative value of $x^3-k^2$ with $x$ an integer; this is \oeis{A070923}. Benoit Cloitre's sequence \oeis{A071069} records, for each $n\ge1$,
+\[
+a(n)=\min\{\,f(k) : n^3<k<(n+1)^3\,\}.
+\]
+Its first terms are $2,4,11,13,7,28,47,\dots$, and the entry lists $53$ terms. The entry makes two conjectures. The strong one, $n^2/2<a(n)<n^2$ for $n>12$, is already noted there to fail (Lambert Klasen gives $n=23,26,28,\dots$). The weak one is still stated as open:
+
+\begin{conjecture}[Cloitre, 2002]
+$a(n)>n$ for every $n\ge1$.
+\end{conjecture}
+
+The entry proposes it as a tool: if true, an equation $x^3-y^2=A$ with $A>0$ could only have solutions with $y<(A+1)^3$, so it could be settled by a finite search. Since $n=\floor{k^{1/3}}$ and $x\approx k^{2/3}$, the weak conjecture says $x^3-k^2>\floor{k^{1/3}}\approx\sqrt x$ whenever $x^3>k^2$. This is a one-sided form of Hall's conjecture with constant $1$, and that constant is too optimistic.
+
+\section{The counterexample}
+
+\begin{theorem}\label{thm:main}
+$a(606)=207$. In particular $a(606)<606$, so the weak conjecture is false. Moreover $606$ is the smallest $n$ with $a(n)\le n$.
+\end{theorem}
+
+\begin{proof}
+Let $x=367806$ and $k=223063347$. Then
+\[
+x^3=49757256774842616,\qquad k^2=49757256774842409,\qquad x^3-k^2=207 .
+\]
+Also $(x-1)^3=49756850932185125<k^2$, so $x=\ceil{k^{2/3}}$ and $f(k)=207$. Since $606^3=222545016<k<223648543=607^3$, the integer $k$ is in the range defining $a(606)$, and $a(606)\le207<606$.
+
+For the exact value and minimality, suppose $f(k)=d\le n$ where $n=\floor{k^{1/3}}$ and $k$ is not a cube. Put $x=\ceil{k^{2/3}}$. Then $k^2\le x^3<k^2+n<(k+1)^2$, so $k=\floor{x^{3/2}}$ is determined by $x$. Hence every such $k$ with $k<607^3$ arises from some $x\le 607^2$ via $k=\floor{x^{3/2}}$, and it suffices to examine $2\le x\le 607^2=368449$. Doing so (Section~\ref{sec:ver}) yields exactly one pair, $(x,k)=(367806,223063347)$ with $d=207$ and $n=606$. So $a(n)>n$ for all $n<606$, and $207$ is the least value of $f$ in the range for $n=606$.
+\end{proof}
+
+The next failure is $n=969$, from $939787^3-911054064^2=307$. The pairs $x=367806$ and $x=939787$ are the first two terms of \oeis{A199496}, which lists the integers $x$ with $0<x^3-y^2<\sqrt x$; so the counterexample is a known good example for Hall's conjecture that had not been connected to this entry.
+
+\section{Verification}\label{sec:ver}
+
+The script in the appendix uses only exact integer arithmetic.
+\begin{enumerate}[nosep]
+\item \emph{By the definition.} It computes $f(k)$ with an exact integer cube root for every $k$ in each range, reproduces all $53$ listed terms, and finds $a(606)=207$ by running over all $1103526$ integers $k$ with $606^3<k<607^3$.
+\item \emph{By $x$.} Using the reduction in the proof, it runs over $2\le x\le 607^2$, sets $k=\floor{x^{3/2}}$ and $d=x^3-k^2$, and keeps the cases with $(x-1)^3<k^2$, $k$ not a cube and $d\le\floor{k^{1/3}}$. The only case is $(n,d,x,k)=(606,207,367806,223063347)$.
+\end{enumerate}
+The script runs in about $3$ seconds. A C search of the same kind up to $x=3\times10^8$ (so $n$ up to about $17000$) found only the two failures $n=606$ and $n=969$.
+
+\section{Remarks}
+
+The conjecture is natural from the table: the listed values grow roughly like $n^2$, and a value below $n$ needs $x^3$ and $k^2$ to agree to within about $\sqrt x$, which is what Hall's conjecture is about. Hall's conjecture in its usual form asserts $\abs{x^3-y^2}\gg_\varepsilon x^{1/2-\varepsilon}$, and the tables of good examples, such as \oeis{A199496}, contain many pairs where the ratio $\sqrt x/\abs{x^3-y^2}$ exceeds $1$. Here the ratio is $\sqrt{367806}/207\approx 2.93$.
+
+In our search up to $n\approx17000$ the inequality $a(n)>n$ fails only at $n=606$ and $n=969$, so it holds for almost all $n$ in that range. The suggested application to $x^3-y^2=A$ does not need the conjecture: for each fixed $A$ the equation has finitely many solutions by a classical theorem of Mordell, though without a bound of the simple form proposed.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis71069} B.~Cloitre, \emph{Minimum of A070923(k) over the integers k between consecutive cubes}, The On-Line Encyclopedia of Integer Sequences, entry A071069 (2002).
+\bibitem{oeis70923} \emph{The smallest nonnegative value of the form x\textasciicircum 3 minus n\textasciicircum 2}, The On-Line Encyclopedia of Integer Sequences, entry A070923.
+\bibitem{oeis199496} \emph{Good examples of a tightened Hall's conjecture}, The On-Line Encyclopedia of Integer Sequences, entry A199496.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+{
+ "id": "A319927",
+ "title": "Odd non-unitary divisor sums need not divide non-unitary divisor sums: a counterexample to a conjecture of Ianakiev",
+ "short_title": "Odd non-unitary divisor sums",
+ "msc": "11A25, 11Y70, 11B83",
+ "keywords": "non-unitary divisors, divisor power sums, divisibility, counterexample",
+ "abstract": "Sequence A319927 lists the numbers $k$ for which the sum of the squares of the odd non-unitary divisors of $k$ divides the sum of the squares of all non-unitary divisors of $k$. Ianakiev conjectured that for these $k$ the same divisibility holds for $p$-th powers with every $p\\ge0$. We prove that the conjecture holds for every term not divisible by $4$, which covers all listed terms, and that it fails at the first term divisible by $4$, namely $a(1305)=9216=2^{10}3^2$, already for $p=1$: the odd non-unitary divisor sum is $3$ and the non-unitary divisor sum is $16361\\equiv2\\pmod 3$.",
+ "refs": [
+  [
+   "oeis",
+   "I. N. Ianakiev, Sequence A319927: Numbers $k$ such that the sum of the squares of the odd non-unitary divisors of $k$ divides the sum of the squares of the non-unitary divisors of $k$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A319927}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: For any nonnegative integer power p the sum of the p-th powers of the odd non-unitary divisors of a(n) divides the sum of the p-th powers of the non-unitary divisors of a(n).",
+ "proposer": "Ivan N. Ianakiev",
+ "year": 2018,
+ "conjecture_tex": "For every term $k$ and every power $p\\ge0$, the sum of $d^p$ over odd non-unitary divisors $d$ of $k$ divides the sum over all non-unitary divisors.",
+ "counterexample_tex": "For $k=9216=2^{10}\\cdot3^2$ and $p=1$ the sums are $3$ and $16361$, and $3\\nmid16361$.",
+ "summary": "For the numbers in this sequence, the sum of the odd 'non-unitary' divisors was conjectured to divide the sum of all non-unitary divisors for every power. It does for every term not divisible by 4, but the first term divisible by 4, 9216, breaks it already for plain sums: 3 does not divide 16361.",
+ "verify_seconds": 0.4,
+ "listed_terms": 58,
+ "first_failure": "k = 9216 = a(1305), p = 1",
+ "oeis": "A319927",
+ "listed_n": 405,
+ "fail_n": 9216,
+ "fail_label": null
+}

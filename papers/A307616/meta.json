@@ -1,0 +1,32 @@
+{
+ "id": "A307616",
+ "title": "The least multiplier leaving only prime powers does not follow the conjectured recurrence",
+ "short_title": "A multiplier leaving only prime powers",
+ "msc": "11A05, 11B83",
+ "keywords": "prime powers, greatest common divisor, recurrence, counterexample",
+ "abstract": "Let $a(n)$ be the least positive integer $k$ such that $i/\\gcd(i,k)$ is $1$ or a prime power for every $i\\le n$. Neder conjectured in the OEIS that for $n\\ge20$ each term is obtained from the previous one by multiplying it by an explicit integer. We prove that $a(76)=360$ and $a(77)=840$. Since $360$ does not divide $840$, no rule of this kind can hold.",
+ "refs": [
+  [
+   "oeis",
+   "J. Zhang, Sequence A307616: a(n) is the smallest k with the property that i / gcd(i, k) is a prime power (or 1) for i = 1..n, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A307616}."
+  ],
+  [
+   "pp",
+   "I. Gutkovskiy, Sequence A284600: a(n) = n/(largest prime power dividing n), in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A284600}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: For n >= 20, a(n) = a(n-1)*A284600(a(n-1)/gcd(a(n-1),n)). - Charlie Neder, Jun 10 2019",
+ "proposer": "Charlie Neder",
+ "year": 2019,
+ "conjecture_tex": "Let $a(n)$ be the least $k$ such that $i/\\gcd(i,k)$ is $1$ or a prime power for every $i\\le n$. For $n\\ge20$, $a(n)$ is $a(n-1)$ times an explicit integer factor.",
+ "counterexample_tex": "At $n=77$ we have $a(76)=360$ and $a(77)=840$, and $360$ does not divide $840$.",
+ "summary": "The sequence asks for the smallest number that cancels enough factors from 1, 2, ..., n to leave only prime powers. It was conjectured that each new value is the old one times a whole number. At 77 the best choice changes completely, and the value goes from 360 to 840.",
+ "verify_seconds": 0.1,
+ "listed_terms": 69,
+ "first_failure": "n = 77: a(77) = 840, while a(76) = 360 (the corrected formula predicts 2520)",
+ "oeis": "A307616",
+ "listed_n": 69,
+ "fail_n": 77,
+ "fail_label": null
+}

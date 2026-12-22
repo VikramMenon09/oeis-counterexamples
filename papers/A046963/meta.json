@@ -1,0 +1,32 @@
+{
+ "id": "A046963",
+ "title": "Records of decrease of $|Y_0|$ at the integers do not follow the conjectured recurrence",
+ "short_title": "Record small values of $|Y_0(n)|$",
+ "msc": "33C10, 11B37, 11K60",
+ "keywords": "Bessel function of the second kind, linear recurrence, equidistribution, rational approximation to pi",
+ "abstract": "Let $a(0)=1$ and let $a(n)$ be the least integer $k>a(n-1)$ with $|Y_0(k)|<|Y_0(a(n-1))|$. Wu conjectured in the OEIS that $a(n)=2a(n-1)-a(n-2)$ for $n>11$, so that the terms eventually advance by $355$. We show that the recurrence first fails at $n=83$: it predicts $26098$, but $|Y_0(26098)|$ exceeds $|Y_0(25743)|$ by about five parts in a million, and the true term is $26431$. We also prove that the sequence is not eventually an arithmetic progression.",
+ "refs": [
+  [
+   "oeis",
+   "O. G\\'erard, Sequence A046963: Bessel function $|Y_0(n)|$ is a monotonically decreasing positive sequence, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A046963}."
+  ],
+  [
+   "dlmf",
+   "\\emph{NIST Digital Library of Mathematical Functions}, \\S10.17, Asymptotic expansions for large argument, \\url{https://dlmf.nist.gov/10.17}."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Conjectures from Chai Wah Wu, Mar 05 2021: a(n) = 2*a(n-1) - a(n-2) for n > 11. G.f.: (333*x^11 + 19*x^4 - 19*x^3 + 19*x^2 + 2*x + 1)/(x - 1)^2.",
+ "proposer": "Chai Wah Wu",
+ "year": 2021,
+ "conjecture_tex": "If $a(0)=1$ and each $a(n)$ is the next integer at which $|Y_0|$ is smaller than at $a(n-1)$, then $a(n)=2a(n-1)-a(n-2)$ for all $n>11$.",
+ "counterexample_tex": "At $n=83$ the recurrence predicts $a(83)=26098$, but $|Y_0(26098)|>|Y_0(25743)|=|Y_0(a(82))|$, and in fact $a(83)=26431$.",
+ "summary": "The places where the Bessel function Y_0 gets closer to zero than before seem to move forward in steps of 355, because 355 is very close to 113 pi. The tiny mismatch slowly builds up, and after 72 such steps the next step makes the value larger, not smaller, by about 5 parts in a million.",
+ "verify_seconds": 0.3,
+ "listed_terms": 42,
+ "first_failure": "n = 83 (offset 0): a(83) = 26431, predicted 26098",
+ "oeis": "A046963",
+ "listed_n": 41,
+ "fail_n": 83,
+ "fail_label": null
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A100682: Fourth roots of pentatope numbers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A051924.html">Previous</a><a href="A175625.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The next exception in a floor formula for fourth roots of pentatope numbers</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">$\left\lfloor\binom n4^{1/4}\right\rfloor=\left\lfloor\frac{n-3/2}{24^{1/4}}\right\rfloor$ for every $n$ outside $\{0,1,6,17,2403,5318\}$.</p><p class="by">Charles R Greathouse IV, 2012, in <a href="https://oeis.org/A100682">A100682</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">At $n=634027531$ the left side is $286454272$ and the right side is $286454273$.</p></section></div>
+<p class="tex sum">A simple formula for the rounded-down fourth roots of pentatope numbers was thought to fail at only six places. It fails again at n = 634,027,531.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 69; fails at 634,027,531"><i class="seen" style="width:10.82%"></i><i class="held" style="width:51.78%"></i></div><b>634,027,531</b><p class="by">Terms listed in the OEIS reach 69. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A100682.pdf">Open the PDF</a><a href="../pdf/A100682.pdf" download>Download</a><a href="../code/A100682.py" download>Download the checking program</a></p>
+<object data="../pdf/A100682.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A100682.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A100682): with b(n) = floor(C(n,4)^(1/4)),
+#   b(n) = floor((n - 3/2)/24^(1/4)) for all n &gt;= 0 except 0, 1, 6, 17, 2403, 5318.
+from math import comb, isqrt
+
+def b(n):                      # exact floor of the 4th root of C(n,4)
+    return isqrt(isqrt(comb(n, 4)))
+
+def f(n):                      # exact floor((n - 3/2)/24^(1/4))
+    P = 2*n - 3                # largest k with 24*(2k)^4 &lt;= P^4
+    if P &lt; 0:
+        return -1
+    return isqrt(isqrt(P**4 // 384))
+
+DATA = [0,1,1,1,2,2,3,3,4,4,5,5,6,6,6,7,7,8,8,9,9,10,10,11,11,11,12,12,13,13,
+        14,14,15,15,16,16,16,17,17,18,18,19,19,20,20,21,21,21,22,22,23,23,24]
+assert [b(n + 3) for n in range(len(DATA))] == DATA      # OEIS index = n - 3
+
+# the six listed exceptions, and no others up to 200000
+assert [n for n in range(200001) if b(n) != f(n)] == [0, 1, 6, 17, 2403, 5318]
+
+# method 1: direct evaluation
+n, k = 634027531, 286454273
+assert f(n) == k and b(n) == k - 1
+
+# method 2: the integer criterion 0 &lt;= P^4 - 24 Q^4 &lt; 10 P^2 - 9, P = 2n-3, Q = 2k
+P, Q = 2*n - 3, 2*k
+D = P**4 - 24*Q**4
+assert 0 &lt; D &lt; 10*P*P - 9
+print(&quot;P =&quot;, P, &quot; Q =&quot;, Q, &quot; D =&quot;, D, &quot; 10P^2-9 =&quot;, 10*P*P - 9)
+assert comb(n, 4) &lt; k**4 and k**4 - comb(n, 4) == (10*P*P - 9 - D)//384
+print(&quot;k^4 - C(n,4) =&quot;, k**4 - comb(n, 4))
+
+# further exceptions
+for n, k in [(1705327318, 770468590), (55292025086, 24980992325),
+             (526662551856, 237946668541), (2224492839112, 1005028093218)]:
+    assert f(n) == k and b(n) == k - 1
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

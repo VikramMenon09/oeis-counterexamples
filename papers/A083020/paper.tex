@@ -1,0 +1,75 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[A square factor in a power tower plus two]{The numbers $3^{3^n}+2$ are not all squarefree}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A51, 11A07, 11Y05}
+\keywords{squarefree numbers, power towers, multiplicative order, Wieferich-type congruences, counterexample}
+\begin{document}
+\begin{abstract}
+Cino Hilliard conjectured in the OEIS that $a_n=3^{N}+2$, where $N=3^n$, is squarefree for every $n\ge0$. We show that $31^2$ divides $a_n$ if and only if $n\equiv18\pmod{60}$. In particular $a_{18}$, a number with about $1.85\cdot10^8$ decimal digits, is divisible by $31^2$ but not by $31^3$, and infinitely many terms fail to be squarefree.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Sequence \oeis{A083020}, contributed by Cino Hilliard on May 31, 2003, lists the prime factors of $3^{3^n}+2$ row by row:
+\[ 3^{3^0}+2=5,\quad 3^{3^1}+2=29,\quad 3^{3^2}+2=5\cdot31\cdot127,\quad 3^{3^3}+2=11\cdot693236134999,\ \dots \]
+The listed data give the complete factorizations for $n\le5$ (the row for $n=5$ is a single prime of $116$ digits) and the first two factors $5$ and $31$ of $3^{3^6}+2$. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: These numbers have no repeating factors or 3\textasciicircum(3\textasciicircum n) + 2 is squarefree.''
+\end{quote}
+\begin{conjecture}
+For every $n\ge0$ the number $3^{3^n}+2$ is squarefree.
+\end{conjecture}
+\noindent Since $3^{3^n}+2$ has roughly $0.477\cdot3^n$ digits, factoring it is hopeless beyond the first few $n$. A repeated prime factor can still be found by working modulo $p^2$ for small primes $p$.
+
+\section{The counterexample}
+\begin{theorem}
+Let $n\ge1$. Then $31^2$ divides $3^{3^n}+2$ if and only if $n\equiv18\pmod{60}$. In particular $3^{3^{18}}+2$ is not squarefree, and neither is $3^{3^n}+2$ for infinitely many $n$.
+\end{theorem}
+\begin{proof}
+The multiplicative order of $3$ modulo $961=31^2$ is $930=\varphi(961)$, so $3$ is a primitive root modulo $961$ and $3^{3^n}\bmod 961$ depends only on $3^n\bmod930$. Write $930=3\cdot310$. For $n\ge1$ we have $3^n\equiv0\pmod3$, while modulo $310=2\cdot5\cdot31$ the order of $3$ is $\operatorname{lcm}(1,4,30)=60$. Hence, for $n\ge1$, the residue $3^n\bmod930$, and with it $3^{3^n}\bmod961$, is periodic in $n$ with period dividing $60$.
+
+It remains to inspect one period. For $n=18$ we find $3^{18}\equiv159\pmod{930}$ and
+\[ 3^{159}\equiv959\equiv-2\pmod{961}, \]
+so $961\mid3^{3^{18}}+2$. For the other residues $n\bmod60$ with $1\le n\le60$ the value of $3^{3^n}+2$ modulo $961$ is nonzero; this is a finite check. Finally $3^{3^{18}}+2\equiv8649\not\equiv0\pmod{31^3}$, so the exact power of $31$ is $31^2$.
+\end{proof}
+\noindent Modulo $31$ alone the order of $3$ is $30$, and the same argument shows that $31\mid3^{3^n}+2$ exactly when $n\equiv2\pmod4$, as the data already show for $n=2$ and $n=6$. The square appears only on one quarter of a further period.
+
+\section{Verification}
+The program in the appendix first checks the listed data: for $n\le5$ the listed primes are prime and multiply to $3^{3^n}+2$, and $5$ and $31$ divide $3^{3^6}+2$. It then computes $3^{3^n}\bmod961$ for $0\le n<400$ in two independent ways: by reducing the exponent $3^n$ modulo $\varphi(961)=930$, and by $n$ successive cubings of $3$ modulo $961$, which uses no reduction of exponents at all. Both agree and give $961\mid3^{3^n}+2$ exactly for $n\equiv18\pmod{60}$. As a third check, we computed the integer $3^{3^{18}}+2$ in full with GMP (about $1.85\cdot10^8$ digits) and reduced it modulo $961$ and $31^3$, obtaining $0$ and $8649$. All arithmetic is exact.
+
+\section{Remarks}
+We do not claim that $n=18$ is the smallest $n$ for which $3^{3^n}+2$ is not squarefree. For every prime $5\le p<10^6$ we checked that $p^2\nmid3^{3^n}+2$ for $1\le n\le17$, but a square of a larger prime could divide an earlier term. Other primes give further counterexamples; for instance $29^2\mid3^{3^{73}}+2$, and squares of $269$, $347$ and $419$ divide later terms.
+
+The mechanism is the usual one for squarefree conjectures about exponentially growing sequences. For a fixed prime $p$ the residues $3^{3^n}\bmod p^2$ are eventually periodic, and they hit $-2$ with ``probability'' about $1/p$ per period, so some $p^2$ is expected to divide infinitely many terms. Here it happens already for $p=31$, a prime that divides one quarter of all terms.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} C. Hilliard, Sequence A083020: Irregular triangle read by row of the prime factors of $3^{3^n}+2$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A083020}.
+\end{thebibliography}
+\end{document}

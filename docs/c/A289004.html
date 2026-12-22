@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A289004: Iterates of a two-block substitution</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A285429.html">Previous</a><a href="A289129.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Iterates of a two-block substitution have no linear recurrence: a counterexample to a conjecture of Kimberling</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Start with the word $00$ and repeatedly replace $00$ by $0010$, $01$ by $001$ and $10$ by $010$; the number of letters after $n$ steps is given by a certain linear recurrence of order $10$.</p><p class="by">Clark Kimberling, 2017, in <a href="https://oeis.org/A289004">A289004</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">After $22$ steps the word has $268184$ letters, but the recurrence gives $268182$.</p></section></div>
+<p class="tex sum">A recurrence of order 10 was fitted to the lengths of words produced by a simple replacement rule. It is right for the first 22 values and then goes wrong by 2, at 268184 letters. In fact no recurrence with whole-number coefficients can work, because the lengths grow by a factor 1 + 1/sqrt(2).</p>
+
+<p class="acts"><a class="btn" href="../pdf/A289004.pdf">Open the PDF</a><a href="../pdf/A289004.pdf" download>Download</a><a href="../code/A289004.py" download>Download the checking program</a></p>
+<object data="../pdf/A289004.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A289004.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A289004, Kimberling 2017): the lengths of the iterates of the
+# mapping 00-&gt;0010, 01-&gt;001, 10-&gt;010 (start 00) satisfy the order-10 recurrence
+# below.  It holds for n &lt;= 21 and fails at n = 22 (268184 letters, not 268182).
+from math import isqrt
+DATA = [2, 4, 7, 11, 18, 31, 52, 89, 151, 257, 438, 748, 1277, 2179, 3719, 6348,
+        10837, 18499, 31579, 53908, 92027, 157099, 268182, 457812, 781531, 1334153,
+        2277532, 3887973, 6637157, 11330291, 19341939, 33018621, 56366084, 96222539,
+        164261491, 280410777, 478689212]
+COEF = [2, -1, 0, 2, -1, 0, 1, -1, 0, -1]
+a = DATA[:10]
+while len(a) &lt; 60:
+    a.append(sum(c * a[-1 - i] for i, c in enumerate(COEF)))
+assert a[:len(DATA)] == DATA
+
+def step(w, rule):           # Mathematica StringReplace: left to right, no overlap
+    out, i = [], 0
+    while i &lt; len(w):
+        t = rule.get(w[i:i + 2])
+        if t: out.append(t); i += 2
+        else: out.append(w[i]); i += 1
+    return &quot;&quot;.join(out)
+
+# Method 1: build the words, for A289001 and the three sister mappings
+rules = [(&quot;001&quot;, &quot;010&quot;), (&quot;010&quot;, &quot;010&quot;), (&quot;100&quot;, &quot;010&quot;), (&quot;100&quot;, &quot;100&quot;)]
+L = None
+for r01, r10 in rules:
+    w, lens = &quot;00&quot;, []
+    for n in range(24):
+        lens.append(len(w))
+        w = step(w, {&quot;00&quot;: &quot;0010&quot;, &quot;01&quot;: r01, &quot;10&quot;: r10})
+    if L is None: L = lens
+    assert lens == L
+assert L[:22] == a[:22]
+assert (L[22], a[22], L[23], a[23]) == (268184, 268182, 457819, 457812)
+
+# Method 2: the word is the Pell word, whose 1s sit at floor(m(2+sqrt 2)), so
+# ones(N) = floor((N+1)(2-sqrt 2)/2); integers only
+def ones(N):
+    return (2*(N + 1) - isqrt(2*(N + 1)**2) - 1) // 2
+p = &quot;0&quot;
+while len(p) &lt; 5000:
+    p = p.replace(&quot;1&quot;, &quot;x&quot;).replace(&quot;0&quot;, &quot;001&quot;).replace(&quot;x&quot;, &quot;0&quot;)
+c = 0
+for N in range(1, 5001):
+    c += p[N - 1] == &quot;1&quot;
+    assert ones(N) == c
+M = [2]
+for n in range(200):
+    P = M[-1] // 2
+    M.append(4*P - ones(2*P) + M[-1] % 2)
+assert M[:24] == L
+print(&quot;n : letters in iterate : recurrence&quot;)
+for n in (20, 21, 22, 23, 30, 40, 50):
+    print(n, M[n], a[n])
+assert [n for n in range(60) if M[n] != a[n]] == list(range(22, 60))
+print(&quot;growth&quot;, M[200] * 10**12 // M[199], &quot; (1+1/sqrt 2 = 1.707106781186...)&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

@@ -1,0 +1,32 @@
+{
+ "id": "A289004",
+ "title": "Iterates of a two-block substitution have no linear recurrence: a counterexample to a conjecture of Kimberling",
+ "short_title": "Iterates of a two-block substitution",
+ "msc": "68R15, 11B37, 11B85",
+ "keywords": "two-block substitution, Pell word, linear recurrence, algebraic integer",
+ "abstract": "Kimberling conjectured that the lengths of the iterates of the mapping $00\\mapsto0010$, $01\\mapsto001$, $10\\mapsto010$, started at $00$, are given by a linear recurrence of order $10$ (sequence A289004). The two sequences agree for $n\\le21$, but the iterate with $n=22$ has $268184$ letters while the recurrence gives $268182$. We also prove that no linear recurrence with constant integer coefficients can give the lengths, because their growth rate $1+1/\\sqrt2$ is not an algebraic integer.",
+ "refs": [
+  [
+   "oeis",
+   "C. Kimberling, Sequence A289004: a(n) = 2*a(n-1) - a(n-2) + 2*a(n-4) - a(n-5) + a(n-7) - a(n-8) - a(n-10), in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A289004}. Conjecture by C. Kimberling, 2017."
+  ],
+  [
+   "dk",
+   "M. Dekking and M. Keane, Two-block substitutions and morphic words, arXiv:2202.13548, 2023, \\url{https://arxiv.org/abs/2202.13548}."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Conjecture: a(n) is the number of letters (0's and 1's) in the n-th iterate of the mapping 00->0010, 01->001, 10->010, starting with 00; see A289001.",
+ "proposer": "Clark Kimberling",
+ "year": 2017,
+ "conjecture_tex": "Start with the word $00$ and repeatedly replace $00$ by $0010$, $01$ by $001$ and $10$ by $010$; the number of letters after $n$ steps is given by a certain linear recurrence of order $10$.",
+ "counterexample_tex": "After $22$ steps the word has $268184$ letters, but the recurrence gives $268182$.",
+ "summary": "A recurrence of order 10 was fitted to the lengths of words produced by a simple replacement rule. It is right for the first 22 values and then goes wrong by 2, at 268184 letters. In fact no recurrence with whole-number coefficients can work, because the lengths grow by a factor 1 + 1/sqrt(2).",
+ "verify_seconds": 1,
+ "listed_terms": 37,
+ "first_failure": "n = 22",
+ "oeis": "A289004",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "fails at step 22"
+}

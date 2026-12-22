@@ -1,0 +1,34 @@
+\section{Introduction}
+For a positive integer $k$ let $\sigma(k)$ be the sum of its divisors and
+\[ \psi(k)=\sum_{d\mid k,\ d\ \mathrm{squarefree}}d=\prod_{p\mid k}(p+1) \]
+the sum of its squarefree divisors (sequence A048250). The sum of the nonsquarefree divisors is $\sigma(k)-\psi(k)$ (sequence A162296). Put
+\[ r(k)=\frac{\sigma(k)-\psi(k)}{\psi(k)}=\frac{\sigma(k)}{\psi(k)}-1 . \]
+Sequence \oeis{A301517}, contributed by Michel Lagneau on March 23, 2018, lists the $k$ for which $r(k)$ is a positive integer: $8,24,27,32,40,54,\dots$. The entry lists $54$ terms, up to $520$. It states \cite{oeis}:
+\begin{quote}
+``Conjecture: if r = A162296(a(n)) / A048250(a(n)) is a perfect square, r belongs to A001248.''
+\end{quote}
+Here A001248 is the sequence of squares of primes.
+\begin{conjecture}[Lagneau, 2018]
+If $k$ is a term of \oeis{A301517} and $r(k)=m^2$ for an integer $m$, then $m$ is prime.
+\end{conjecture}
+\noindent The entry notes that most values of $r$ are perfect squares, and the reason is simple. Since $\sigma/\psi$ is multiplicative, a prime cube $k=p^3$ gives
+\[ \frac{\sigma(p^3)}{p+1}=1+p^2,\qquad r(p^3)=p^2 , \]
+and every prime cube is a term with a prime-square ratio. Prime squares also arise in less obvious ways, for instance $r(216)=7^2$, $r(16000)=47^2$ and $r(628864)=157^2$.
+
+\section{The counterexample}
+\begin{theorem}
+Let $k=19773000=2^3\cdot3^2\cdot5^3\cdot13^3$. Then $r(k)=71824=268^2$ and $268=2^2\cdot67$ is not prime. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+The function $\sigma(k)/\psi(k)$ is multiplicative, with value $\sigma(p^e)/(p+1)$ at a prime power. For the four prime powers dividing $k$ these values are
+\[ \frac{15}{3}=5,\qquad \frac{13}{4},\qquad \frac{156}{6}=26,\qquad \frac{2380}{14}=170 . \]
+Their product is $5\cdot\frac{13}{4}\cdot26\cdot170=71825$, so $r(k)=71824$. In terms of the sums themselves, $\sigma(k)=15\cdot13\cdot156\cdot2380=72399600$ and $\psi(k)=3\cdot4\cdot6\cdot14=1008$, so the nonsquarefree divisors sum to $72398592=71824\cdot1008$. Finally $71824=268^2$ and $268=4\cdot67$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix computes $r$ in two independent ways: by listing all divisors of $k$ and testing each for squarefreeness, and by the product formulas for $\sigma$ and $\psi$ from the factorization of $k$. Both reproduce the $54$ listed terms and give the values in the theorem. All arithmetic is in integers.
+
+For minimality we searched all $k\le3\cdot10^7$ twice. The first search sieved $\sigma(k)$ and $\psi(k)$ for all $k$ at once in compiled code. The second used the PARI/GP loop \texttt{forfactored} with the library functions \texttt{sigma} and \texttt{isprime}. Both searches found exactly one $k\le3\cdot10^7$ for which $r(k)$ is an integer square whose root is not prime, namely $k=19773000$. So this is the smallest counterexample. The value $r=1$, a square of a non-prime, does not occur in that range.
+
+\section{Remarks}
+The conjecture is natural given the data, since every prime cube contributes a prime square. Below $3\cdot10^7$ the square values of $r$ that are not of the form $p^2$ with $k=p^3$ still have prime roots: $7^2$, $47^2$, $157^2$ and others. Heuristically, nothing in the local factors $\sigma(p^e)/(p+1)$ favours prime roots once several primes are involved, so we expect further exceptions as $k$ grows; we have not proved this. The same question for the subsequence of \oeis{A318807} (where both divisor sums are squares) was not examined here.

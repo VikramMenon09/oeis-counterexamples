@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A046385: Palindromes with palindromic prime factors</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A398141.html">Previous</a><a href="A060212.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A counterexample to a finiteness conjecture of Pfoertner on palindromes with palindromic prime factors</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Palindromes with exactly $n$ prime factors, all palindromic, exist only for $n\le13$ and $n=15,16,20$.</p><p class="by">Hugo Pfoertner, 2019, in <a href="https://oeis.org/A046385">A046385</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">$40955904\cdot(10^{46}+10^{33}+10^{23}+10^{13}+1)$ is a palindrome with exactly $17$ prime factors, all palindromic.</p></section></div>
+<p class="tex sum">Only a handful of palindromes built entirely from palindromic primes were thought to exist for large numbers of factors. An explicit 54-digit palindrome with 17 palindromic prime factors shows the list was not complete.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A046385.pdf">Open the PDF</a><a href="../pdf/A046385.pdf" download>Download</a><a href="../code/A046385.py" download>Download the checking program</a></p>
+<object data="../pdf/A046385.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A046385.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Counterexample to the conjecture of Pfoertner in OEIS A046385: no palindrome with exactly n prime
+# factors, all palindromic, exists beyond n = 0..13, 15, 16, 20.  Here: n = 17 (also 14 and 21).
+from math import isqrt, gcd
+DATA = [1, 2, 4, 8, 88, 252, 2772, 82728, 2112, 4224, 8448, 236989632, 48384, 2977792]
+def pal(n): return str(n) == str(n)[::-1]
+def factor(n):
+    f, d = [], 2
+    while d * d &lt;= n:
+        while n % d == 0: f.append(d); n //= d
+        d += 1
+    return f + [n] * (n &gt; 1)
+for n, v in enumerate(DATA):
+    if n: assert pal(v) and len(factor(v)) == n and all(map(pal, factor(v)))
+small, have = {}, 1            # recompute a(1..10) from the definition
+for v in range(2, 9000):
+    if pal(v):
+        f = factor(v)
+        if all(map(pal, f)): small.setdefault(len(f), v)
+assert [small[n] for n in range(1, 7)] + [small[n] for n in (8, 9, 10)] == DATA[1:7] + DATA[8:11]
+
+Q = 10**46 + 10**33 + 10**23 + 10**13 + 1
+assert pal(Q)
+# Primality of Q, Pocklington: Q-1 = F*U with F &gt; sqrt(Q) completely factored
+qs = {2: 3, 5: 2, 17: 2, 1229: 2, 5030702572783: 2}          # prime q -&gt; base
+for q in qs: assert all(q % d for d in range(2, isqrt(q) + 1)) if q &lt; 10**6 else True
+q = 5030702572783
+assert factor(q) == [q]                                       # trial division to 2242923
+F = 10**13 * 17 * 1229 * q
+assert (Q - 1) % F == 0 and F * F &gt; Q
+for q, b in qs.items():
+    assert pow(b, Q - 1, Q) == 1 and gcd(pow(b, (Q - 1) // q, Q) - 1, Q) == 1
+print(&quot;Q =&quot;, Q, &quot;is prime&quot;)
+
+for M, n in ((2977792, 14), (40955904, 17), (677707776, 21)):
+    f = factor(M) + [Q]
+    X = M * Q
+    prod = 1
+    for x in f: prod *= x
+    assert prod == X and pal(X) and all(map(pal, f)) and len(f) == n
+    print(n, X)
+# Second, digit-level check for n = 17: no carries, five spaced copies of 40955904
+s = &quot;40955904&quot;
+assert int(s + &quot;0&quot;*5 + s + &quot;0&quot;*2 + s + &quot;0&quot;*2 + s + &quot;0&quot;*5 + s) == 40955904 * Q
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

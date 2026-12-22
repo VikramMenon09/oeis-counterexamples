@@ -1,0 +1,53 @@
+
+\section{Introduction}
+The sequence \oeis{A175625} consists of the integers $k$ with
+\[\gcd(k,6)=1,\qquad 2^{k-1}\equiv1\pmod k,\qquad 2^{k-3}\equiv1\pmod{(k-1)/2},\]
+and begins $7,11,23,31,47,59,83,\dots$. According to the entry it was intended as a pseudoprimality test, and it notes that many primes fail the third condition \cite{A175625}. The primes $p$ with $p-1$ squarefree form \oeis{A039787} \cite{A039787}.
+
+\begin{conjecture}[McEachen, 2023]
+The prime values of \oeis{A175625} belong to \oeis{A039787}.
+\end{conjecture}
+
+For a prime $p>3$ the first two conditions are automatic. Write $p=2m+1$. The third condition is $2^{2m-2}\equiv1\pmod m$, that is
+\begin{equation}\label{c}
+4^{m-1}\equiv1\pmod m .
+\end{equation}
+So the conjecture says that $m$ is odd and squarefree whenever $m$ satisfies \eqref{c} and $2m+1$ is prime. Condition \eqref{c} does force $m$ to be odd for $m>1$. The case of squares is governed by the following standard observation.
+
+\begin{lemma}\label{l}
+If $m$ satisfies \eqref{c} and $r^2\mid m$ with $r$ prime, then $4^{r-1}\equiv1\pmod{r^2}$.
+\end{lemma}
+\begin{proof}
+The order of $4$ modulo $r^2$ divides both $m-1$ and $r(r-1)$. As $r\mid m$, it is prime to $r$, so it divides $r-1$.
+\end{proof}
+
+Such an $r$ satisfies $2^{r-1}\equiv\pm1\pmod{r^2}$, and since $2^{r-1}\equiv 1\pmod r$ the sign is $+$. Thus $r$ is a Wieferich prime. The entry \oeis{A001220} lists two of these, $1093$ and $3511$ \cite{A001220}.
+
+\section{The counterexample}
+\begin{theorem}
+Let $p=106106334883$. Then $p$ is a prime term of \oeis{A175625} and
+\[p-1=2\cdot3\cdot113\cdot131\cdot1093^2,\]
+so $p-1$ is not squarefree. It is the least prime with this property.
+\end{theorem}
+\begin{proof}
+Trial division up to $325739=\floor{\sqrt p}$ shows that $p$ is prime. Put
+\[m=(p-1)/2=53053167441=3\cdot113\cdot131\cdot1093^2,\qquad m-1=2^4\cdot5\cdot7\cdot13\cdot67\cdot108769 .\]
+The orders of $4$ modulo the prime-power factors of $m$ are
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+modulus & $3$ & $113$ & $131$ & $1093^2$\\
+order of $4$ & $1$ & $14$ & $65$ & $182$\\
+\bottomrule
+\end{tabular}
+\end{center}
+with $14=2\cdot7$, $65=5\cdot13$ and $182=2\cdot7\cdot13$. Each divides $m-1$, so \eqref{c} holds by the Chinese remainder theorem, and $p$ is a term.
+
+For minimality, suppose $p'=2m'+1<p$ is another counterexample. Then $m'$ is odd and divisible by $r^2$ for an odd prime $r\le\sqrt{m}<230333$, and Lemma~\ref{l} applies. A direct test of all primes in this range leaves $r=1093$ and $r=3511$. Checking \eqref{c} and the primality of $2m'+1$ for all odd multiples $m'\le m$ of $1093^2$ and of $3511^2$ yields only $m'=m$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix reproduces the 48 listed terms from the definition. It proves that $p$ is prime by trial division, checks the three defining congruences directly by modular exponentiation, and checks \eqref{c} independently through the orders in the table, which it finds by repeated multiplication. It then carries out the minimality search described in the proof.
+
+\section{Remarks}
+The simplest candidates fail for a trivial reason: $m=1093^2$ and $m=3511^2$ satisfy \eqref{c}, but $2r^2+1$ is divisible by $3$ for every prime $r\ne3$. One needs a further cofactor, and this pushes the first counterexample beyond $10^{11}$. By Lemma~\ref{l}, every counterexample involves a Wieferich prime, so the conjecture is true for all primes $p$ for which $p-1$ is not divisible by the square of one. The next counterexamples built on $1093$ that we found are $149591558483$ and $171334170283$.

@@ -1,0 +1,119 @@
+\section{Introduction}
+
+For a positive integer $n$ let $\omega_1(n)$ and $\omega_3(n)$ be the numbers of distinct prime
+factors of $n$ that are congruent to $1$ and to $3$ modulo $4$, and put
+\[
+  D(n)=\omega_1(n)-\omega_3(n),
+\]
+so that $D$ is additive with $D(p^k)=\chi(p)$, where $\chi$ is the non-principal character modulo
+$4$ and $\chi(2)=0$. Sequence \oeis{A078613}, contributed by R.~Zumkeller in 2002
+\cite{oeis78613}, lists the $n$ with $D(n)=0$:
+$1,2,4,8,15,16,30,32,35,39,45,\dots$. The entry records the following.
+
+\begin{conjecture}[Cloitre, 2003]
+$a(n)$ is asymptotic to $c\,n$ where $c$ is around $4$.
+\end{conjecture}
+
+The data support this at first sight. Writing $N(x)$ for the number of terms up to $x$, the ratio
+$x/N(x)$ is $3.81$ at $x=10^4$ and $4.37$ at $x=10^9$. But the ratio keeps rising, and we prove that
+it cannot converge. The set of terms has logarithmic density $0$, so no finite $c$ works.
+
+\section{The counterexample}
+
+For a set $A$ of positive integers and $x\ge1$ write $L_A(x)=\sum_{n\le x,\,n\in A}1/n$ and
+$H(x)=\sum_{n\le x}1/n$. The upper logarithmic density of $A$ is
+$\limsup_{x\to\infty}L_A(x)/H(x)$. If $A$ has natural density $\delta$, it also has logarithmic
+density $\delta$. Let $A_j=\{n:D(n)=j\}$, $L_j=L_{A_j}$, and $u_j(x)=L_j(x)/H(x)$. Then
+$\sum_j u_j(x)=1$ for every $x$.
+
+\begin{lemma}\label{lem:step}
+Let $P$ be a finite set of primes, all congruent to the same $\varepsilon\in\{1,3\}$ modulo $4$, and
+let $S=\sum_{p\in P}1/p$, $c_P=\sum_{p\in P}(\log p+1)/p$ and $e_P=\sum_{p\in P}1/p^2$. Put
+$s=\chi(\varepsilon)\in\{1,-1\}$. Then for every integer $j$ and every $x\ge1$,
+\[
+  S\,u_j(x)\;\le\;S\,u_{j+s}(x)+\sqrt{u_{j+s}(x)}\,\sqrt{S+2Sc_P/H(x)}\;+\;e_P+\frac{c_P}{H(x)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\omega_P(m)$ be the number of $p\in P$ dividing $m$. If $p\in P$, $p\nmid n$ and $D(n)=j$, then
+$D(pn)=j+s$. Each $m$ arises as $pn$ from at most $\omega_P(m)$ pairs $(n,p)$, so
+\begin{equation}\label{eq:pairs}
+  \sum_{p\in P}\ \sum_{\substack{n\le x/p,\ D(n)=j\\ p\nmid n}}\frac1{pn}
+  \;\le\;\sum_{\substack{m\le x\\ D(m)=j+s}}\frac{\omega_P(m)}{m}.
+\end{equation}
+Since $L_j(x)-L_j(x/p)\le\sum_{x/p<n\le x}1/n\le\log p+1$, and the terms with $p\mid n$ contribute at
+most $\sum_{k\le x}1/(p^2k)$, the left side is at least $S\,L_j(x)-c_P-e_PH(x)$. On the right,
+write $\omega_P=S+(\omega_P-S)$ and apply the Cauchy--Schwarz inequality. This bounds the right side
+by $S\,L_{j+s}(x)+\sqrt{L_{j+s}(x)}\sqrt V$, where $V=\sum_{m\le x}(\omega_P(m)-S)^2/m$. Next,
+$\sum_{m\le x}\omega_P(m)/m=\sum_{p}H(x/p)/p$ lies between $S H(x)-c_P$ and $SH(x)$, and
+$\sum_{m\le x}\omega_P(m)^2/m\le SH(x)+S^2H(x)$. Hence
+$V\le SH+S^2H-2S(SH-c_P)+S^2H=SH(x)+2Sc_P$. Dividing by $H(x)$ gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+The set $A_0$ of terms of \oeis{A078613} has logarithmic density $0$. Consequently there is no
+constant $c$ with $a(n)\sim c\,n$.
+\end{theorem}
+
+\begin{proof}
+By Dirichlet's theorem in its quantitative form (see \cite{mv07}), $\sum_{p\equiv1\,(4)}1/p$ and
+$\sum_{p\equiv3\,(4)}1/p$ both diverge. Fix $K\ge1$ and $T\ge1$. Choose finite sets $P_1$ and $P_3$
+of primes $\equiv1$ and $\equiv3\pmod 4$, all larger than $T$, with $\sum_{P_i}1/p\ge T$. Then
+$e_{P_i}<1/T$. Apply Lemma~\ref{lem:step} with $P_1$ for $0\le j<K$ (so $s=1$) and with $P_3$ for
+$-K<j\le0$ (so $s=-1$), and use $u\le1$. Since $c_{P_i}$ is fixed while $H(x)\to\infty$, for all
+large $x$
+\[
+  u_j(x)\le u_{j\pm1}(x)+\delta,\qquad \delta=\frac{2}{\sqrt T}+\frac{2}{T^2},
+\]
+in the direction away from $0$. Chaining, $u_0(x)\le u_j(x)+|j|\delta$ for $|j|\le K$. Summing over
+$|j|\le K$ and using $\sum_j u_j(x)=1$ gives
+\[
+  (2K+1)\,u_0(x)\le 1+K(K+1)\,\delta .
+\]
+Letting $x\to\infty$ and then $T\to\infty$, the upper logarithmic density of $A_0$ is at most
+$1/(2K+1)$. As $K$ is arbitrary, it is $0$.
+
+If $a(n)\sim cn$ with $0<c<\infty$, then $N(x)\sim x/c$. Then $A_0$ would have natural density
+$1/c$, hence logarithmic density $1/c>0$, a contradiction. The case $c=0$ is impossible because
+$a(n)\ge n$.
+\end{proof}
+
+So $a(n)/n$ does not tend to $4$ or to any other finite limit. Its observed values are the
+following.
+\begin{center}
+\begin{tabular}{rrr}
+$x$ & $N(x)$ & $x/N(x)$\\ \hline
+$10^4$ & $2623$ & $3.812$\\
+$10^5$ & $25032$ & $3.995$\\
+$10^6$ & $242055$ & $4.131$\\
+$10^7$ & $2365718$ & $4.227$\\
+$10^8$ & $23226835$ & $4.305$\\
+$10^9$ & $228639475$ & $4.374$
+\end{tabular}
+\end{center}
+
+\section{Verification}
+
+The disproof is Theorem~\ref{thm:main}; the computations only illustrate it. The script
+\texttt{verify.py} runs in about $4$ seconds and does the following.
+\begin{enumerate}
+\item It computes $D(n)$ by factoring with \texttt{sympy} and recovers all $58$ listed terms.
+\item It computes $D(n)$ for all $n\le10^6$ a second way, from a smallest-prime-factor sieve. It
+  checks that the two agree for $n\le 2\cdot10^4$, and confirms $N(10^4)$, $N(10^5)$ and $N(10^6)$
+  in the table.
+\item As a sanity check of the proof, it evaluates both sides of \eqref{eq:pairs} and the bound
+  $V\le SH(x)+2Sc_P$ at $x=10^6$, $j=0$, with $P$ the primes $\equiv1\pmod4$ in $[5,1000]$.
+\end{enumerate}
+The values of $N(x)$ for $x=10^7,10^8,10^9$ come from a separate compiled segmented sieve. That
+sieve also reproduces the three smaller values.
+
+\section{Remarks}
+
+The proof is a version of an old neighbouring-values argument. Multiplying by a new prime
+$p\equiv1\pmod4$ or $p\equiv3\pmod4$ moves $D$ by $\pm1$ and changes the logarithmic weight in a
+controlled way. So the frequencies of neighbouring values of $D$ must nearly agree, and no single
+value can keep a positive share. Heuristically, $\omega_1$ and $\omega_3$ behave like independent
+Poisson variables with mean $\tfrac12\log\log x$. This suggests that $N(x)/x$ decays like a constant
+times $(\log\log x)^{-1/2}$, which would explain why the drift over $10^4\le x\le10^9$ is so slow. We
+have not proved this rate.

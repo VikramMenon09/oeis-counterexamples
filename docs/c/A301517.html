@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A301517: Square ratios of divisor sums</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A214074.html">Previous</a><a href="A114782.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A composite square ratio of divisor sums: a counterexample to a conjecture of Lagneau</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Let $r(k)$ be the sum of the nonsquarefree divisors of $k$ over the sum of the squarefree ones. When $r(k)$ is a perfect square, its square root is prime.</p><p class="by">Michel Lagneau, 2018, in <a href="https://oeis.org/A301517">A301517</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For $k=19773000=2^3\cdot3^2\cdot5^3\cdot13^3$ the ratio is $71824=268^2$, and $268=2^2\cdot67$.</p></section></div>
+<p class="tex sum">For numbers whose &#x27;nonsquarefree&#x27; divisors add up to a whole multiple of the &#x27;squarefree&#x27; ones, that multiple was conjectured to be the square of a prime whenever it is a square at all. At k = 19,773,000 the multiple is 268 squared, and 268 is not prime.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 520; fails at 19,773,000"><i class="seen" style="width:15.98%"></i><i class="held" style="width:42.92%"></i></div><b>19,773,000</b><p class="by">Terms listed in the OEIS reach 520. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A301517.pdf">Open the PDF</a><a href="../pdf/A301517.pdf" download>Download</a><a href="../code/A301517.py" download>Download the checking program</a></p>
+<object data="../pdf/A301517.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A301517.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A301517, Lagneau 2018): if r = (sum of nonsquarefree divisors of k) /
+# (sum of squarefree divisors of k) is a perfect square, then r = p^2 with p prime.
+from math import isqrt
+
+DATA = [8,24,27,32,40,54,56,88,96,104,120,125,128,135,136,152,160,168,184,189,216,
+        224,232,243,248,250,264,270,280,296,297,312,328,343,344,351,352,375,376,378,
+        384,408,416,424,440,456,459,472,480,486,488,512,513,520]
+
+def isprime(n):
+    return n &gt; 1 and all(n % q for q in range(2, isqrt(n) + 1))
+
+def squarefree(d):
+    return all(d % (q*q) for q in range(2, isqrt(d) + 1))
+
+def sums_brute(k):                       # method 1: enumerate divisors
+    divs = set()
+    for d in range(1, isqrt(k) + 1):
+        if k % d == 0: divs |= {d, k // d}
+    sf = sum(d for d in divs if squarefree(d))
+    return sum(divs) - sf, sf             # (nonsquarefree sum, squarefree sum)
+
+def factor(k):
+    f, q = {}, 2
+    while q * q &lt;= k:
+        while k % q == 0: f[q] = f.get(q, 0) + 1; k //= q
+        q += 1
+    if k &gt; 1: f[k] = f.get(k, 0) + 1
+    return f
+
+def sums_formula(k):                     # method 2: sigma(k) and prod (p+1)
+    s = sf = 1
+    for p, e in factor(k).items():
+        s *= (p**(e + 1) - 1) // (p - 1); sf *= p + 1
+    return s - sf, sf
+
+def ratio(k, sums):
+    ns, sf = sums(k)
+    return ns // sf if ns &gt; 0 and ns % sf == 0 else None
+
+terms = [k for k in range(1, 521) if ratio(k, sums_formula) is not None]
+assert terms == DATA
+assert [k for k in range(1, 521) if ratio(k, sums_brute) is not None] == DATA
+k = 19773000
+assert factor(k) == {2: 3, 3: 2, 5: 3, 13: 3}
+for sums in (sums_brute, sums_formula):
+    ns, sf = sums(k)
+    assert (ns, sf) == (72398592, 1008) and ns % sf == 0
+r = ns // sf
+print(&quot;k =&quot;, k, &quot; r =&quot;, r, &quot;=&quot;, isqrt(r), &quot;^2,&quot;, isqrt(r), &quot;prime?&quot;, isprime(isqrt(r)))
+assert r == 268**2 and 268 == 4 * 67 and not isprime(268)
+# every square ratio among the listed terms is a prime square, as the conjecture says
+for t in DATA:
+    r = ratio(t, sums_formula)
+    if isqrt(r)**2 == r: assert isprime(isqrt(r))
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

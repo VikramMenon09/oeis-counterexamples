@@ -1,0 +1,28 @@
+{
+ "id": "A088276",
+ "title": "A covering set for $10^k+r$ with $r\\equiv0\\pmod 3$",
+ "short_title": "A covering set in A088276",
+ "msc": "11A41, 11B25, 11A07",
+ "keywords": "covering congruences, primes of the form $10^k+r$, Sierpinski numbers, counterexample",
+ "abstract": "For odd $r$ not divisible by $5$, sequence A088276 gives the least $k$ with $10^k>r$ and $10^k+r$ prime, or $0$ if there is none. Murthy conjectured that the value $0$ occurs only for $r\\equiv2\\pmod3$, where $3$ divides every $10^k+r$, and that for all other $r$ there are infinitely many primes $10^k+r$. We show that $10^k+9351$ is composite for every $k\\ge0$, by a covering of the exponents modulo $6$ with the primes $7,11,13,37$. Since $9351\\equiv0\\pmod3$, both parts of the conjecture fail.",
+ "refs": [
+  [
+   "oeis",
+   "A. Murthy, Sequence A088276: Smallest $k$ such that $10^k+r$ is a prime ending (least significant digits) in $r$ where $r$ is the $n$-th odd number not divisible by 5, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A088276}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: (1) The only zero entries are for values of r == 2 (mod 3). (2) There are infinitely many values of k such that 10^k + r is a prime if r is not == 2 (mod 3).",
+ "proposer": "Amarnath Murthy",
+ "year": 2003,
+ "conjecture_tex": "For odd $r$ not divisible by $5$ with $r\\not\\equiv2\\pmod3$, the number $10^k+r$ is prime for some (indeed infinitely many) $k$ with $10^k>r$.",
+ "counterexample_tex": "For $r=9351$, which is $\\equiv0\\pmod3$, every $10^k+9351$ is divisible by one of $7$, $11$, $13$, $37$ according to $k\\bmod6$, so the entry for $r=9351$ (index $n=3740$) is $0$.",
+ "summary": "It was conjectured that, apart from an obvious divisibility by 3, appending any odd number not ending in 5 to a 1 followed by zeros eventually gives a prime. For 9351 this never happens: each number 10^k + 9351 is divisible by 7, 11, 13 or 37, depending on k mod 6.",
+ "verify_seconds": 1,
+ "listed_terms": 103,
+ "first_failure": "r = 9351, index n = 3740 (smallest r with a covering of period dividing 72; not proved smallest)",
+ "oeis": "A088276",
+ "listed_n": 102,
+ "fail_n": 3740,
+ "fail_label": null
+}

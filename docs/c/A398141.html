@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A398141: Record lows of $(\sin k)^k$</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A175625.html">Previous</a><a href="A046385.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Record lows of $(\sin k)^k$ are not always convergents, semiconvergents or $p+2r$: a counterexample to a conjecture of Bhatt</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Every $k&gt;0$ at which $(\sin k)^k$ sets a record low is a numerator of a convergent or semiconvergent of $\pi/2$, or equals $p+2r$ for consecutive convergents $p/q,\,r/s$.</p><p class="by">Jwalin Bhatt, 2026, in <a href="https://oeis.org/A398141">A398141</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The 20th record low is at $k=54571758838729449=3\cdot18190586279576483$, three times the numerator of a convergent of $\pi/2$, and it is of none of these forms.</p></section></div>
+<p class="tex sum">The places where sin(k)^k hits a new lowest value were conjectured to come only from three kinds of good fractions for pi/2. The 20th such place, k = 54,571,758,838,729,449, is three times a good numerator instead, an option the conjecture leaves out.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 2,685,575,996,367; fails at 54,571,758,838,729,449"><i class="seen" style="width:73.11%"></i><i class="held" style="width:98.45%"></i></div><b>5.46 × 10<sup>16</sup></b><p class="by">Terms listed in the OEIS reach 2,685,575,996,367. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A398141.pdf">Open the PDF</a><a href="../pdf/A398141.pdf" download>Download</a><a href="../code/A398141.py" download>Download the checking program</a></p>
+<object data="../pdf/A398141.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A398141.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A398141): every record-low index k of sin(k)^k after 0 is the numerator
+# of a convergent or semiconvergent of Pi/2, or p + 2r for consecutive convergents p/q, r/s.
+from mpmath import mp, iv, mpf, floor, sqrt, log, cos, sin, pi
+mp.dps = 60; iv.dps = 60
+DATA = [0,1,2,3,5,11,156167,364863,1406923,3699739,5992555,122925461,3083975227,2685575996367]
+LIMIT = 2*10**17
+al = pi/2
+a, x = [], al                                   # continued fraction of Pi/2
+for _ in range(80):
+    t = int(floor(x)); a.append(t); x = 1/(x - t)
+assert a[:6] == [1, 1, 1, 3, 31, 1]
+P, Q = [1, a[0]], [0, 1]                        # P[i+1]/Q[i+1] = i-th convergent
+for t in a[1:]:
+    P.append(t*P[-1] + P[-2]); Q.append(t*Q[-1] + Q[-2])
+
+def F(k):
+    &quot;&quot;&quot;For odd k with nearest m = round(k/(Pi/2)) == 3 mod 4: sin(k)^k = -exp(-F(k)),
+    returned as a rigorous interval. Otherwise sin(k)^k &gt;= 0 (or k is not close): None.&quot;&quot;&quot;
+    m = int(mp.nint(k/al))
+    if k % 2 == 0 or m % 4 != 3: return None
+    d = iv.mpf(k) - m*iv.pi/2
+    return -k*iv.log(iv.cos(d))
+
+def lt(u, v):                                   # certified u &lt; v for intervals
+    assert u.b &lt; v.a or v.b &lt; u.a, &quot;undecided&quot;
+    return u.b &lt; v.a
+
+# Method A: complete search. -log cos d &gt;= d^2/2, so a new record after value -exp(-Fr)
+# needs |k - m Pi/2| &lt; sqrt(2 Fr / k). Points (m, k) of this strip with j &lt;= k &lt; 2j are
+# x*(Q_n, P_n) + y*(Q_{n+1}, P_{n+1}); we enumerate the finitely many (x, y).
+rec = [0]; best = mpf(2)
+for k in range(1, 12):                          # small k directly (values far apart)
+    v = sin(k)**k
+    if v &lt; best: best = v; rec.append(k)
+Fr = F(11); j = 12; ncand = 0
+while j &lt;= LIMIT:
+    hi = 2*j; d0 = sqrt(2*mpf(Fr.b)/j)*mpf(1001)/1000; M = int(hi/al) + 2
+    n = max(i for i in range(1, len(Q) - 2) if Q[i] &lt;= 1/d0)
+    en, en1 = P[n] - Q[n]*al, P[n+1] - Q[n+1]*al
+    Y = int(M*abs(en) + d0*Q[n]) + 2; C = []
+    for y in range(-Y, Y + 1):
+        c, w = -y*en1/en, d0/abs(en)
+        for xx in range(int(floor(c - w)), int(floor(c + w)) + 2):
+            k, m = xx*P[n] + y*P[n+1], xx*Q[n] + y*Q[n+1]
+            if j &lt;= k &lt; hi and abs(k - m*al) &lt; d0: C.append(k)
+    ncand += len(C)
+    for k in sorted(C):
+        f = F(k)
+        if f is not None and lt(f, Fr): Fr = f; rec.append(k)
+    j = hi
+assert rec[:len(DATA)] == DATA
+print(&quot;records up to 2e17:&quot;, rec[len(DATA):], &quot; candidates tested:&quot;, ncand)
+
+# Method B: the structured candidates i*P_n + j*P_{n-1} (small i, j) give the same records.
+B = sorted({i*P[n] + jj*P[n-1] for n in range(1, 40) for i in range(0, 8) for jj in range(-6, 7)
+            if 11 &lt; i*P[n] + jj*P[n-1] &lt;= LIMIT})
+rec2, Fr = [], F(11)
+for k in B:
+    f = F(k)
+    if f is not None and lt(f, Fr): Fr = f; rec2.append(k)
+assert rec2 == rec[6:]
+
+# The 20th term and why it is not of any conjectured form.
+k = 54571758838729449
+assert rec[19] == k and k == 3*P[33] and Q[33] % 4 == 1 and int(mp.nint(k/al)) == 3*Q[33]
+forms = set(P[1:])
+for n in range(1, 60):
+    forms |= {P[n-1] + t*P[n] for t in range(a[n] + 1)}       # semiconvergents
+    forms |= {P[n] + 2*P[n-1], P[n-1] + 2*P[n]}               # p + 2r
+assert all(r in forms for r in rec[1:19]) and k not in forms
+print(&quot;a(20) =&quot;, k, &quot;= 3 *&quot;, P[33], &quot;; sin(k)^k = -exp(-&quot;, mp.nstr(mpf(F(k).a), 8), &quot;)&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

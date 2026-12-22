@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A070961: Integers with equally many prime factors</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A060212.html">Previous</a><a href="A072923.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Most integers differ from a given one in their number of prime factors: a counterexample to a conjecture of Cloitre</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Let $a(n)$ count the $k\le n$ that do not have the same number of prime factors (with multiplicity) as $n$; then the upper limit of $a(n)/n$ is $1$ and the lower limit is a constant $0.7\ldots$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A070961">A070961</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The ratio $a(n)/n$ tends to $1$, so its lower limit is $1$ and not $0.7\ldots$.</p></section></div>
+<p class="tex sum">Pick a number n and ask what share of the numbers up to n have a different number of prime factors. The share was thought to keep dipping to about 0.7. A classical theorem on the bell-shaped spread of prime factor counts shows that the dips disappear in the end and the share tends to 1, though extremely slowly.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A070961.pdf">Open the PDF</a><a href="../pdf/A070961.pdf" download>Download</a><a href="../code/A070961.py" download>Download the checking program</a></p>
+<object data="../pdf/A070961.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A070961.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A070961, Cloitre 2002): for a(n) = #{k &lt;= n : Omega(k) != Omega(n)},
+# lim sup a(n)/n = 1 and lim inf a(n)/n = 0.7...   In fact a(n)/n -&gt; 1 (see proof).
+# This script checks the data and tabulates the slow rise of the minimum of a(n)/n.
+from fractions import Fraction as F
+DATA = [0, 1, 1, 3, 2, 4, 3, 7, 6, 6, 6, 10, 7, 9, 9, 15, 10, 15, 11, 16, 14, 14, 14,
+        22, 16, 16, 22, 22, 19, 23, 20, 31, 22, 22, 22, 33, 25, 24, 24, 36, 28, 34,
+        29, 35, 35, 30, 32, 46, 32, 39, 33, 40, 37, 49, 36, 50, 37, 37, 42, 53, 43,
+        40, 50, 63, 42, 52, 48, 53, 45, 54, 51, 69, 52, 49]
+N = 10**6
+def omega_td(n):             # method 2: Omega by trial division
+    c, p = 0, 2
+    while p * p &lt;= n:
+        while n % p == 0: n //= p; c += 1
+        p += 1
+    return c + (n &gt; 1)
+
+# method 1: Omega by smallest prime factor sieve
+spf = list(range(N + 1))
+for p in range(2, 1001):
+    if spf[p] == p:
+        for m in range(p * p, N + 1, p):
+            if spf[m] == m: spf[m] = p
+om = bytearray(N + 1)
+for n in range(2, N + 1): om[n] = om[n // spf[n]] + 1
+del spf
+assert all(om[n] == omega_td(n) for n in range(1, 20001))
+assert [sum(omega_td(k) != omega_td(n) for k in range(1, n + 1))
+        for n in range(1, len(DATA) + 1)] == DATA
+
+cnt, best, lo = [0] * 32, None, 10
+prev = F(0)
+for n in range(1, N + 1):
+    cnt[om[n]] += 1          # a(n) = n - cnt[Omega(n)]
+    if n &lt;= len(DATA): assert n - cnt[om[n]] == DATA[n - 1]
+    if n &gt;= 10:
+        a = n - cnt[om[n]]
+        if best is None or a * best[1] &lt; best[0] * n: best = (a, n)
+        if n == 10 * lo:
+            r = F(*best)
+            print(&quot;min of a(n)/n on (%d, %d]: %.4f at n = %d&quot; % (lo, n, r, best[1]))
+            assert r &gt; prev
+            prev, best, lo = r, None, n
+print(&quot;largest share of one value of Omega up to 10^6: %.4f&quot; % (max(cnt) / N))
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

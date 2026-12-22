@@ -1,0 +1,41 @@
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the least $k$ such that $10^k+2n-1$ is a prime greater than $10$, and let $a(n)=0$ if no such $k$ exists. This is sequence \oeis{A087371}, contributed by Amarnath Murthy in September 2003 and extended by David Wasserman. Its data lists $a(1),\dots,a(105)$, which are all at most $6$. The entry \cite{oeis} states:
+\begin{quote}
+``Conjecture: There exists a finite M such that a(n) $<$ M for all n.''
+\end{quote}
+\begin{conjecture}
+The sequence $a$ is bounded.
+\end{conjecture}
+\noindent Two kinds of zeros are easy to see. If $2n-1\equiv2\pmod3$, then $3\mid 10^k+2n-1$ for every $k$. If $5\mid 2n-1$, then $5\mid10^k+2n-1$ for every $k\ge1$. In both cases $a(n)=0$. In what follows $k=0$ plays no role: $1+(2n-1)=2n$ is even and is never a prime above $10$.
+
+\section{The counterexample}
+\begin{theorem}\label{thm:main}
+For every integer $K\ge1$ there are infinitely many $n$ with $a(n)=K$. In particular $a$ is unbounded, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+For a prime $p\ne2,5$ let $\operatorname{ord}_p(10)$ be the multiplicative order of $10$ modulo $p$. Only finitely many primes divide $\prod_{d=1}^{K}(10^d-1)$, so we can choose distinct primes $p_0,p_1,\dots,p_{K-1}$, all different from $2,3,5$, with $\operatorname{ord}_{p_k}(10)>K$. By the Chinese remainder theorem there is an integer $r$ with
+\[ r\equiv1\pmod2,\qquad r\equiv-10^k\pmod{p_k}\quad(0\le k<K).\]
+Put $L=2p_0p_1\cdots p_{K-1}$. The number $10^K+r$ is odd. For each $k<K$ we have $10^K+r\equiv10^K-10^k\pmod{p_k}$, and this is nonzero because $0<K-k\le K<\operatorname{ord}_{p_k}(10)$. Hence $\gcd(10^K+r,L)=1$. By Dirichlet's theorem the progression $10^K+r+jL$ $(j\ge0)$ contains infinitely many primes. Take any such $j$ for which $m=r+jL$ exceeds $\max_k p_k$ and $m>0$. Then $m$ is odd, and:
+\begin{itemize}
+\item for $0\le k<K$ the prime $p_k$ divides $10^k+m$, and $10^k+m>p_k$, so $10^k+m$ is composite;
+\item $10^K+m$ is a prime greater than $10$.
+\end{itemize}
+So $n=(m+1)/2$ has $a(n)=K$. Different $j$ give different $n$.
+\end{proof}
+In practice one prime can cover several $k$ at once: $p\mid10^k+m$ forces $p\mid10^{k'}+m$ whenever $k'\equiv k\pmod{\operatorname{ord}_p(10)}$. With $K=24$ and the nine primes $17,7,13,11,19,23,29,31,41$ (orders $16,6,6,2,18,22,28,15,5$), the smallest admissible $m$ for which $10^{24}+m$ is prime is $m=2534783238901$. Thus
+\[ a(1267391619451)=24 .\]
+Each of $10^k+m$, $k<24$, has one of the nine primes as a proper factor, and $10^{24}+m$ is proved prime.
+
+The conjecture also fails long before such constructed values.
+\begin{proposition}\label{prop:176}
+We have $a(n)\le6$ for all $n<176$, and $a(176)=263$: the numbers $10^k+351$ are composite for $1\le k\le262$, and $10^{263}+351$ is prime.
+\end{proposition}
+\begin{proof}
+For $n<176$ the value of $a(n)$ is either one of the two kinds of zeros above or is found with $k\le6$. Each $10^k+351$ with $k\le262$ fails the Fermat test $3^{N-1}\equiv1\pmod N$, so it is composite. The primality of the $264$-digit number $10^{263}+351$ was proved with PARI/GP's \texttt{isprime} \cite{pari}, which returns a proof (Pocklington--Lehmer or APR-CL) rather than a probable-prime verdict.
+\end{proof}
+
+\section{Verification}
+The program in the appendix first recomputes all $105$ listed terms. Zeros are decided by the divisibility arguments of the introduction, and nonzero terms by Fermat witnesses for the composite candidates and a proven primality test for the prime. It then checks Proposition~\ref{prop:176} by two methods. \emph{Method A} uses Fermat witnesses for $k<263$ and a proven test at $k=263$. \emph{Method B} is an independent scan with the Baillie--PSW test of SymPy. Both return $263$. Finally the program rebuilds the $K=24$ example from the proof's recipe. It checks the explicit prime factor of each $10^k+m$, $k<24$, and proves $10^{24}+m$ prime. The run takes about $3.5$ seconds.
+
+\section{Remarks}
+Heuristically, for $m$ coprime to $30$ the number $10^k+m$ is prime with probability about $c/k$, so $a(n)$ should be unbounded even without any construction. The data simply stop too early to show it. A scan of $n<3\cdot10^6$ with probable-prime tests gives the further record values $a(517)=35$, $a(584)=36$, $a(704)=39$, $a(1672)=41$, $a(2794)=55$ and $a(7216)=59$ among the $n$ for which a prime appeared with $k<60$. We did not prove those primes. Many $n$, such as $n=1090$, showed no prime for $k<60$. For these $a(n)$ is either large or $0$ through a covering system of congruences, and we did not decide which.

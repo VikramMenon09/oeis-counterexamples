@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A231548: Antisigma over a step of three</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A363796.html">Previous</a><a href="A376360.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The sum of non-divisors can decrease over a step of three</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">No $n$ satisfies $\operatorname{antisigma}(n)&lt;\operatorname{antisigma}(n-3)$, where $\operatorname{antisigma}(n)$ is the sum of the non-divisors of $n$ below $n$.</p><p class="by">Jaroslav Krizek, 2013, in <a href="https://oeis.org/A231548">A231548</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">$\operatorname{antisigma}(332640)=55323399600&lt;55323409683=\operatorname{antisigma}(332637)$.</p></section></div>
+<p class="tex sum">The sum of the numbers up to n that do not divide n was conjectured never to drop when n grows by three. It drops at n = 332640, a number with unusually many divisors, and that is the first time.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 21,420; fails at 332,640"><i class="seen" style="width:25.48%"></i><i class="held" style="width:32.48%"></i></div><b>332,640</b><p class="by">Terms listed in the OEIS reach 21,420. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A231548.pdf">Open the PDF</a><a href="../pdf/A231548.pdf" download>Download</a><a href="../code/A231548.py" download>Download the checking program</a></p>
+<object data="../pdf/A231548.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A231548.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A231548 (Krizek, 2013): &quot;Conjecture: there are no numbers n such that
+# antisigma(n) &lt; antisigma(n-3).&quot;  antisigma(n) = n(n+1)/2 - sigma(n), so the
+# condition is sigma(n) - sigma(n-3) &gt; 3n - 3.  Least counterexample: n = 332640.
+DATA = [1680,2520,3360,3780,3960,4200,4680,5040,6300,6720,7560,7920,8820,
+        9240,9360,10080,10800,10920,11340,11760,11880,12600,13440,13860,
+        14040,15120,15840,15960,16380,16800,17280,17640,18480,18900,19800,
+        20160,20520,21000,21420]
+N = 332640
+
+# Method 1: divisor-sum sieve.
+sig = [0] * (N + 1)
+for d in range(1, N + 1):
+    for m in range(d, N + 1, d):
+        sig[m] += d
+anti = lambda n: n * (n + 1) // 2 - sig[n]
+assert [n for n in range(3, DATA[-1] + 1) if anti(n) &lt; anti(n - 2)] == DATA
+hits = [n for n in range(4, N + 1) if anti(n) &lt; anti(n - 3)]
+assert hits == [N], hits[:3]
+
+# Method 2: sigma from the factorization (trial division), and antisigma by
+# summing the non-divisors directly.
+def factor(n):
+    f, p = {}, 2
+    while p * p &lt;= n:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1; n //= p
+        p += 1
+    if n &gt; 1: f[n] = f.get(n, 0) + 1
+    return f
+def sigma(n):
+    s = 1
+    for p, e in factor(n).items(): s *= (p**(e + 1) - 1) // (p - 1)
+    return s
+assert factor(N) == {2: 5, 3: 3, 5: 1, 7: 1, 11: 1}
+assert factor(N - 3) == {3: 1, 110879: 1}
+assert sigma(N) == 1451520 and sigma(N - 3) == 443520
+assert sigma(N) - sigma(N - 3) == 3 * N - 3 + 10083
+nd = lambda n: sum(k for k in range(1, n + 1) if n % k)
+A, B = nd(N), nd(N - 3)
+assert (A, B) == (55323399600, 55323409683) and A &lt; B
+print(&quot;antisigma(332640) =&quot;, A, &quot;&lt; antisigma(332637) =&quot;, B)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

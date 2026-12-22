@@ -1,0 +1,28 @@
+{
+ "id": "A072872",
+ "title": "The least $k$ with $n\\mid 2^k-k$ can exceed the $n$th prime",
+ "short_title": "The least $k$ with $n$ dividing $2^k-k$",
+ "msc": "11A07, 11Y55",
+ "keywords": "exponential congruences, Chinese remainder theorem, counterexample",
+ "abstract": "Let $a(n)$ be the least positive $k$ with $n\\mid 2^k-k$. Cloitre conjectured in the OEIS that $a(n)<p_n$, the $n$th prime, for all $n>47$. We show that $a(6298)=77742>62753=p_{6298}$, and that $6298$ is the smallest counterexample. Two further counterexamples occur below $2\\cdot10^5$, and a heuristic predicts infinitely many.",
+ "refs": [
+  [
+   "oeis",
+   "B. Cloitre, Sequence A072872: $a(n)$ is the smallest positive number $k$ such that $n$ divides $2^k-k$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A072872}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture : if n > 47, a(n) < prime(n).",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "For every $n>47$, the least positive $k$ with $n\\mid 2^k-k$ is smaller than the $n$th prime $p_n$.",
+ "counterexample_tex": "For $n=6298=2\\cdot47\\cdot67$ the least such $k$ is $77742$, which exceeds $p_{6298}=62753$.",
+ "summary": "The first exponent k for which n divides 2^k minus k was conjectured to stay below the n-th prime once n passes 47. At n = 6,298 it is 77,742, while the 6,298th prime is 62,753.",
+ "verify_seconds": 1.1,
+ "listed_terms": 73,
+ "first_failure": "n = 6298",
+ "oeis": "A072872",
+ "listed_n": 73,
+ "fail_n": 6298,
+ "fail_label": null
+}

@@ -1,0 +1,49 @@
+\section{Introduction}
+Sequence \oeis{A060212} lists the primes $q$ for which $6q-1$ and $6q+1$ are both prime:
+\[ 2,3,5,7,17,23,47,103,107,137,283,\dots \]
+Let $a(n)$ be its $n$-th term. The entry lists $48$ terms, up to $a(48)=3923$, and states \cite{oeis}:
+\begin{quote}
+``Conjecture: a(n) \textasciitilde{} n*log(n)*log(n*log(n))*log(log(n)).''
+\end{quote}
+\begin{conjecture}[White, 2023]
+$a(n)\sim f(n)$, where $f(n)=n\log n\,\log(n\log n)\,\log\log n$.
+\end{conjecture}
+\noindent As usual, $a(n)\sim f(n)$ means $a(n)/f(n)\to1$. It is not known whether the sequence is infinite, since that would give infinitely many twin primes. The conjecture only makes sense if it is, so we assume this in what follows.
+
+\section{The ratio tends to infinity}
+Let $N(x)$ be the number of terms up to $x$. We use a standard upper bound sieve, in the form of Theorem~2.5 of Ford's lecture notes \cite{ford}: \emph{if $a_1x+b_1,\dots,a_kx+b_k$ are integer linear forms with nonzero $a_i$, no two proportional, and the number $\rho(p)$ of solutions of $\prod(a_in+b_i)\equiv0\pmod p$ is less than $p$ for every prime $p$, then the number of $n\le x$ for which all $a_in+b_i$ are prime is at most $Kx/(\log x)^k$ for $x\ge2$, where $K$ depends only on the forms.}
+\begin{lemma}
+There is a constant $K$ with $N(x)\le Kx/(\log x)^3$ for all $x\ge2$.
+\end{lemma}
+\begin{proof}
+Take the forms $q$, $6q-1$, $6q+1$. For $p=2$ and $p=3$ the numbers $6q\pm1$ are never divisible by $p$, so $\rho(p)=1$. For $p\ge5$ we have $\rho(p)\le3<p$. The theorem applies with $k=3$.
+\end{proof}
+\begin{theorem}
+There is a constant $c>0$ with $a(n)\ge c\,n(\log n)^3$ for all $n\ge2$. If the sequence is infinite, then $a(n)/f(n)\to\infty$, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Put $x=a(n)$ in the lemma: $n=N(a(n))\le K\,a(n)/(\log a(n))^3$. Since $a(n)\ge n$, this gives $a(n)\ge n(\log n)^3/K$.
+
+For $n\ge3$ we have $\log\log n\le\log n$, so $\log(n\log n)\le2\log n$ and $f(n)\le2n(\log n)^2\log\log n$. Hence
+\[ \frac{a(n)}{f(n)}\ \ge\ \frac1{2K}\cdot\frac{\log n}{\log\log n}\ \longrightarrow\ \infty . \qedhere \]
+\end{proof}
+The theorem shows more than the failure of $a(n)\sim f(n)$. No constant multiple of $f(n)$ can be correct, not even as an upper bound.
+
+\section{Verification}
+The program in the appendix finds the terms up to $7\cdot10^6$ with a sieve, and those up to $10^6$ again with a deterministic Miller--Rabin test. The two lists agree, they reproduce the $48$ listed terms, and $a(10000)=6641077$ matches the table linked in the entry. It also counts $\rho(p)$ directly for $p\le13$. A compiled segmented sieve up to $3\cdot10^9$ gave the last two lines of the following table.
+\begin{center}
+\begin{tabular}{rrc}
+$n$ & $a(n)$ & $a(n)/f(n)$\\\hline
+$10^2$ & $15137$ & $3.510$\\
+$10^3$ & $342143$ & $2.899$\\
+$10^4$ & $6641077$ & $2.841$\\
+$10^5$ & $111884057$ & $2.850$\\
+$10^6$ & $1691844887$ & $2.837$
+\end{tabular}
+\end{center}
+These numbers illustrate the statement but are not part of the proof.
+
+\section{Remarks}
+From $n=10^4$ to $n=10^6$ the ratio is almost constant, so numerically $f(n)$ looks like the right order of growth up to a factor near $2.84$. The usual prime tuple heuristic of Hardy and Littlewood explains this. It predicts
+\[ N(x)\approx S\int_2^x\frac{dt}{\log t\,(\log6t)^2},\qquad S=9\prod_{p\ge5}\frac{1-3/p}{(1-1/p)^3}\approx5.7165 . \]
+For $x=3\cdot10^9$ the integral gives about $1635000$, and the true count is $1637563$. With this prediction the ratio $a(n)/f(n)$ has a flat minimum near the range of the table. It would then rise to about $3.3$ for $a(n)\approx10^{20}$, $7.1$ for $a(n)\approx10^{80}$ and $19$ for $a(n)\approx10^{300}$. Only the lower bound in the theorem is proved.

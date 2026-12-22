@@ -1,0 +1,32 @@
+{
+ "id": "A060212",
+ "title": "Primes $q$ with $6q\\pm1$ both prime are sparser than conjectured: a counterexample to a conjecture of White",
+ "short_title": "Primes q with 6q-1 and 6q+1 prime",
+ "msc": "11N05, 11N36, 11A41",
+ "keywords": "twin primes, prime triples, upper bound sieve, asymptotic growth",
+ "abstract": "Let $a(n)$ be the $n$-th prime $q$ for which $6q-1$ and $6q+1$ are both prime (sequence A060212). White conjectured that $a(n)\\sim f(n)=n\\log n\\,\\log(n\\log n)\\,\\log\\log n$. A standard upper bound sieve shows that $a(n)\\gg n(\\log n)^3$, so $a(n)/f(n)$ tends to infinity if the sequence is infinite. The conjecture is therefore false. The ratio stays near $2.84$ for $10^4\\le n\\le10^6$, which hides the true growth.",
+ "refs": [
+  [
+   "oeis",
+   "E. Labos, Sequence A060212: Primes q such that 6*q-1 and 6*q+1 are twin primes, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A060212}. Conjecture by C. R. White, 2023."
+  ],
+  [
+   "ford",
+   "K. Ford, Sieve methods lecture notes, Spring 2023, \\url{https://ford126.web.illinois.edu/sieve2023.pdf}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: a(n) ~ n*log(n)*log(n*log(n))*log(log(n)).",
+ "proposer": "Carl R. White",
+ "year": 2023,
+ "conjecture_tex": "The $n$th prime $q$ for which $6q-1$ and $6q+1$ are both prime is asymptotic to $n\\log n\\,\\log(n\\log n)\\,\\log\\log n$.",
+ "counterexample_tex": "If there are infinitely many such $q$, as the conjecture assumes, the $n$th is at least $c\\,n(\\log n)^3$ for some $c>0$, which grows strictly faster.",
+ "summary": "Primes q that sit between a pair of twin primes 6q-1 and 6q+1 were given a conjectured growth rate. A sieve argument shows that they thin out faster than that: the n-th one is at least a constant times n times the cube of log n, so the conjectured formula falls behind by an unbounded factor.",
+ "verify_seconds": 2,
+ "listed_terms": 48,
+ "first_failure": "wrong growth rate",
+ "oeis": "A060212",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong growth rate"
+}

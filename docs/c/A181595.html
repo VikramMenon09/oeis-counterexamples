@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A181595: Suitable divisors of near-perfect numbers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A114782.html">Previous</a><a href="A376359.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A counterexample to a conjecture of Shevelev on suitable divisors of near-perfect numbers</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If the abundance $d=\sigma(n)-2n$ of a near-perfect number $n$ is not a power of $2$, then no other near-perfect number has abundance $d$.</p><p class="by">Vladimir Shevelev, 2010, in <a href="https://oeis.org/A181595">A181595</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">Both $9112=136\cdot67$ and $172923592=136\cdot137\cdot9281$ have abundance $136=2^3\cdot17$, which divides each of them.</p></section></div>
+<p class="tex sum">Near-perfect numbers are one divisor short of being perfect, and it was conjectured that the missing divisor, unless it is a power of 2, is never shared. The numbers 9112 and 172923592 both miss the same divisor, 136.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 537,248; fails at 172,923,592"><i class="seen" style="width:33.71%"></i><i class="held" style="width:48.46%"></i></div><b>172,923,592</b><p class="by">Terms listed in the OEIS reach 537,248. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A181595.pdf">Open the PDF</a><a href="../pdf/A181595.pdf" download>Download</a><a href="../code/A181595.py" download>Download the checking program</a></p>
+<object data="../pdf/A181595.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A181595.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Counterexample to Conjecture 3 in OEIS A181595 (near-perfect numbers): an abundance d that is
+# not a power of 2 is &quot;suitable&quot; for at most one entry. Here d = 136 serves both 9112 and 172923592.
+from math import isqrt
+DATA = [12, 18, 20, 24, 40, 56, 88, 104, 196, 224, 234, 368, 464, 650, 992, 1504, 1888, 1952,
+        3724, 5624, 9112, 11096, 13736, 15376, 15872, 16256, 17816, 24448, 28544, 30592,
+        32128, 77744, 98048, 122624, 128768, 130304, 174592, 396896, 507392, 521728, 522752, 537248]
+def isprime(n): return n &gt; 1 and all(n % p for p in range(2, isqrt(n) + 1))
+# Method 1: divisor-sum sieve reproduces DATA and finds the abundances
+N = 537248
+s = [0] * (N + 1)
+for i in range(1, N + 1):
+    for j in range(i, N + 1, i): s[j] += i
+terms = [n for n in range(1, N + 1) if 0 &lt; s[n] - 2 * n &lt; n and n % (s[n] - 2 * n) == 0]
+assert terms == DATA
+assert s[9112] - 2 * 9112 == 136
+# Method 2: sigma by trial-division factorization, for both entries
+def sigma(n):
+    r, p = 1, 2
+    while p * p &lt;= n:
+        if n % p == 0:
+            t = 1
+            while n % p == 0: n //= p; t = t * p + 1
+            r *= t
+        p += 1
+    return r * (n + 1) if n &gt; 1 else r
+for n in (9112, 172923592):
+    d = sigma(n) - 2 * n
+    assert d == 136 and n % d == 0 and d &lt; n
+assert 9112 == 136 * 67 and 172923592 == 136 * 137 * 9281
+assert all(isprime(p) for p in (17, 67, 137, 9281))
+# Method 3: the Diophantine derivation. n = 136 m with gcd(m, 2*17) = 1 has abundance 136
+# iff 135 sigma(m) = 136 m + 68. m = p prime: p = 67. m = p q: (p - 135)(q - 135) = 18292.
+assert 135 * 68 == 136 * 67 + 68
+sols = []
+for u in range(1, isqrt(18292) + 1):
+    if 18292 % u == 0:
+        p, q = u + 135, 18292 // u + 135
+        if isprime(p) and isprime(q) and p != q and p % 2 and p != 17 and q != 17: sols.append((p, q))
+assert sols == [(137, 9281)]
+assert 135 * (137 + 1) * (9281 + 1) == 136 * 137 * 9281 + 68
+print(&quot;d = 136 = 2^3 * 17 is the abundance of 9112 = 136*67 and of 172923592 = 136*137*9281&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

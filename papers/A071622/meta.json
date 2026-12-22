@@ -1,0 +1,28 @@
+{
+ "id": "A071622",
+ "title": "On the parity of $\\lfloor (4/3)^k\\rfloor$: a counterexample to a conjecture of Cloitre",
+ "short_title": "Parity of the integer part of $(4/3)^k$",
+ "msc": "11K31, 11B83, 11Y55",
+ "keywords": "powers of rationals, floor function, parity, counterexample",
+ "abstract": "Let $a(n)=-\\sum_{k\\le n}(-1)^{\\lfloor(4/3)^k\\rfloor}$. Cloitre conjectured in the OEIS that $a(n)>(\\log n)^2$ for all $n>2300$. We show by exact integer computation that this first fails at $n=16954$, where $a(n)=94$ and $(\\log n)^2>94.8$. Soon afterwards, at $n=18966$, the sum is $0$.",
+ "refs": [
+  [
+   "oeis",
+   "B. Cloitre, Sequence A071622: $a(n)=(-1)\\sum_{k=1}^{n}(-1)^{\\lfloor(4/3)^k\\rfloor}$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A071622}."
+  ]
+ ],
+ "area": "Floor and Beatty sequences",
+ "conjecture_verbatim": "Conjecture: for n>2300, a(n) > log(n)^2.",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "For every $n>2300$, $-\\sum_{k=1}^n(-1)^{\\lfloor(4/3)^k\\rfloor}>(\\log n)^2$.",
+ "counterexample_tex": "At $n=16954$ the sum is $94$, below $(\\log n)^2=94.8\\ldots$",
+ "summary": "Among the whole-number parts of powers of 4/3, odd values seemed to stay ahead of even ones by a growing margin. The lead drops below the conjectured margin at n = 16,954 and disappears at n = 18,966.",
+ "verify_seconds": 5.3,
+ "listed_terms": 91,
+ "first_failure": "n = 16954",
+ "oeis": "A071622",
+ "listed_n": 91,
+ "fail_n": 16954,
+ "fail_label": null
+}

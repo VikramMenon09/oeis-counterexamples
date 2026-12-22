@@ -1,0 +1,42 @@
+
+\section{Introduction}
+Write $a^{1}(m)=a(m)$ and $a^{k+1}(m)=a(a^{k}(m))$. The sequence \oeis{A076935} is defined by $a(1)=1$ and
+\begin{equation}\label{rec}
+a(n)=n-a(n-1)+a^{2}(n-1)-a^{3}(n-1)+a^{4}(n-1)-a^{5}(n-1)\qquad(n\ge2),
+\end{equation}
+and begins $1,1,2,2,3,4,4,5,5,6,7,7,8,9,9,10,\dots$. It belongs to the family of nested recurrences that includes Hofstadter's $G$-sequence $G(n)=n-G(G(n-1))$, for which an exact floor formula is known. If $a(n)\sim cn$, then \eqref{rec} forces $c=1-c+c^2-c^3+c^4-c^5$, so $c$ is a root of
+\[P(x)=1-2x+x^2-x^3+x^4-x^5 .\]
+The entry contains the following statement \cite{A076935}.
+
+\begin{conjecture}[Cloitre, 2002]
+Let $c=0.5974970086825179\ldots$ be the real root of $P$. Then $a(n)=\floor{cn}$ or $a(n)=\floor{cn}+1$ for every $n\ge1$.
+\end{conjecture}
+
+The entry lists 74 terms, all of which satisfy it.
+
+\section{The counterexample}
+\begin{theorem}
+We have $a(61371)=36670$ and $\floor{61371\,c}=36668$. Hence the conjecture is false, and $n=61371$ is the least counterexample.
+\end{theorem}
+\begin{proof}
+Iterating \eqref{rec} in integer arithmetic gives $a(61370)=36669$ and then
+\[a(36669)=21910,\quad a(21910)=13091,\quad a(13091)=7822,\quad a(7822)=4673 .\]
+Therefore
+\[a(61371)=61371-36669+21910-13091+7822-4673=36670 .\]
+It remains to locate $c$. Since
+\[P'(x)=-2+2x-3x^2+4x^3-5x^4<0\qquad(0\le x\le1)\]
+(because $-2+2x\le0$ and $-3x^2+4x^3-5x^4=-x^2(5x^2-4x+3)\le0$, and the two are not both $0$), $P$ is strictly decreasing on $[0,1]$, with $P(0)=1$ and $P(1)=-2$. Put $N=61371$. Clearing denominators,
+\begin{align*}
+N^5P(36668/N)&=\phantom{-}23287786651583034115>0,\\
+N^5P(36669/N)&=-260925130059848883<0 .
+\end{align*}
+So $36668<cN<36669$, that is $\floor{cN}=36668$ and $a(N)-\floor{cN}=2$. For each $n<N$ the same integer sign test determines $\floor{cn}$, and in every case $a(n)-\floor{cn}\in\{0,1\}$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix works only with integers. It checks the 74 listed terms, evaluates \eqref{rec} up to $61371$, finds every $\floor{cn}$ by bisection on the sign of $n^5P(k/n)$, and confirms that $61371$ is the first failure. A second implementation stores no array of terms. It keeps, for each value $v$, the last index at which $v$ occurs, checks that consecutive terms differ by $0$ or $1$, and obtains the nested values by binary search. It gives the same $a(61371)$.
+
+A longer run to $n=2\cdot10^7$, with $\floor{cn}$ computed in extended floating point and so reported only as numerical evidence, found 474 failures. The first ones are $n=61371$, $61530$, $72074$ and $111547$, and the difference $a(n)-\floor{cn}$ took only the values $0,1,2$.
+
+\section{Remarks}
+The failure is narrow: $61371\,c=36668.9889\ldots$, so $a(n)-cn$ is only a little above $1$. This explains why a check of a few thousand terms shows nothing. The weaker statement $0\le a(n)-\floor{cn}\le2$ is consistent with the longer run, and the limit $a(n)/n\to c$ is not in question here. We have proved neither.

@@ -1,0 +1,36 @@
+{
+ "id": "A328987",
+ "title": "A greedy complementary triple of sequences does not satisfy the conjectured recurrence",
+ "short_title": "A greedy complementary triple",
+ "msc": "11B83, 11B37, 11B85",
+ "keywords": "complementary sequences, mex rule, linear recurrence, square root of 2",
+ "abstract": "Three sequences $A$, $B$, $C$ are built together: at step $n$ the terms $A(n)$ and $B(n)$ are the two smallest unused positive integers, and $C(n)=n+A(n)+B(n)$. Barker conjectured in the OEIS that $C$ satisfies a linear recurrence of order $13$, so that its differences are eventually periodic with period $12$. We show that this fails at $n=61$, where $C(61)=358$ and not $360$. We also prove that $C(n)/n$ tends to $3+2\\sqrt2$, which refutes a second conjecture that the limit is $35/6$, and shows that $C$ satisfies no linear recurrence with constant coefficients.",
+ "refs": [
+  [
+   "oeis",
+   "N. J. A. Sloane, Sequence A328987: The sequence C(n) defined in the comments (A and B smallest missing numbers, offset 0), in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A328987}."
+  ],
+  [
+   "bds",
+   "W. Bosma, M. Dekking and W. Steiner, A remarkable sequence related to Pi and sqrt(2), \\emph{Integers} 18A (2018), Paper A4. \\url{https://arxiv.org/abs/1710.01498}."
+  ],
+  [
+   "ash",
+   "A. Ashburn, Kimberling's linear complementary equations: automatic structure and exact bounds, arXiv:2611.36931, 2026. \\url{https://arxiv.org/abs/2611.36931}."
+  ]
+ ],
+ "area": "Recurrences",
+ "conjecture_verbatim": "Conjectures from Colin Barker, Nov 08 2019: G.f.: (3 + 7*x + 5*x^2 + 5*x^3 + 7*x^4 + 5*x^5 + 7*x^6 + 5*x^7 + 7*x^8 + 5*x^9 + 5*x^10 + 7*x^11 + 2*x^12 - 2*x^20 + 2*x^21) / (1 - x - x^12 + x^13). a(n) = a(n-1) + a(n-12) - a(n-13) for n>21. Conjecture: a(n) ~ 35*n/6. - Stefano Spezia, Nov 02 2021",
+ "proposer": "Colin Barker; Stefano Spezia",
+ "year": 2019,
+ "conjecture_tex": "Let $A(0)=1$, $B(0)=2$, $C(0)=3$, and for $n\\ge1$ let $A(n)$ and $B(n)$ be the two smallest unused positive integers and $C(n)=n+A(n)+B(n)$. Then $C(n)=C(n-1)+C(n-12)-C(n-13)$ for all $n>21$.",
+ "counterexample_tex": "At $n=61$ the recurrence predicts $353+290-283=360$, but $C(61)=61+148+149=358$. In fact $C(n)/n$ tends to the irrational number $3+2\\sqrt2$, so no such recurrence can hold from any point on.",
+ "summary": "Three lists of whole numbers are built side by side by always taking the smallest numbers not yet used. The steps in the third list seemed to repeat every 12 terms. The pattern breaks at term 61, because the true growth rate involves the square root of 2 and can never settle into a repeating cycle.",
+ "verify_seconds": 0.4,
+ "listed_terms": 55,
+ "first_failure": "n = 61 (offset 0): a(61) = 358, predicted 360",
+ "oeis": "A328987",
+ "listed_n": 54,
+ "fail_n": 61,
+ "fail_label": null
+}

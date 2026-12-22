@@ -1,0 +1,34 @@
+
+\section{Introduction}
+Let $L_0=2$, $L_1=1$, $L_n=L_{n-1}+L_{n-2}$ be the Lucas numbers, and let $P_0=3$, $P_1=0$, $P_2=2$, $P_n=P_{n-2}+P_{n-3}$ be the Perrin numbers. If $p$ is prime then $p\mid L_p-1$ and $p\mid P_p$. These facts underlie two well-known compositeness tests. The sequence \oeis{A178375} defines, for $n\ge2$, $a(n)$ as the greatest common prime divisor of $L_n-1$ and $P_n$, or $1$ if there is none. It begins
+\[2,3,2,5,1,7,2,3,1,11,1,13,1,1,2,17,\dots .\]
+Clearly $a(p)\ge p$ for every prime $p$. The entry, submitted by V.~Shevelev, states \cite{A178375}:
+
+\begin{conjecture}
+Records of the sequence are consecutive primes.
+\end{conjecture}
+
+The listed terms, up to $n=90$, are consistent with this: a new record $p$ appears at each prime $n=p$.
+
+\section{The counterexample}
+\begin{theorem}
+The records of $a(n)$ for $n\le411$ are the primes $2,3,5,\dots,401,409$, each attained first at $n=p$, followed by $a(411)=1231$. The primes $419,421,\dots,1229$ are skipped, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Let $q=1231$, a prime with $q-1=3\cdot410$. Modulo $q$ both characteristic polynomials split into distinct linear factors:
+\begin{align*}
+x^2-x-1&\equiv(x-270)(x-962),\\
+x^3-x-1&\equiv(x-122)(x-342)(x-767).
+\end{align*}
+Hence, for all $n\ge0$,
+\[L_n\equiv270^n+962^n,\qquad P_n\equiv122^n+342^n+767^n\pmod q .\]
+The orders of $270$, $962$, $122$, $342$ and $767$ modulo $q$ are $410$, $205$, $82$, $205$ and $410$. All of them divide $410$, so each root satisfies $x^{411}\equiv x$ and
+\[L_{411}\equiv L_1=1,\qquad P_{411}\equiv P_1=0\pmod{q} .\]
+Thus $q$ divides both $L_{411}-1$ and $P_{411}$, and $a(411)\ge1231$. In fact the exact integers satisfy $\gcd(L_{411}-1,P_{411})=1231$, so $a(411)=1231$. Factoring $\gcd(L_n-1,P_n)$ for all $2\le n\le410$ gives the earlier records as stated, the last being $a(409)=409$. The value $1231$ therefore directly follows the record $409$, although $419$ is the next prime.
+\end{proof}
+
+\section{Verification}
+The program in the appendix computes $L_n$ and $P_n$ as exact integers, factors $\gcd(L_n-1,P_n)$ by trial division, reproduces the 89 listed terms and extracts the records up to $n=411$. Independently, it works modulo $1231$ only: it finds the roots of both polynomials by exhaustion and checks the congruences in the proof from the power sums of the roots.
+
+\section{Remarks}
+The mechanism is general. Suppose a prime $q$ splits completely in both recurrences and all five roots are $d$-th powers modulo $q$ for some $d\ge2$ dividing $q-1$. Then the common period divides $(q-1)/d$, and $q\mid\gcd(L_n-1,P_n)$ already at $n=1+(q-1)/d$, well before $n=q$. Here $d=3$. Heuristically, a Chebotarev-type count predicts infinitely many such primes for each fixed small $d$. Continuing the computation shows the next records to be $3229$ at $n=538$, $9241$ at $n=1540$ and $94201$ at $n=1570$. What does survive is the trivial inequality $a(p)\ge p$ for primes $p$.

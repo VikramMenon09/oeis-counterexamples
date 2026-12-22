@@ -1,0 +1,28 @@
+{
+ "id": "A046385",
+ "title": "A counterexample to a finiteness conjecture of Pfoertner on palindromes with palindromic prime factors",
+ "short_title": "Palindromes with palindromic prime factors",
+ "msc": "11A63, 11A51",
+ "keywords": "palindrome, palindromic prime, factorization, digits, counterexample",
+ "abstract": "Let $a(n)$ be the smallest decimal palindrome with exactly $n$ prime factors, counted with multiplicity, all of them palindromic. Terms are known for $n\\le13$ and $n=15,16,20$, and Pfoertner conjectured that no others exist. We give an explicit 54-digit palindrome with exactly $17$ palindromic prime factors, so $a(17)$ exists. The same method shows that $a(14)$ and $a(21)$ exist.",
+ "refs": [
+  [
+   "A046385",
+   "OEIS Foundation Inc., \\emph{Smallest palindrome with exactly $n$ palindromic prime factors (counted with multiplicity), and no other prime factors}, entry A046385 in The On-Line Encyclopedia of Integer Sequences, P. De Geest, Jun 15 1998; conjecture of H. Pfoertner, Aug 13 2019."
+  ]
+ ],
+ "area": "Digits",
+ "conjecture_verbatim": "There are 3 more known terms: a(15)=405504, a(16)=40955904, a(20)=677707776. Any other terms would have at least 18 decimal digits. Conjecture: The sequence is finite and has no other terms than those shown here. - Hugo Pfoertner, Aug 13 2019",
+ "proposer": "Hugo Pfoertner",
+ "year": 2019,
+ "conjecture_tex": "Palindromes with exactly $n$ prime factors, all palindromic, exist only for $n\\le13$ and $n=15,16,20$.",
+ "counterexample_tex": "$40955904\\cdot(10^{46}+10^{33}+10^{23}+10^{13}+1)$ is a palindrome with exactly $17$ prime factors, all palindromic.",
+ "summary": "Only a handful of palindromes built entirely from palindromic primes were thought to exist for large numbers of factors. An explicit 54-digit palindrome with 17 palindromic prime factors shows the list was not complete.",
+ "verify_seconds": 0.3,
+ "listed_terms": 14,
+ "first_failure": "n = 17 (also n = 14 and n = 21)",
+ "oeis": "A046385",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "a 54-digit palindrome"
+}

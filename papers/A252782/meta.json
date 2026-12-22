@@ -1,0 +1,28 @@
+{
+ "id": "A252782",
+ "title": "Euler transforms of $n$-th powers grow like $3^{n^2/3}$: a conjectured constant corrected",
+ "short_title": "Growth of the Euler transform diagonal",
+ "msc": "05A16 (primary); 05A17, 11P82 (secondary)",
+ "keywords": "asymptotic enumeration, partitions, Euler transform, growth constant, OEIS A252782",
+ "abstract": "Let $a(n)$ be the coefficient of $x^n$ in $\\prod_{k\\ge1}(1-x^k)^{-k^n}$ (OEIS A252782). The entry conjectures that $a(n)^{1/n^{\\scriptstyle 2}}$ tends to $e^{1/e}=1.444667\\ldots$. We prove $3^{nm}/m^m\\le a(n)\\le2^{n-1}3^{n^{\\scriptstyle 2}/3}$ with $m=\\lfloor n/3\\rfloor$, so the limit is $3^{1/3}=1.442249\\ldots$ and the conjecture is false.",
+ "refs": [
+  [
+   "oeis252782",
+   "A.~P.~Heinz, \\emph{a(n) = n-th term of Euler transform of n-th powers}, The On-Line Encyclopedia of Integer Sequences, entry A252782 (2014)."
+  ]
+ ],
+ "area": "Partitions",
+ "conjecture_verbatim": "Conjecture: limit n->infinity a(n)^(1/n^2) = exp(exp(-1)) = 1.444667861... .",
+ "proposer": "Vaclav Kotesovec",
+ "year": 2016,
+ "conjecture_tex": "If $a(n)$ is the coefficient of $x^n$ in $\\prod_{k\\ge1}(1-x^k)^{-k^n}$, then $a(n)^{1/n^2}$ tends to $e^{1/e}=1.444667\\ldots$.",
+ "counterexample_tex": "The limit is $3^{1/3}=1.442249\\ldots$, and $a(n)^{1/n^2}<1.44466<e^{1/e}$ for every $n\\ge416$.",
+ "summary": "Count collections of coloured parts adding up to n, where a part k comes in k^n colours. The count grows like the cube root of 3 raised to the power n squared, not e^(1/e) as conjectured, because splitting n into threes gives the largest product.",
+ "verify_seconds": 10,
+ "listed_terms": "n = 0..15 (b-file to n = 80)",
+ "first_failure": "No finite failure exists for a limit claim; the true limit is 3^(1/3) = 1.44225, not 1.44467",
+ "oeis": "A252782",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong limit"
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OEISDisproofs.A071069_weak_conjecture_false",
+    "OEISDisproofs.A083020_conjecture_false",
+    "OEISDisproofs.A181595_conjecture3_false",
+    "OEISDisproofs.A051924_conjecture_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

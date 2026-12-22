@@ -1,0 +1,116 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[The limit of a(n)/n in OEIS A285429]{The frequency of 1 in the fixed point of 0 to 11, 1 to 100: a correction to a conjecture of Kimberling}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{68R15 (primary); 11B85 (secondary)}
+\keywords{substitution, morphic word, letter frequency, Perron-Frobenius, OEIS A285429}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the position of the $n$th letter $1$ in the fixed point of the substitution $0\to11$, $1\to100$ (OEIS A285429). Kimberling conjectured in 2017 that $a(n)/n$ tends to $1.781533\ldots$, given in closed form as $(82+\sqrt3)/47$. We prove that $a(n)/n$ tends to $(3+\sqrt{17})/4=1.780776\ldots$ instead, so the conjecture is false. The two constants differ by less than $0.001$, and the convergence is slow and oscillating, which explains why the numerical guess looked right.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $\sigma$ be the substitution on $\{0,1\}$ given by $\sigma(0)=11$ and $\sigma(1)=100$. Since $\sigma(1)$ begins with $1$, the words $\sigma^k(1)$ are prefixes of one another and converge to an infinite word
+\[
+w=\sigma^\infty(1)=1001111100100100100100\cdots,
+\]
+the unique fixed point of $\sigma$; this is \oeis{A285427}. Clark Kimberling's sequence \oeis{A285429} lists the positions of the letter $1$ in $w$:
+\[
+1,\ 4,\ 5,\ 6,\ 7,\ 8,\ 11,\ 14,\ 17,\ 20,\ 23,\ \dots
+\]
+The entry, from April 2017, states:
+
+\begin{conjecture}[Kimberling, 2017]
+$a(n)/n \to (82+\sqrt3)/47$.
+\end{conjecture}
+
+Here $(82+\sqrt3)/47=1.781533\ldots$. Kimberling stated many conjectures of this kind for morphic words, usually with a quadratic surd as the limit, and in the related entries the constants we checked are exactly right. For this substitution the constant is not. Because the limit is a statement about all large $n$, no single term refutes it; we prove that the limit has a different value.
+
+\section{The limit}
+
+Let $M=\begin{pmatrix}0&2\\2&1\end{pmatrix}$, so that column $j$ of $M$ counts the letters $0$ and $1$ in $\sigma(j)$. If $N(u)$ denotes the column vector of letter counts of a word $u$, then $N(\sigma(u))=MN(u)$. The characteristic polynomial of $M$ is $x^2-x-4$, with roots
+\[
+\lambda=\frac{1+\sqrt{17}}2\approx2.5616,\qquad \mu=\frac{1-\sqrt{17}}2\approx-1.5616,
+\]
+and the column vector $v$ with entries $2$ and $\lambda$ satisfies $Mv=\lambda v$, because $\lambda^2=\lambda+4$.
+
+\begin{theorem}\label{thm:main}
+The frequency of the letter $1$ in $w$ is $\lambda/(\lambda+2)$. Consequently
+\[
+\lim_{n\to\infty}\frac{a(n)}n=1+\frac2\lambda=\frac{3+\sqrt{17}}4=1.780776\ldots,
+\]
+which is smaller than $(82+\sqrt3)/47$. So the conjecture is false.
+\end{theorem}
+
+\begin{proof}
+\emph{Prefix decomposition.} Let $p$ be a nonempty prefix of $w$ and let $k\ge0$ be the least integer with $\abs p\le\abs{\sigma^{k+1}(1)}$. Since $\sigma^{k+1}(1)=\sigma^k(1)\,\sigma^k(0)\,\sigma^k(0)$, the prefix $p$ is $\sigma^k(u_k)\,p'$, where $u_k$ is a proper prefix of $\sigma(1)$ and $p'$ is a prefix of $\sigma^k(x)$ for a letter $x$. Repeating the argument inside $\sigma^k(x)=\sigma^{k-1}(\sigma(x))$ gives
+\[
+p=\sigma^k(u_k)\,\sigma^{k-1}(u_{k-1})\cdots\sigma^0(u_0),
+\]
+where every $u_i$ is a proper prefix of $\sigma(0)$ or $\sigma(1)$, so $\abs{u_i}\le2$.
+
+\emph{Counting.} Write $M^i=\lambda^iP+\mu^iQ$ with the spectral projections $P,Q$ of $M$, where $P$ maps onto the line spanned by $v$. Then
+\[
+N(p)=\sum_{i=0}^k M^iN(u_i)=\Bigl(\sum_{i=0}^k\lambda^i\alpha_i\Bigr)v+\sum_{i=0}^k\mu^iQN(u_i),
+\]
+with bounded scalars $\alpha_i\ge0$. The second sum is $O(\abs\mu^k)$. By the choice of $k$, $\abs p>\abs{\sigma^k(1)}\ge c\lambda^k$ for some $c>0$, since $M$ has positive square and $\abs{\sigma^k(1)}$ grows like $\lambda^k$. Dividing by $\abs p$ shows that $N(p)/\abs p$ equals $v/(2+\lambda)$ up to an error $O((\abs\mu/\lambda)^k)$, which tends to $0$. So the proportion of $1$s in long prefixes tends to $\lambda/(\lambda+2)$.
+
+\emph{The limit of $a(n)/n$.} The prefix of length $a(n)$ contains exactly $n$ ones, so $n/a(n)\to\lambda/(\lambda+2)$ and $a(n)/n\to1+2/\lambda$. Finally $2/\lambda=4/(1+\sqrt{17})=(\sqrt{17}-1)/4$, giving $(3+\sqrt{17})/4$.
+
+\emph{Comparison.} The inequality $(3+\sqrt{17})/4<(82+\sqrt3)/47$ is equivalent to $47\sqrt{17}<187+4\sqrt3$. Squaring (both sides positive) gives $37553<35017+1496\sqrt3$, that is $2536<1496\sqrt3$, and squaring again gives $6431296<6714048$, which is true.
+\end{proof}
+
+The two constants differ by about $7.6\times10^{-4}$. Along the prefixes $\sigma^k(1)$ the ratio $r_k=\abs{\sigma^k(1)}/o_k$ is a rational number we can compute exactly, where $o_k$ is the number of $1$s in $\sigma^k(1)$:
+\[
+r_{12}=\tfrac{88271}{49661}=1.77747\ldots,\quad r_{13}=\tfrac{226203}{126881}=1.78280\ldots,\quad r_{15}=\tfrac{1484099}{833049}=1.78153\ldots
+\]
+For even $k\ge2$ the word $\sigma^k(1)$ ends in $1$, so $a(o_k)=\abs{\sigma^k(1)}$ and $r_k$ is a value of $a(n)/n$. The ratios alternate around $(3+\sqrt{17})/4$, and for every $k\ge14$ they lie below $(82+\sqrt3)/47$.
+
+\section{Verification}
+
+The script in the appendix uses two methods.
+\begin{enumerate}[nosep]
+\item \emph{Words.} It builds $\sigma^k(1)$ letter by letter up to length about $4\times10^5$, checks that each is a prefix of the next, and reproduces all $64$ listed terms.
+\item \emph{Matrix.} It computes the letter counts of $\sigma^k(1)$ for $k<80$ from $M$, checks them against the words where both exist, and tests exactly, with rational arithmetic and integer squaring, that $r_k$ lies below $(3+\sqrt{17})/4$ for even $k$, above it for odd $k$, and below $(82+\sqrt3)/47$ for all $14\le k<80$.
+\end{enumerate}
+It also checks the two-step comparison of the constants with integers. It runs in under a second.
+
+\section{Remarks}
+
+The conjectured constant is an excellent numerical fit. Because $\abs\mu/\lambda\approx0.61$, the ratio $a(n)/n$ oscillates around its limit and settles only slowly: $a(10^5)/10^5=1.7807$, while near $n=10^6$ we found values above $1.7816$. An estimate made from a table of a few thousand terms cannot tell the two constants apart. The exact value follows from the Perron--Frobenius eigenvector of the substitution matrix, as for the other substitutions in this family. The neighbouring conjectures we checked, such as those in \oeis{A285619} and \oeis{A285659}, give exactly the eigenvector value.
+
+The companion entry \oeis{A285428}, the positions of $0$ in $w$, carries the conjecture that its terms satisfy $a(n)/n\to(61-\sqrt3)/26=2.279536\ldots$. By Theorem~\ref{thm:main} the frequency of $0$ is $2/(\lambda+2)$, so that limit is in fact $(\lambda+2)/2=(5+\sqrt{17})/4=2.280776\ldots$, and the companion conjecture fails for the same reason.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis285429} C.~Kimberling, \emph{Positions of 1 in A285427; complement of A285428}, The On-Line Encyclopedia of Integer Sequences, entry A285429 (2017).
+\bibitem{oeis285427} C.~Kimberling, \emph{Fixed point of the morphism 0 to 11, 1 to 100}, The On-Line Encyclopedia of Integer Sequences, entry A285427 (2017).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A289129: A fixed word without letter frequencies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A289004.html">Previous</a><a href="A332102.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A fixed word without letter frequencies: a counterexample to a conjecture of Kimberling</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $a(n)$ is the position of the $n$-th $0$ in the infinite word fixed by the replacements $00\to0010$, $01\to011$, $10\to010$, then $a(n)/n$ tends to $5/2$.</p><p class="by">Clark Kimberling, 2017, in <a href="https://oeis.org/A289129">A289129</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For $n=3\cdot2^m-1$ the ratio $a(n)/n$ tends to $7/3$, while for $n=4\cdot2^m-1$ it tends to $5/2$, so there is no limit.</p></section></div>
+<p class="tex sum">The zeros in an infinite word built by a replacement rule were expected to have a fixed average spacing of 5/2. The word is actually made of longer and longer stretches of two different patterns, so the average spacing keeps swinging between 7/3 and 5/2 and never settles.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A289129.pdf">Open the PDF</a><a href="../pdf/A289129.pdf" download>Download</a><a href="../code/A289129.py" download>Download the checking program</a></p>
+<object data="../pdf/A289129.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A289129.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A289129, Kimberling 2017): the n-th position a(n) of 0 in the
+# fixed word of 00-&gt;0010, 01-&gt;011, 10-&gt;010 satisfies a(n)/n -&gt; 5/2.
+# In fact a(n)/n -&gt; 5/2 and a(n)/n -&gt; 7/3 along two subsequences: no limit exists.
+from fractions import Fraction as F
+DATA = [1, 2, 4, 5, 7, 8, 11, 12, 14, 16, 18, 19, 22, 25, 28, 29, 31, 33, 35, 37, 39,
+        41, 43, 44, 47, 50, 53, 56, 59, 62, 65, 66, 68, 70, 72, 74, 76, 78, 80, 82,
+        84, 86, 88, 90, 92, 94, 96, 97, 100, 103, 106, 109, 112, 115, 118, 121, 124,
+        127, 130, 133, 136, 139]
+RULE = {&quot;00&quot;: &quot;0010&quot;, &quot;01&quot;: &quot;011&quot;, &quot;10&quot;: &quot;010&quot;}
+
+def step(w):                 # Mathematica StringReplace: left to right, no overlap
+    out, i = [], 0
+    while i &lt; len(w):
+        t = RULE.get(w[i:i + 2])
+        if t: out.append(t); i += 2
+        else: out.append(w[i]); i += 1
+    return &quot;&quot;.join(out)
+
+# Method 1: iterate the mapping
+w = [&quot;00&quot;]
+for n in range(27):
+    w.append(step(w[-1]))
+    assert w[-1].startswith(w[-2])
+zeros = [i + 1 for i, c in enumerate(w[-1]) if c == &quot;0&quot;]
+assert zeros[:len(DATA)] == DATA and zeros[9999] == 24058
+
+# Method 2: blocks.  w_3 = 00100100110, then append (01)^k 0 and (011)^k 0, k = 2^m-1
+v, lens, nz = &quot;00100100110&quot;, {3: 11}, {3: 7}
+for m in range(2, 14):
+    k = 2**m - 1
+    for n, b in ((2*m, &quot;01&quot;), (2*m + 1, &quot;011&quot;)):
+        v += b * k + &quot;0&quot;
+        assert v == w[n]
+        lens[n], nz[n] = len(v), v.count(&quot;0&quot;)
+
+# closed forms of the theorem, and a(#zeros) = length because every word ends in 0
+for m in range(2, 14):
+    assert (lens[2*m], nz[2*m]) == (7*2**m - 3*m - 4, 3*2**m - 1)
+    assert (lens[2*m+1], nz[2*m+1]) == (10*2**m - 3*m - 6, 4*2**m - 1)
+    for n in (2*m, 2*m + 1):
+        assert zeros[nz[n] - 1] == lens[n]
+for m in (5, 9, 13):
+    x, y = nz[2*m], nz[2*m+1]
+    print(&quot;n = %d: a(n)/n = %.6f    n = %d: a(n)/n = %.6f&quot;
+          % (x, zeros[x-1] / x, y, zeros[y-1] / y))
+m = 200
+print(&quot;limits:&quot;, float(F(7*2**m - 3*m - 4, 3*2**m - 1)), float(F(10*2**m - 3*m - 6, 4*2**m - 1)))
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

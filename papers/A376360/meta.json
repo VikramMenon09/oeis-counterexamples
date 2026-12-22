@@ -1,0 +1,32 @@
+{
+ "id": "A376360",
+ "title": "A gap of twelve in the positions of greedy square representations ending in 3",
+ "short_title": "A gap of 12 in A376360",
+ "msc": "11B83, 11A63, 11Y55",
+ "keywords": "greedy representation, sums of squares, mixed radix, gaps, counterexample",
+ "abstract": "Write each positive integer greedily as a sum of squares, recording how often each square $j^2$ is used, and let $a(n)$ list the integers whose count for $1^2$ equals $3$. Kimberling's OEIS entry conjectures that the gaps $a(n+1)-a(n)$ take exactly the values $4,\\dots,11,13$. We show that $a(65603)=336391$ and $a(65604)=336403$, so the gap $12$ occurs. Gaps $14$ and $16$ occur later.",
+ "refs": [
+  [
+   "oeis",
+   "C. Kimberling, Sequence A376360: Positions of numbers in A007961 that end in 3, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A376360}."
+  ],
+  [
+   "a007961",
+   "Sequence A007961: $n$ written in a certain base of squares, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A007961}."
+  ]
+ ],
+ "area": "Digits",
+ "conjecture_verbatim": "Conjecture: {a(n+1) - a(n) : n >= 1} = {4,5,6,7,8,9,10,11,13}. It has been checked that a(n+1) - a(n) is not 12 for 1<=n<=300000.",
+ "proposer": "Clark Kimberling",
+ "year": 2024,
+ "conjecture_tex": "Subtract the largest square from $k$, and repeat until less than $4$ is left. The gaps between consecutive $k$ that leave $3$ are exactly $4,5,6,7,8,9,10,11,13$.",
+ "counterexample_tex": "$336391$ and $336403=580^2+3$ are consecutive numbers that leave $3$, so the gap $12$ occurs.",
+ "summary": "Every whole number can be written greedily as a sum of squares, largest first. Among the numbers whose leftover count of 1s is 3, the spacing was conjectured never to be 12. It is 12 between 336,391 and 336,403.",
+ "verify_seconds": 0.3,
+ "listed_terms": 56,
+ "first_failure": "n = 65603",
+ "oeis": "A376360",
+ "listed_n": 288,
+ "fail_n": 336403,
+ "fail_label": null
+}

@@ -1,0 +1,36 @@
+{
+ "id": "A079063",
+ "title": "A disproof of Cloitre's conjecture that the Andrica gap count grows like the square root of the index",
+ "short_title": "Cloitre's sqrt(n) conjecture fails",
+ "msc": "11N05 (primary); 11A41 (secondary)",
+ "keywords": "primes in short intervals, Andrica's conjecture, Brun--Titchmarsh inequality, prime gaps",
+ "abstract": "Let $a(n)$ be the least $k$ with $\\sqrt{p_{n+k}}-\\sqrt{p_n}>1$ (OEIS A079063). Cloitre conjectured in 2003 that $a(n)>0.4\\sqrt n$ for all large $n$, with $\\limsup a(n)/\\sqrt n\\approx0.75$ and $\\liminf a(n)/\\sqrt n\\approx0.46$. We show that $a(n)/\\sqrt n\\to0$, indeed $a(n)\\le 9\\sqrt n/\\sqrt{\\log n}$ for $n\\ge26$, so all three statements are false. An explicit instance: for $p_n=10^{13}+37$ one has $a(n)=211568<0.37\\sqrt n$.",
+ "refs": [
+  [
+   "oeis79063",
+   "B.~Cloitre, \\emph{Least $k$ such that $\\sqrt{\\mathrm{prime}(n+k)}-\\sqrt{\\mathrm{prime}(n)}>1$}, The On-Line Encyclopedia of Integer Sequences, entry A079063 (2003)."
+  ],
+  [
+   "mv73",
+   "H.~L.~Montgomery and R.~C.~Vaughan, \\emph{The large sieve}, Mathematika 20 (1973), 119--134."
+  ],
+  [
+   "rs62",
+   "J.~B.~Rosser and L.~Schoenfeld, \\emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. 6 (1962), 64--94."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: there is a constant c>0 such that for n large enough, a(n)>c*sqrt(n) and we can take c=0.4. More precisely, there are 2 constants A and B such that A=lim sup n ->infinity a(n)/sqrt(n) exists = 0.75....; B=lim inf n ->infinity a(n)/sqrt(n) exists =0.46....",
+ "proposer": "Benoit Cloitre",
+ "year": 2003,
+ "conjecture_tex": "Let $a(n)$ be the least $k$ with $\\sqrt{p_{n+k}}-\\sqrt{p_n}>1$, where $p_n$ is the $n$th prime. For large $n$, $a(n)>0.4\\sqrt n$, with $\\limsup a(n)/\\sqrt n=0.75\\ldots$ and $\\liminf a(n)/\\sqrt n=0.46\\ldots$.",
+ "counterexample_tex": "$a(n)/\\sqrt n\\to0$. For example, if $p_n=10^{13}+37$ then $a(n)=211568<0.37\\sqrt n$.",
+ "summary": "Starting from the n-th prime, count how many primes you pass before the square root has grown by 1. This count was conjectured to grow like the square root of n, but a classical bound on primes in short intervals shows it grows more slowly, by a factor of about the square root of log n.",
+ "verify_seconds": 31,
+ "listed_terms": "n = 1..104",
+ "first_failure": "a(n) < 0.4 sqrt(n) at n = pi(10^13)+1 (a(n) = 211568); no failure for n <= 5*10^6; the least failure was not determined",
+ "oeis": "A079063",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong growth rate"
+}

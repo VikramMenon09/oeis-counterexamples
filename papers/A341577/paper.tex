@@ -1,0 +1,84 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Near-integer products of logarithms]{A better near-integer product of logarithms: a counterexample to a conjecture of Paulovic}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11J25, 11Y60, 65G30}
+\keywords{logarithms, near-integers, Diophantine approximation, interval arithmetic, counterexample}
+\begin{document}
+\begin{abstract}
+For integers $a,b>1$ let $c$ be the distance from $\log a\log b$ to the nearest integer and $d=c/\abs{c-1/(ab)}$. Paulovic conjectured, in sequence A341577, that $d$ is smallest at $(a,b)=(658,1398)$, where $d=0.002595\ldots$. We show that $a=3$ and $b=306122684745179089832222075$, the integer nearest to $e^{67/\log 3}$, give $d=0.000575\ldots$. The inequality is certified with exact rational interval bounds for the logarithms and checked again in ball arithmetic.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For integers $a,b>1$ put
+\[ x(a,b)=\log a\,\log b,\qquad c(a,b)=\abs{x-\operatorname{round}(x)},\qquad d(a,b)=\frac{c}{\abs{c-1/(ab)}} . \]
+The quantity $c$ measures how close the product of two logarithms is to an integer, and $d$ compares that distance with $1/(ab)$. When $c$ is much smaller than $1/(ab)$ we have $d\approx abc$, so a small $d$ means a near-integer that is unusually good for the size of $a$ and $b$.
+
+Sequence \oeis{A341577}, contributed by Michal Paulovic on February 14, 2021, gives the decimal expansion of $\log 658\cdot\log 1398=46.99999999718600266\ldots$, a near-integer close to $47$. Its comments state \cite{oeis}:
+\begin{quote}
+``Conjecture: If a, b are integers > 1, x = log(a) * log(b), c = abs(x - round(x)), d = c / abs(c - 1 / (a * b)), then d is at minimum for a = 658 and b = 1398.''
+\end{quote}
+\begin{conjecture}[Paulovic, 2021]
+For all integers $a,b>1$ we have $d(a,b)\ge d(658,1398)$.
+\end{conjecture}
+\noindent Here $c(658,1398)=2.81399733\ldots\cdot10^{-9}$, $1/(658\cdot1398)=1.08709359\ldots\cdot10^{-6}$ and
+\[ d(658,1398)=0.0025952691105\ldots . \]
+
+\section{The counterexample}
+\begin{theorem}
+Let $a=3$ and $b=306122684745179089832222075$. Then
+\[ \log 3\,\log b=67+6.26611901401\ldots\cdot10^{-31},\qquad d(3,b)=0.000575791697944\ldots<d(658,1398). \]
+Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+The integer $b$ is the nearest integer to
+\[ e^{67/\log 3}=306122684745179089832222074.99982539\ldots, \]
+so $\log 3\log b$ is very close to $67$. We have
+\[ ab=918368054235537269496666225 \]
+and $1/(ab)=1.08888805026\ldots\cdot10^{-27}$. The program in the appendix encloses $\log 3$, $\log b$, $\log 658$ and $\log 1398$ in intervals with rational endpoints of width below $10^{-110}$, using
+\[ \log n=k\log 2+2\operatorname{artanh}\frac{r-1}{r+1},\qquad r=n/2^k\in[1,2),\qquad \log 2=2\operatorname{artanh}\tfrac13, \]
+with the series $\operatorname{artanh}t=\sum_{j\ge0}t^{2j+1}/(2j+1)$ truncated after its terms fall below $10^{-120}$ and the tail bounded by the last omitted term times $1/(1-t^2)\le 9/8$. All operations are on exact rationals. The resulting intervals give $\operatorname{round}(x)=67$, $0<c(3,b)<1/(3b)$ and
+\[ 0.00057579169794<d(3,b)<0.00057579169795, \]
+while $\operatorname{round}(\log 658\log 1398)=47$ and $d(658,1398)>0.0025952691105$. So $d(3,b)<d(658,1398)$, by a factor of about $4.5$.
+\end{proof}
+
+\section{Verification}
+The appendix program does the interval computation described in the proof. As a check on the implementation it first reproduces all $97$ listed decimal digits of $\log 658\log 1398$ from the same rational enclosures, asserting that the floor of $10^{95}x$ is the same at both ends of the interval. As a second, independent method it recomputes both values of $d$ in ball arithmetic with the Arb library (through python-flint) at $400$ bits and checks the same inequality. The run takes about $0.1$ seconds.
+
+We did not prove that this pair is the smallest counterexample. Two searches in ball arithmetic give partial information. For each $2\le a\le 59$ and each $m<700$ we took $b$ to be the nearest integer to $e^{m/\log a}$ and computed $d(a,b)$ whenever a cheap first test allowed $d<0.004$; the first pair found with $d<d(658,1398)$ is the one in the theorem, so we found no smaller $b$ for any $a\le59$; the first test is heuristic, so this is not a proof that none exists. The same search found $d(11,b)=0.0021867\ldots$ with $m=268$ and a $49$-digit $b$, and $d(52,b)=0.000879\ldots$ with $m=324$ and a $36$-digit $b$. A search over $2\le a\le b$ with $a<3\cdot10^5$ and $b\le10^{12}$ found no pair with $d\le d(658,1398)$ other than $(658,1398)$ itself, which explains why the conjecture looked plausible.
+
+\section{Remarks}
+The following heuristic, which we have not made rigorous, suggests that counterexamples are not rare. Fix $a$ and $m$ and let $b$ be the integer nearest to $y=e^{m/\log a}$. Then $c\approx\log a\,\abs{b-y}/y$ and $d\approx abc\approx a\log a\,\abs{b-y}$. If $\abs{b-y}$ behaves like a uniform variable on $[0,\frac12]$, the chance that $d<\delta$ is about $2\delta/(a\log a)$. For $a=3$ and $\delta=d(658,1398)$ this is about $1/600$ for each $m$, and summing over $m$ gives infinitely many expected counterexamples with $a=3$ alone. The pair $(658,1398)$ is exceptional only among small $b$, where there are few chances.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} M. Paulovic, Sequence A341577: Decimal expansion of log(658) * log(1398), in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A341577}.
+\bibitem{arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Transactions on Computers} 66 (2017), 1281--1292.
+\end{thebibliography}
+\end{document}

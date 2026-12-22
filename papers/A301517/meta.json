@@ -1,0 +1,28 @@
+{
+ "id": "A301517",
+ "title": "A composite square ratio of divisor sums: a counterexample to a conjecture of Lagneau",
+ "short_title": "Square ratios of divisor sums",
+ "msc": "11A25, 11Y70, 11B83",
+ "keywords": "sum of divisors, squarefree divisors, perfect squares, counterexample",
+ "abstract": "For a positive integer $k$ let $r(k)$ be the sum of the nonsquarefree divisors of $k$ divided by the sum of its squarefree divisors. Sequence A301517 lists the $k$ for which $r(k)$ is a positive integer, and Lagneau conjectured that whenever $r(k)$ is a perfect square it is the square of a prime. We show that $k=19773000=2^3\\cdot3^2\\cdot5^3\\cdot13^3$ gives $r(k)=71824=268^2$ with $268=2^2\\cdot67$. A search of all $k\\le3\\cdot10^7$, done twice by different programs, shows that this is the only exception in that range.",
+ "refs": [
+  [
+   "oeis",
+   "M. Lagneau, Sequence A301517: Numbers whose ratio (sum of nonsquarefree divisors)/(sum of squarefree divisors) is a positive integer, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A301517}."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: if r = A162296(a(n)) / A048250(a(n)) is a perfect square, r belongs to A001248.",
+ "proposer": "Michel Lagneau",
+ "year": 2018,
+ "conjecture_tex": "Let $r(k)$ be the sum of the nonsquarefree divisors of $k$ over the sum of the squarefree ones. When $r(k)$ is a perfect square, its square root is prime.",
+ "counterexample_tex": "For $k=19773000=2^3\\cdot3^2\\cdot5^3\\cdot13^3$ the ratio is $71824=268^2$, and $268=2^2\\cdot67$.",
+ "summary": "For numbers whose 'nonsquarefree' divisors add up to a whole multiple of the 'squarefree' ones, that multiple was conjectured to be the square of a prime whenever it is a square at all. At k = 19,773,000 the multiple is 268 squared, and 268 is not prime.",
+ "verify_seconds": 0.1,
+ "listed_terms": 54,
+ "first_failure": "k = 19773000",
+ "oeis": "A301517",
+ "listed_n": 520,
+ "fail_n": 19773000,
+ "fail_label": null
+}

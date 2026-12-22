@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A103225: A bound for a Gaussian totient</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A088276.html">Previous</a><a href="A072872.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A counterexample to a conjectured bound of McEachen for a Gaussian totient function</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">$a(n)&lt;\pi n^2$ for all $n\ge1$, where $a(n)$ counts Gaussian integers $z$ with $|z|&lt;n$ coprime to $n$.</p><p class="by">Bill McEachen, 2025, in <a href="https://oeis.org/A103225">A103225</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">$a(6203)=120879728&gt;\pi\cdot6203^2=120879717.12\ldots$</p></section></div>
+<p class="tex sum">Counting Gaussian integers coprime to n inside a circle of radius n seemed never to exceed the area of the circle. At n = 6203 the count is larger than the area by almost 11.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 49; fails at 6,203"><i class="seen" style="width:9.94%"></i><i class="held" style="width:22.31%"></i></div><b>6,203</b><p class="by">Terms listed in the OEIS reach 49. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A103225.pdf">Open the PDF</a><a href="../pdf/A103225.pdf" download>Download</a><a href="../code/A103225.py" download>Download the checking program</a></p>
+<object data="../pdf/A103225.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A103225.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Counterexample to the conjecture of McEachen in OEIS A103225: a(n) &lt; Pi*n^2, where
+# a(n) = number of Gaussian integers z with |z| &lt; n and gcd(n, z) = 1.
+from math import isqrt
+import numpy as np
+DATA = [1, 4, 24, 24, 44, 48, 144, 96, 224, 96, 372, 192, 444, 304, 404, 392, 792, 448, 1124, 408, 1200,
+        752, 1648, 808, 1240, 896, 2036, 1200, 2440, 800, 2996, 1600, 3008, 1592, 2404, 1808, 4056, 2256,
+        3616, 1600, 4992, 2400, 5784, 3008, 3604, 3304, 6916, 3224, 7376]
+def totient_disc(n):
+    # definition: gcd(n, z) = 1 iff no Gaussian prime divides both; test by Euclid in Z[i]
+    def coprime(a, b):
+        while b != (0, 0):
+            q = b[0]**2 + b[1]**2
+            u, v = a[0]*b[0] + a[1]*b[1], a[1]*b[0] - a[0]*b[1]
+            u, v = (2*u + q) // (2*q), (2*v + q) // (2*q)
+            a, b = b, (a[0] - u*b[0] + v*b[1], a[1] - u*b[1] - v*b[0])
+        return a[0]**2 + a[1]**2 == 1
+    return sum(coprime((n, 0), (x, y)) for x in range(1-n, n) for y in range(1-n, n) if x*x + y*y &lt; n*n)
+assert [totient_disc(n) for n in range(1, 31)] == DATA[:30]
+
+N = 6203
+assert N % 4 == 3 and all(N % d for d in range(2, isqrt(N) + 1))   # Gaussian prime
+# Method 1: count the open disc row by row, remove z = 0
+rows = sum(2*isqrt(N*N - 1 - x*x) + 1 for x in range(1-N, N))
+# Method 2: Jacobi two-square theorem, sum of r_2(m) for m &lt; N^2
+R = N*N - 1
+m = np.arange(0, R // 4 + 1, dtype=np.int64)
+jac = 1 + 4*int((R // (4*m + 1) - R // (4*m + 3)).sum())
+assert rows == jac == 120879729
+# Pi &lt; 3.1415926536
+assert (rows - 1) * 10**10 &gt; 31415926536 * N * N
+print(&quot;a(6203) =&quot;, rows - 1, &quot;&gt; Pi*6203^2 =&quot;, 3.141592653589793 * N * N)
+
+# First failure: G[k] = number of z with |z|^2 &lt;= k. If n is not a prime 3 mod 4 it has a
+# Gaussian prime divisor of norm q, so a(n) &lt;= G(n^2-1) - G((n^2-1)//q).
+G = np.zeros(N*N, dtype=np.int32)
+for x in range(N):
+    y = np.arange(0, isqrt(N*N - 1 - x*x) + 1, dtype=np.int64)
+    w = np.full(len(y), 4 if x else 2, dtype=np.int32); w[0] //= 2
+    G[x*x + y*y] += w
+G = np.cumsum(G, dtype=np.int64)
+assert G[-1] == rows
+for n in range(1, N):
+    p = next((d for d in range(2, isqrt(n) + 1) if n % d == 0), n)
+    if n == 1: bound = 1
+    elif p % 4 == 3 and p == n: bound = int(G[n*n-1]) - 1
+    else: bound = int(G[n*n-1] - G[(n*n-1) // (p*p if p % 4 == 3 else p)])
+    assert bound * 10**10 &lt; 31415926535 * n * n, n
+    if n &lt;= len(DATA): assert DATA[n-1] &lt;= bound
+print(&quot;no failure for n &lt; 6203&quot;)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

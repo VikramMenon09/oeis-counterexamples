@@ -1,0 +1,46 @@
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the least positive integer $k$ such that $i/\gcd(i,k)$ is $1$ or a prime power for every $i=1,\dots,n$. This is sequence \oeis{A307616}, due to Jack Zhang \cite{oeis}. The entry lists $69$ terms:
+\[1,1,1,1,1,2,\dots,2,4,4,4,6,\dots,6,12,\dots,12,60,\dots,60,120,\dots,120,360,\dots,360 .\]
+The value changes at $n=6,12,15,20,35,56,63$. Let $g(m)$ be $m$ divided by the largest prime power dividing $m$, which is sequence \oeis{A284600} \cite{pp}. The entry contains the following conjecture of Charlie Neder (June 10, 2019).
+\begin{conjecture}
+For $n\ge20$, $a(n)=a(n-1)\cdot g\bigl(a(n-1)/\gcd(a(n-1),n)\bigr)$.
+\end{conjecture}
+\noindent As printed, the formula contains a slip. It gives $a(20)=6\cdot g(3)=6$, but $a(20)=12$. The formula
+\begin{equation}\label{eq:rec}
+a(n)=a(n-1)\cdot g\bigl(n/\gcd(a(n-1),n)\bigr)
+\end{equation}
+agrees with all listed terms from $n=20$ on, and it is clearly what was meant: if $a(n-1)$ fails at $i=n$, multiply it by the least number that repairs the failure. Our counterexample does not depend on the reading. Since $g$ takes integer values, either formula implies that $a(n-1)$ divides $a(n)$ for all $n\ge20$.
+
+\section{The counterexample}
+For a prime $p$ let $v_p$ be the exponent of $p$, and for a given $k$ put $x_p=p^{v_p(k)+1}$, the least power of $p$ that does not divide $k$.
+\begin{lemma}\label{lem}
+The number $k$ has the required property for $n$ if and only if $x_px_q>n$ for all pairs of distinct primes $p,q$.
+\end{lemma}
+\begin{proof}
+The prime $p$ divides $i/\gcd(i,k)$ exactly when $v_p(i)>v_p(k)$, that is, when $x_p\mid i$. So $k$ fails exactly when some $i\le n$ is divisible by $x_p$ and $x_q$ for two distinct primes. The least such $i$ is $x_px_q$.
+\end{proof}
+\begin{theorem}\label{thm:main}
+We have $a(76)=360$ and $a(77)=840$. Hence $a(76)$ does not divide $a(77)$, and the conjecture is false, both as printed and in the form \eqref{eq:rec}.
+\end{theorem}
+\begin{proof}
+\emph{The two values are admissible.} For $k=360=2^3\cdot3^2\cdot5$ we have $x_2=16$, $x_3=27$, $x_5=25$, $x_7=7$, and $x_p=p\ge11$ for the other primes. The two smallest of these are $7$ and $11$, and $7\cdot11=77>76$. For $k=840=2^3\cdot3\cdot5\cdot7$ we have $x_2=16$, $x_3=9$, $x_5=25$, $x_7=49$, and $x_p=p\ge11$ otherwise. The two smallest are $9$ and $11$, and $9\cdot11=99>77$.
+
+\emph{Nothing smaller works.} Let $k$ be admissible for $n=76$ or $n=77$. Then it is admissible for $76$, so $x_px_q>76$ for all $p\ne q$.
+
+(i) Suppose $7\nmid k$, so $x_7=7$. Then $x_p\ge11$ for all $p\ne7$. This gives $x_2\ge16$, $x_3\ge27$, $x_5\ge25$, so $360\mid k$ and $k\ge360$. If moreover $n=77$, then $11\mid k$ because $7\cdot11$ is not greater than $77$, and so $k\ge360\cdot11=3960$.
+
+(ii) Suppose $7\mid k$ and $11\nmid k$, so $x_{11}=11$. Then $x_p\ge7$ for $p=2,3,5$, which gives $x_2\ge8$, $x_3\ge9$, $x_5\ge25$. The choice $x_2=8$, $x_3=9$ is impossible because $8\cdot9=72$. So either $x_2\ge16$, and $k\ge8\cdot3\cdot5\cdot7=840$, or $x_3\ge27$, and $k\ge4\cdot9\cdot5\cdot7=1260$.
+
+(iii) Suppose $77\mid k$. If $13\mid k$, then $k\ge1001$. Otherwise $x_{13}=13$, so $x_p\ge6$ for $p=2,3,5$, hence $x_2\ge8$, $x_3\ge9$, $x_5\ge25$ and $k\ge4\cdot3\cdot5\cdot77=4620$.
+
+For $n=76$ the least possible value is therefore $360$, and for $n=77$ it is $840$.
+\end{proof}
+At $n=77$ formula \eqref{eq:rec} predicts $360\cdot g(77)=360\cdot7=2520$. This number is admissible, but it is three times too large.
+
+\section{Verification}
+The program in the appendix computes $a(n)$ for $n\le98$ in two ways, with integers only. \emph{Method A} applies the definition and tests $k=1,2,3,\dots$ in turn for every $n$. \emph{Method B} uses Lemma~\ref{lem}. It runs a branch-and-bound search over the exponents $v_p(k)$ for the primes $p\le n$. The two methods agree for $2\le n\le98$, and Method A reproduces the $69$ listed terms. The program also checks that \eqref{eq:rec} holds for $20\le n\le76$, so $n=77$ is its first failure. The run takes about $0.1$ seconds.
+
+\section{Remarks}
+Lemma~\ref{lem} shows that at most one $x_p$ can be $\le\sqrt n$. For $n=76$ it pays to let $7$ be the exceptional prime, at the price that every other $x_p$ must exceed $76/7$. This forces $x_3=27$. At $n=77=7\cdot11$ this would need $x_{11}=121$ as well. It is cheaper to have no exceptional prime, and then $x_3=9>\sqrt{77}$ is enough. So a factor $7$ is gained and a factor $3$ is lost. The rule \eqref{eq:rec} cannot lose a factor.
+
+The same thing already happens at $n=15$, where $a(14)=4$ and $a(15)=6$. This may be why the conjecture was stated only for $n\ge20$. It happens again later. A computation based on Lemma~\ref{lem}, which is not part of the appendix, finds that $a(n-1)\nmid a(n)$ for exactly the values $n=15,77,221,667,725,1147,2491$ with $n<3000$.

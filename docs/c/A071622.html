@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A071622: Parity of the integer part of $(4/3)^k$</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A319927.html">Previous</a><a href="A160268.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">On the parity of $\lfloor (4/3)^k\rfloor$: a counterexample to a conjecture of Cloitre</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">For every $n&gt;2300$, $-\sum_{k=1}^n(-1)^{\lfloor(4/3)^k\rfloor}&gt;(\log n)^2$.</p><p class="by">Benoit Cloitre, 2002, in <a href="https://oeis.org/A071622">A071622</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">At $n=16954$ the sum is $94$, below $(\log n)^2=94.8\ldots$</p></section></div>
+<p class="tex sum">Among the whole-number parts of powers of 4/3, odd values seemed to stay ahead of even ones by a growing margin. The lead drops below the conjectured margin at n = 16,954 and disappears at n = 18,966.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 91; fails at 16,954"><i class="seen" style="width:11.52%"></i><i class="held" style="width:24.88%"></i></div><b>16,954</b><p class="by">Terms listed in the OEIS reach 91. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A071622.pdf">Open the PDF</a><a href="../pdf/A071622.pdf" download>Download</a><a href="../code/A071622.py" download>Download the checking program</a></p>
+<object data="../pdf/A071622.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A071622.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A071622): a(n) = -Sum_{k&lt;=n} (-1)^floor((4/3)^k) &gt; log(n)^2 for n &gt; 2300.
+from fractions import Fraction
+
+DATA = [1,2,1,2,1,2,3,4,5,6,7,8,7,6,5,6,7,8,7,8,7,6,7,6,5,6,5,6,7,8,7,6,7,8,
+        7,6,5,6,7,8,9,10,11,12,11,10,9,10,11,10,9,8,7,8,7,8,7,8,9,10,9,8,9,8]
+N = 19000
+
+def parities_direct(N):                    # floor(4^k / 3^k) with exact big integers
+    p = q = 1
+    for k in range(1, N + 1):
+        p *= 4; q *= 3
+        yield (p // q) &amp; 1
+
+def parities_carry(N):                     # f_k and r_k with 4^k = f_k 3^k + r_k
+    f, r, q = 1, 0, 1
+    for k in range(1, N + 1):
+        c, r = divmod(4*r, q)              # 4^(k+1) = (4f + c) 3^k + r
+        f, e = divmod(4*f + c, 3)
+        r += e*q; q *= 3
+        yield f &amp; 1
+
+def walk(par):
+    s, out = 0, []
+    for b in par:
+        s += 1 if b else -1
+        out.append(s)
+    return out
+
+def ln2_bounds(n, terms=60):               # rational bounds for log(n), n &lt; 2^15
+    def atanh_series(x):                   # 2*atanh(x) = log((1+x)/(1-x))
+        t = 2*sum(x**(2*i+1)/(2*i+1) for i in range(terms))
+        return t, t + 2*x**(2*terms+1)/((2*terms+1)*(1 - x*x))
+    m = n.bit_length()
+    lo2, hi2 = atanh_series(Fraction(1, 3))
+    y = Fraction(2**m, n)                  # 1 &lt; y &lt;= 2
+    lo, hi = atanh_series((y - 1)/(y + 1))
+    return m*lo2 - hi, m*hi2 - lo
+
+a = walk(parities_direct(N))
+assert a[:len(DATA)] == DATA
+assert a == walk(parities_carry(N))
+n = 16954
+lo, hi = ln2_bounds(n)
+print(&quot;a(16954) =&quot;, a[n-1], &quot;  log(16954)^2 &gt;&quot;, float(lo**2))
+assert a[n-1] == 94 and lo**2 &gt; Fraction(948, 10) &gt; 94
+# minimality: a(m) &gt; log(m)^2 for 2300 &lt; m &lt; 16954 (checked against the upper bound)
+from math import log
+for m in range(2301, n):
+    if a[m-1] - log(m)**2 &lt; 1:             # close cases are settled with exact bounds
+        assert a[m-1] &gt; ln2_bounds(m)[1]**2
+first = next(k + 1 for k in range(N) if a[k] &lt;= 0)
+print(&quot;first n with a(n) &lt;= 0:&quot;, first)
+assert first == 18966
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

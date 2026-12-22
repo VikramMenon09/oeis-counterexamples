@@ -1,0 +1,32 @@
+{
+ "id": "A078613",
+ "title": "Integers with as many prime factors 4k+1 as 4k+3 have logarithmic density zero",
+ "short_title": "Balanced prime factors modulo 4",
+ "msc": "11N25 (primary); 11N37, 11K65 (secondary)",
+ "keywords": "additive functions, distinct prime factors, logarithmic density, primes in arithmetic progressions",
+ "abstract": "Let $a(n)$ be the $n$-th positive integer having as many distinct prime factors congruent to $1$ modulo $4$ as congruent to $3$ modulo $4$ (OEIS A078613). Cloitre conjectured in 2003 that $a(n)\\sim cn$ with $c$ around $4$, and the counts support this: up to $x=10^9$ the ratio $x/N(x)$ of the range to the number of terms rises only from $3.81$ to $4.37$. We give a short elementary proof that the set of these integers has logarithmic density $0$, so $a(n)/n$ has no finite limit. The argument compares the frequencies of neighbouring values of $\\omega_1(n)-\\omega_3(n)$, using multiplication by a new prime and the Cauchy--Schwarz inequality.",
+ "refs": [
+  [
+   "oeis78613",
+   "R.~Zumkeller, \\emph{Same numbers of distinct prime factors of forms 4*k+1 and 4*k+3}, The On-Line Encyclopedia of Integer Sequences, entry A078613 (2002)."
+  ],
+  [
+   "mv07",
+   "H.~L.~Montgomery and R.~C.~Vaughan, \\emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press, Cambridge, 2007."
+  ]
+ ],
+ "area": "Divisors",
+ "conjecture_verbatim": "Conjecture: a(n) is asymptotic to c*n where c is around 4. - _Benoit Cloitre_, Jan 06 2003",
+ "proposer": "Benoit Cloitre",
+ "year": 2003,
+ "conjecture_tex": "If $a(n)$ is the $n$th integer with equally many distinct prime factors of the forms $4k+1$ and $4k+3$, then $a(n)\\sim c\\,n$ for a constant $c$ around $4$.",
+ "counterexample_tex": "These integers have logarithmic density $0$, so $a(n)/n$ has no finite limit. The ratio already rises from $3.81$ at $10^4$ to $4.37$ at $10^9$.",
+ "summary": "Count the distinct prime factors of n that leave remainder 1 when divided by 4 and those that leave remainder 3, and keep n when the two counts are equal. About one number in four qualified in early tables, so the n-th such number was conjectured to be about 4n. A short counting argument shows that these numbers actually thin out, very slowly, so the ratio keeps growing without limit.",
+ "verify_seconds": 4,
+ "listed_terms": "n = 1..58 (b-file to n = 10000)",
+ "first_failure": "No finite failure exists for an asymptotic claim; x/N(x) rises from 3.81 (x = 10^4) to 4.37 (x = 10^9)",
+ "oeis": "A078613",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "density is zero"
+}

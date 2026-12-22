@@ -1,0 +1,32 @@
+{
+ "id": "A070961",
+ "title": "Most integers differ from a given one in their number of prime factors: a counterexample to a conjecture of Cloitre",
+ "short_title": "Integers with equally many prime factors",
+ "msc": "11N37, 11N60, 11K65",
+ "keywords": "number of prime factors, Omega function, Erdos--Kac theorem, limit inferior",
+ "abstract": "Let $a(n)$ be the number of $k\\le n$ whose number of prime factors, counted with multiplicity, differs from that of $n$ (sequence A070961). Cloitre conjectured that $\\limsup a(n)/n=1$ and that $\\liminf a(n)/n$ is a constant $0.7\\ldots$. We deduce from the Erd\\H{o}s--Kac theorem that $a(n)/n\\to1$, so the lower limit is $1$ as well. The approach is so slow that $a(n)/n$ still drops to $0.763$ between $10^8$ and $10^9$.",
+ "refs": [
+  [
+   "oeis",
+   "B. Cloitre, Sequence A070961: a(n) = Card\\{ k<=n | bigomega(k) != bigomega(n) \\}, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A070961}. Conjecture by B. Cloitre, 2002."
+  ],
+  [
+   "ek",
+   "P. Erd\\H{o}s and M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, \\emph{Amer. J. Math.} 62 (1940), 738--742."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: lim (+) n ->infinity a(n)/n = 1 and lim (-) n ->infinity a(n)/n = 0,7....",
+ "proposer": "Benoit Cloitre",
+ "year": 2002,
+ "conjecture_tex": "Let $a(n)$ count the $k\\le n$ that do not have the same number of prime factors (with multiplicity) as $n$; then the upper limit of $a(n)/n$ is $1$ and the lower limit is a constant $0.7\\ldots$.",
+ "counterexample_tex": "The ratio $a(n)/n$ tends to $1$, so its lower limit is $1$ and not $0.7\\ldots$.",
+ "summary": "Pick a number n and ask what share of the numbers up to n have a different number of prime factors. The share was thought to keep dipping to about 0.7. A classical theorem on the bell-shaped spread of prime factor counts shows that the dips disappear in the end and the share tends to 1, though extremely slowly.",
+ "verify_seconds": 2,
+ "listed_terms": 74,
+ "first_failure": "lower limit is 1, not 0.7...",
+ "oeis": "A070961",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "wrong lower limit"
+}

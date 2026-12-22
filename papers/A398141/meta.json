@@ -1,0 +1,36 @@
+{
+ "id": "A398141",
+ "title": "Record lows of $(\\sin k)^k$ are not always convergents, semiconvergents or $p+2r$: a counterexample to a conjecture of Bhatt",
+ "short_title": "Record lows of $(\\sin k)^k$",
+ "msc": "11J70, 11A55, 11Y65",
+ "keywords": "continued fractions, Pi, record values, semiconvergents, counterexample",
+ "abstract": "Bhatt conjectured in the OEIS that every positive integer $k$ at which $(\\sin k)^k$ reaches a new record low is the numerator of a convergent or semiconvergent of $\\pi/2$, or has the form $p+2r$ for consecutive convergents $p/q$, $r/s$. We determine all record lows up to $2\\cdot10^{17}$ by a complete lattice search with interval arithmetic. The 20th record, $k=54571758838729449$, equals $3p$ for the convergent $p/q=18190586279576483/11580486896536829$ and is of none of the conjectured forms.",
+ "refs": [
+  [
+   "oeis",
+   "J. Bhatt, Sequence A398141: Numbers $k$ such that $(\\sin k)^k$ sets a new record low, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A398141}."
+  ],
+  [
+   "a383540",
+   "J. Bhatt, Sequence A383540: Positive numbers $k$ such that $(\\sin k)^k$ sets a new record, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A383540}."
+  ],
+  [
+   "a382815",
+   "J. Bhatt, Sequence A382815: Positive numbers $k$ such that $|(\\sin k)^k|$ sets a new record, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A382815}."
+  ]
+ ],
+ "area": "Diophantine",
+ "conjecture_verbatim": "Conjecture: every term after 0 is either the numerator of a convergent (A096456) or semiconvergent of Pi/2, or else p + 2p', where p/q and p'/q' are consecutive convergents of Pi/2.",
+ "proposer": "Jwalin Bhatt",
+ "year": 2026,
+ "conjecture_tex": "Every $k>0$ at which $(\\sin k)^k$ sets a record low is a numerator of a convergent or semiconvergent of $\\pi/2$, or equals $p+2r$ for consecutive convergents $p/q,\\,r/s$.",
+ "counterexample_tex": "The 20th record low is at $k=54571758838729449=3\\cdot18190586279576483$, three times the numerator of a convergent of $\\pi/2$, and it is of none of these forms.",
+ "summary": "The places where sin(k)^k hits a new lowest value were conjectured to come only from three kinds of good fractions for pi/2. The 20th such place, k = 54,571,758,838,729,449, is three times a good numerator instead, an option the conjecture leaves out.",
+ "verify_seconds": 0.6,
+ "listed_terms": 14,
+ "first_failure": "a(20) = 54571758838729449",
+ "oeis": "A398141",
+ "listed_n": 2685575996367,
+ "fail_n": 54571758838729449,
+ "fail_label": null
+}

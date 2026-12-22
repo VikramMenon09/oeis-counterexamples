@@ -1,0 +1,36 @@
+{
+ "id": "A178375",
+ "title": "A counterexample to a conjecture on common prime divisors of Lucas and Perrin numbers",
+ "short_title": "Lucas--Perrin common prime divisors",
+ "msc": "11B39, 11A41",
+ "keywords": "Lucas numbers, Perrin sequence, common prime divisor, records, counterexample",
+ "abstract": "Let $a(n)$ be the largest prime dividing both $L_n-1$ and $P_n$, where $L_n$ is the $n$-th Lucas number and $P_n$ the $n$-th Perrin number, with $a(n)=1$ if there is none. The OEIS entry for this sequence conjectures that its record values are consecutive primes. We show that this fails at $n=411$, where the record jumps from $409$ to $1231$, because $1231$ splits completely for both recurrences and all characteristic roots are cubes modulo $1231$.",
+ "refs": [
+  [
+   "A178375",
+   "OEIS Foundation Inc., \\emph{The greatest common prime divisor of $\\mathrm{A000032}(n)-1$ and $\\mathrm{A001608}(n)$, or $1$ if no such divisor exists}, entry A178375 in The On-Line Encyclopedia of Integer Sequences, V. Shevelev, May 26 2010."
+  ],
+  [
+   "A000032",
+   "OEIS Foundation Inc., \\emph{Lucas numbers beginning at $2$}, entry A000032 in The On-Line Encyclopedia of Integer Sequences, 2026."
+  ],
+  [
+   "A001608",
+   "OEIS Foundation Inc., \\emph{Perrin sequence}, entry A001608 in The On-Line Encyclopedia of Integer Sequences, 2026."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: Records of the sequence are consecutive primes.",
+ "proposer": "Vladimir Shevelev",
+ "year": 2010,
+ "conjecture_tex": "The record values of $a(n)$, the largest common prime divisor of $L_n-1$ and $P_n$, are the consecutive primes $2,3,5,7,\\dots$.",
+ "counterexample_tex": "$a(409)=409$ and $a(411)=1231$ are consecutive records, so the primes $419,\\dots,1229$ are skipped.",
+ "summary": "The largest prime shared by two classical number sequences seemed to set records at 2, 3, 5, 7, 11 and so on through all primes. After 409 the next record is 1231, skipping 121 primes.",
+ "verify_seconds": 0.1,
+ "listed_terms": 89,
+ "first_failure": "n = 411",
+ "oeis": "A178375",
+ "listed_n": 90,
+ "fail_n": 411,
+ "fail_label": null
+}

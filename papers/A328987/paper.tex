@@ -1,0 +1,100 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[A greedy complementary triple]{A greedy complementary triple of sequences does not satisfy the conjectured recurrence}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11B83, 11B37, 11B85}
+\keywords{complementary sequences, mex rule, linear recurrence, square root of 2}
+\begin{document}
+\begin{abstract}
+Three sequences $A$, $B$, $C$ are built together: at step $n$ the terms $A(n)$ and $B(n)$ are the two smallest unused positive integers, and $C(n)=n+A(n)+B(n)$. Barker conjectured in the OEIS that $C$ satisfies a linear recurrence of order $13$, so that its differences are eventually periodic with period $12$. We show that this fails at $n=61$, where $C(61)=358$ and not $360$. We also prove that $C(n)/n$ tends to $3+2\sqrt2$, which refutes a second conjecture that the limit is $35/6$, and shows that $C$ satisfies no linear recurrence with constant coefficients.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Sequence \oeis{A328987}, contributed by N. J. A. Sloane, is defined together with two companions $A$ and $B$ by a greedy rule. Put $A(0)=1$, $B(0)=2$, $C(0)=3$. For $n\ge1$ let $A(n)$ be the smallest positive integer not used so far in any of the three sequences, let $B(n)$ be the smallest one not used after that, and put
+\[C(n)=n+A(n)+B(n).\]
+So $A$ begins $1,4,6,8,11,13,16,\dots$, $B$ begins $2,5,7,9,12,14,17,\dots$, and $C$ begins
+\[3,10,15,20,27,32,39,44,51,56,61,68,73,80,85,90,\dots.\]
+The entry \cite{oeis} lists the $55$ terms $C(0),\dots,C(54)$. Their differences begin $7,5,5,7,5,7,5,7,5,5,7$ and look periodic with period $12$. The entry records the following conjecture of Colin Barker (November 8, 2019), together with the equivalent rational generating function.
+\begin{conjecture}
+$C(n)=C(n-1)+C(n-12)-C(n-13)$ for $n>21$.
+\end{conjecture}
+\noindent It says that the differences of $C$ have period $12$ from some point on. Twelve consecutive differences would then add up to $70$, so that $C(n)/n\to70/12=35/6$. This limit was conjectured separately in the entry by Stefano Spezia (November 2, 2021).
+\begin{conjecture}
+$C(n)\sim 35n/6$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}\label{thm:fail}
+The conjectured recurrence is false. It holds for $22\le n\le60$ and fails at $n=61$, where the recurrence gives $360$ but $C(61)=358$.
+\end{theorem}
+\begin{proof}
+The rule is run for $62$ steps. The terms that matter are
+\begin{center}
+\begin{tabular}{r|rrrrr}
+$n$ & $48$ & $49$ & $59$ & $60$ & $61$\\\hline
+$A(n)$ & $117$ & $120$ & $144$ & $146$ & $148$\\
+$B(n)$ & $118$ & $121$ & $145$ & $147$ & $149$\\
+$C(n)$ & $283$ & $290$ & $348$ & $353$ & $358$
+\end{tabular}
+\end{center}
+The recurrence predicts $C(60)+C(49)-C(48)=353+290-283=360$. The rule gives $C(61)=61+148+149=358$.
+\end{proof}
+The failure is not an isolated accident. The growth rate of $C$ is irrational, so no recurrence of this kind can hold from any point on.
+\begin{theorem}\label{thm:slope}
+$A(n)/n\to1+\sqrt2$ and $C(n)/n\to3+2\sqrt2=5.8284\dots$. In particular $C(n)/n$ does not tend to $35/6=5.8333\dots$, and $C$ satisfies no linear recurrence with constant coefficients, not even from some point on.
+\end{theorem}
+\begin{proof}
+Since $A(n)$ and $B(n)$ are increasing, $C(n+1)-C(n)\ge3$, so no two terms of $C$ are neighbours. The rule always takes the smallest free integer, so an integer is passed over only if it is already a term of $C$. Hence the next free integer after $A(n)$ is at most $A(n)+2$, and the next one after $B(n)$ is at most $B(n)+2$. This gives
+\[A(n)<B(n)\le A(n)+2,\qquad A(n+1)-A(n)\le4,\qquad C(n)=2A(n)+n+O(1).\]
+Also $C(n)>B(n)$ for every $n$. When $A(n)$ is chosen, the integers up to $A(n)$ are exactly $A(0),\dots,A(n)$, $B(0),\dots,B(n-1)$, and those terms of $C$ that are below $A(n)$. Therefore
+\begin{equation}\label{eq:count}
+A(n)=2n+1+\bigl|\{k:\ C(k)<A(n)\}\bigr|.
+\end{equation}
+Let $l$ and $L$ be the lower and upper limits of $A(n)/n$. Both are finite, and $l\ge2$. The lower and upper limits of $C(k)/k$ are $2l+1$ and $2L+1$, so the number of $k$ with $C(k)<x$ lies between $x/(2L+1)-o(x)$ and $x/(2l+1)+o(x)$. Dividing \eqref{eq:count} by $n$ and taking limits gives
+\[L\le2+\frac{L}{2l+1},\qquad l\ge2+\frac{l}{2L+1}.\]
+The first inequality is $lL\le2l+1$ and the second is $lL\ge2L+1$. So $2L+1\le2l+1$, which forces $L=l$, and then $L^2=2L+1$. Hence $L=1+\sqrt2$, and $C(n)/n\to2L+1=3+2\sqrt2$.
+
+Finally, suppose that $C$ satisfies a linear recurrence with constant coefficients from some point on. Then so does the difference sequence $D(n)=C(n+1)-C(n)$. By the bounds above $D$ takes only finitely many values, and a sequence with finitely many values that satisfies such a recurrence is eventually periodic. (The rational form of the recurrence can be taken, since $D$ is rational, and the state vector of the recurrence takes finitely many values.) Then $C(n)/n$ would have a rational limit, which is a contradiction.
+\end{proof}
+
+\section{Verification}
+The program in the appendix uses integers only. \emph{Method A} runs the greedy rule literally for $n<200000$, with a table of used integers, and reproduces all $55$ listed terms. \emph{Method B} is the closed form
+\[A(n)=n+1+\lfloor\sqrt{2n(n+1)}\rfloor,\qquad B(n)=A(n)+1,\qquad C(n)=3n+3+2\lfloor\sqrt{2n(n+1)}\rfloor,\]
+evaluated with an integer square root. For $n=61$ it gives $\sqrt{7564}=86.97\dots$ and $C(61)=186+172=358$. The closed form for $A$ is known. The entry \cite{oeis} identifies $A$ with \oeis{A086377} up to a shift of the index, for which Bosma, Dekking and Steiner \cite{bds} proved the formula $\lfloor(1+\sqrt2)n-\sqrt2/2\rfloor$. Ashburn \cite{ash} derives it directly from the rule used here. The two methods agree for all $n<200000$. The program also expands the conjectured generating function, whose coefficients agree with $C(n)$ for $n\le60$ and first differ at $n=61$, with $360$ in place of $358$. Up to $n=200000$ the recurrence fails $11772$ times.
+
+\section{Remarks}
+The failure comes soon after the last listed term $C(54)$. The reason for the misleading start is that $35/6$ is close to $3+2\sqrt2$: the difference is about $1/204$. Equivalently $17/12$ is a convergent of the continued fraction of $\sqrt2$, and replacing $\sqrt2$ by $17/12$ in $3+2\sqrt2$ gives $35/6$. The period $12$ in the conjecture is the denominator of this convergent. The entry does not mark either conjecture as settled. The closed form in \cite{ash} already implies that both are false, although the remark there on \oeis{A328987} does not mention the conjectures.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} N. J. A. Sloane, Sequence A328987: The sequence C(n) defined in the comments (A and B smallest missing numbers, offset 0), in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A328987}.
+\bibitem{bds} W. Bosma, M. Dekking and W. Steiner, A remarkable sequence related to Pi and sqrt(2), \emph{Integers} 18A (2018), Paper A4. \url{https://arxiv.org/abs/1710.01498}.
+\bibitem{ash} A. Ashburn, Kimberling's linear complementary equations: automatic structure and exact bounds, arXiv:2611.36931, 2026. \url{https://arxiv.org/abs/2611.36931}.
+\end{thebibliography}
+\end{document}

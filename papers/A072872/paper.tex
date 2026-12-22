@@ -1,0 +1,88 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[The least $k$ with $n$ dividing $2^k-k$]{The least $k$ with $n\mid 2^k-k$ can exceed the $n$th prime}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11A07, 11Y55}
+\keywords{exponential congruences, Chinese remainder theorem, counterexample}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least positive $k$ with $n\mid 2^k-k$. Cloitre conjectured in the OEIS that $a(n)<p_n$, the $n$th prime, for all $n>47$. We show that $a(6298)=77742>62753=p_{6298}$, and that $6298$ is the smallest counterexample. Two further counterexamples occur below $2\cdot10^5$, and a heuristic predicts infinitely many.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $n\ge1$ let $a(n)$ be the least positive integer $k$ such that $n$ divides $2^k-k$. It is a classical exercise, by induction on $n$, that such a $k$ exists for every $n$. This is sequence \oeis{A072872}, contributed by Benoit Cloitre on July 28, 2002, which begins
+\[1,2,4,4,3,4,11,8,5,14,7,4,10,16,16,16,30,\dots\]
+The entry \cite{oeis} notes that $a(2^j)=2^j$ and states:
+\begin{quote}
+``Conjecture : if n $>$ 47, a(n) $<$ prime(n).''
+\end{quote}
+Here $\mathrm{prime}(n)$ is the $n$th prime, so the conjecture asserts $a(n)<p_n\approx n\log n$ for all $n>47$. The entry links a table of $a(n)$ for $n\le1000$, in which the inequality holds.
+\begin{conjecture}
+$a(n)<p_n$ for every $n>47$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+$a(6298)=77742$, while $p_{6298}=62753$. Hence the conjecture is false.
+\end{theorem}
+\begin{proof}
+Write $n=6298=2\cdot47\cdot67$. The multiplicative order of $2$ is $23$ modulo $47$ and $66$ modulo $67$, so $2^k$ modulo $47\cdot67$ depends only on $k$ modulo $L=\mathrm{lcm}(23,66)=1518$. A positive integer $k$ satisfies $n\mid 2^k-k$ if and only if
+\[ k\equiv0\pmod 2,\qquad k\equiv 2^{r}\pmod{47},\qquad k\equiv2^{r}\pmod{67},\qquad r=k\bmod L .\]
+The first condition is needed because $2^k-k\equiv -k\pmod 2$ for $k\ge1$. Since $L$ is even, $r$ must be even. For each of the $759$ even residues $r$ modulo $L$, the moduli $L$, $47$ and $67$ are pairwise coprime, so the conditions determine $k$ uniquely modulo $L\cdot47\cdot67=4780182$. Hence the solutions form exactly $759$ residue classes modulo $4780182$, a set of density $759/4780182=1/6298$. The least positive member of these classes is $77742$, attained for $r=77742\bmod1518=324$. Indeed
+\[ 77742\equiv 2^{324}\equiv 4\pmod{47},\qquad 77742\equiv2^{324}\equiv 22\pmod{67}, \]
+and both sides are even. A sieve of Eratosthenes gives $p_{6298}=62753<77742$.
+\end{proof}
+
+A direct search over all $n\le 2\cdot10^5$ finds exactly three values $n>47$ with $a(n)\ge p_n$:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & factorisation & $a(n)$ & $p_n$\\ \midrule
+6298 & $2\cdot47\cdot67$ & 77742 & 62753\\
+51169 & prime & 857178 & 627619\\
+148755 & $3\cdot5\cdot47\cdot211$ & 2255896 & 1997459\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification}\label{sec:ver}
+The value $a(6298)$ was computed in two ways. The first is a direct search over $k=1,2,\dots$, keeping $2^k\bmod n$ and $k\bmod n$. The second is the residue-class computation from the proof, which takes the minimum over the $759$ classes. Both give $77742$. The program in the appendix also checks the $73$ listed terms and the inequality $a(n)<p_n$ for $48\le n\le1000$, the range of the linked table, and computes $p_{6298}$ with a sieve.
+
+The search over $48\le n\le2\cdot10^5$ was a separate C program. For each $n$ it stops at $k=p_n$, so it decides $a(n)<p_n$ without computing large values. It shows that $6298$ is the smallest counterexample.
+
+\section{Remarks}
+The proof shows a general pattern: when $n$ is squarefree, the solutions of $n\mid2^k-k$ typically have density close to $1/n$, and for $n=6298$ exactly $1/n$. If the least solution behaved like the first success in independent trials with probability $1/n$, then
+\[ \Pr\big(a(n)\ge p_n\big)\approx e^{-p_n/n}\approx\frac{e}{n\log n}, \]
+using $p_n\approx n(\log n+\log\log n-1)$. The sum of this over $n$ diverges like $e\log\log N$, so this heuristic predicts infinitely many counterexamples, but very sparse ones. It predicts about $3$ in $48\le n\le2\cdot10^5$, in line with the three found. This is a heuristic only; we prove nothing beyond the computations above. The first counterexample lies beyond the published table, which explains why the conjecture was not noticed to fail.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} B. Cloitre, Sequence A072872: $a(n)$ is the smallest positive number $k$ such that $n$ divides $2^k-k$, in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A072872}.
+\end{thebibliography}
+\end{document}

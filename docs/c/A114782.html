@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A114782: Primes $p$ with $10^k+p$ never prime</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A301517.html">Previous</a><a href="A181595.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Primes $p\equiv1\pmod 3$ for which $10^k+p$ is never prime</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">For the $n$th prime $p$, the numbers $10^k+p$ (with $10^k&gt;p$) are all composite if and only if $p\equiv2\pmod3$.</p><p class="by">Amarnath Murthy, 2005, in <a href="https://oeis.org/A114782">A114782</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The prime $p=58905109$ is $\equiv1\pmod3$, yet every $10^k+p$ is divisible by $11$, $73$, $101$ or $137$.</p></section></div>
+<p class="tex sum">Put a 1 and enough zeros in front of a prime: unless 3 always divides the result, a prime was expected to turn up eventually. For 58,905,109 it never does, because 11, 73, 101 or 137 always divides.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 293; fails at 58,905,109"><i class="seen" style="width:14.51%"></i><i class="held" style="width:45.71%"></i></div><b>58,905,109</b><p class="by">Terms listed in the OEIS reach 293. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A114782.pdf">Open the PDF</a><a href="../pdf/A114782.pdf" download>Download</a><a href="../code/A114782.py" download>Download the checking program</a></p>
+<object data="../pdf/A114782.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A114782.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A114782): there is no prime 10^k + p (k &gt;= number of digits of p)
+# if and only if p == 2 (mod 3).
+DATA = [0,13,0,17,0,113,0,1019,0,0,131,137,0,100043,0,0,0,1061,167,0,173,179,
+        0,0,197,0,1103,0,1109,0,100000127,0,0,10139,0,1151]
+SMALL = [2,3,5,7,11,13,17,19,23,29,31,37]
+
+def is_prime(n):                    # deterministic Miller-Rabin for n &lt; 3.3 * 10^24
+    if n &lt; 2: return False
+    for q in SMALL:
+        if n % q == 0: return n == q
+    d, s = n - 1, 0
+    while d % 2 == 0: d //= 2; s += 1
+    for a in SMALL:
+        x = pow(a, d, n)
+        if x in (1, n - 1): continue
+        for _ in range(s - 1):
+            x = x*x % n
+            if x == n - 1: break
+        else: return False
+    return True
+
+primes = [p for p in range(2, 200) if is_prime(p)]
+for p, value in zip(primes, DATA):
+    if p % 3 == 2:
+        assert value == 0
+    else:
+        k = len(str(p))
+        while not is_prime(10**k + p): k += 1
+        assert 10**k + p == value
+
+p = 58905109
+d = 2                               # p is prime, by trial division
+while d*d &lt;= p:
+    assert p % d
+    d += 1
+assert p % 3 == 1
+# method 1: covering congruences
+cover = [(2, 0, 11), (4, 1, 101), (8, 3, 73), (8, 7, 137)]   # k == r (mod m) =&gt; q | 10^k + p
+for m, r, q in cover:
+    assert pow(10, m, q) == 1 and (pow(10, r, q) + p) % q == 0
+assert all(any(k % m == r for m, r, q in cover) for k in range(8))
+# method 2: direct division for k = 8..2000
+for k in range(8, 2001):
+    N = 10**k + p
+    q = next(q for m, r, q in cover if k % m == r)
+    assert N % q == 0 and N &gt; q
+# method 3: Fermat test, independent of the covering
+for k in range(8, 120):
+    N = 10**k + p
+    assert pow(2, N - 1, N) != 1
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

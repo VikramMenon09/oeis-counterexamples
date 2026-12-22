@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A090892: A floor equation with ratio sqrt 2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A087372.html">Previous</a><a href="A090893.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The solutions of a floor equation with ratio sqrt 2 do not stay within bounded distance of 2n</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">If $a(n)$ is the $n$th solution $x$ of $\lfloor xr\lfloor x/r\rfloor\rfloor=\lfloor (x/r)\lfloor xr\rfloor\rfloor$ with $r=\sqrt2$, then $a(n)=2n+O(1)$.</p><p class="by">Benoit Cloitre, 2004, in <a href="https://oeis.org/A090892">A090892</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">The difference $a(n)-2n$ is unbounded by Kesten&#x27;s theorem, and at an explicit $77$-digit index it equals $-102$.</p></section></div>
+<p class="tex sum">The numbers x that solve this floor equation are those for which x times the square root of 2, rounded down, is even. About half of all numbers qualify, but a classical theorem of Kesten says the count cannot stay within a fixed distance of half the range, so the n-th solution drifts arbitrarily far from 2n, though only logarithmically slowly.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A090892.pdf">Open the PDF</a><a href="../pdf/A090892.pdf" download>Download</a><a href="../code/A090892.py" download>Download the checking program</a></p>
+<object data="../pdf/A090892.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A090892.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># OEIS A090892: x &gt;= 0 with floor(x*r*floor(x/r)) = floor(x/r*floor(x*r)), r = sqrt(2).
+# Conjecture (Cloitre 2004): a(n) = 2n + O(1).  We exhibit n with a(n) - 2n = -102,
+# using two independent exact counts C(X) = #{x &lt;= X in the sequence}.
+from math import isqrt
+
+DATA = [0,1,2,3,6,9,10,12,13,16,17,19,20,23,26,27,30,33,34,36,37,40,43,44,47,
+        50,51,53,54,57,58,60,61,64,67,68,70,71,74,75,77,78,81,84,85,88,91,92,
+        94,95,98,99,101,102,105,108,109,111,112,115,116,118,119,122,125,126]
+
+def direct(x):          # the definition, in exact integer arithmetic
+    q, p = isqrt(x*x // 2), isqrt(2*x*x)           # floor(x/r), floor(x*r)
+    return isqrt(2*x*x*q*q) == isqrt(x*x*p*p // 2)
+
+def rule(x):            # Lemma 1: x &lt; 2 or floor(x*sqrt 2) is even
+    return x &lt; 2 or isqrt(2*x*x) % 2 == 0
+
+assert [x for x in range(127) if direct(x)] == DATA
+assert all(direct(x) == rule(x) for x in range(200000))
+
+def floor_sum(n, m, a, b):   # sum_{i&lt;n} floor((a*i+b)/m), a, b &gt;= 0
+    s = 0
+    while True:
+        if a &gt;= m: s += n*(n-1)//2*(a//m); a %= m
+        if b &gt;= m: s += n*(b//m); b %= m
+        y = a*n + b
+        if y &lt; m: return s
+        n, b, m, a = y//m, y % m, a, m
+
+def C1(X):              # sum over x of [floor(x/r) - floor(x/r - 1/2)], x = 2..X
+    if X &lt; 2: return X + 1
+    q = 10**(2*len(str(X)) + 6); p = isqrt(q*q // 2)     # 0 &lt; 1/r - p/q &lt; 1/q
+    return 2 + floor_sum(X-1, q, p, 2*p) - floor_sum(X-1, 2*q, 2*p, 4*p - q)
+
+def C2(X):              # dual count: x in [m*r, (2m+1)/r) for m = 0..M, plus x = 1
+    if X &lt; 2: return X + 1
+    M = isqrt(X*X // 2)                                   # floor(X/r)
+    s = 10**(2*len(str(X)) + 6); r = isqrt(2*s*s)        # 0 &lt; r_ - r/s &lt; 1/s
+    full = floor_sum(M, 2*s, 2*r, r) - floor_sum(M, s, r, 0) + 1
+    lo, hi = isqrt(2*M*M) + (M &gt; 0), isqrt((2*M+1)**2 // 2)   # ceil(M r), floor((2M+1)/r)
+    return 1 + full + max(0, min(X, hi) - lo + 1)
+
+cnt, terms = 0, []
+for X in range(20000):
+    cnt += rule(X)
+    if rule(X): terms.append(X)
+    assert C1(X) == C2(X) == cnt
+devs = [terms[n] - 2*n for n in range(5001)]       # the b-file range n = 0..5000
+print(&quot;b-file range of a(n)-2n:&quot;, min(devs), max(devs))
+
+X = 21669693148613788330547979729286307164015202768699465346081691992338845992696
+assert rule(X) and C1(X) == C2(X)
+n = C1(X) - 1                      # X = a(n)
+print(&quot;n =&quot;, n)
+print(&quot;a(n) - 2n =&quot;, X - 2*n)
+assert X - 2*n == -102
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Cloitre's sqrt(n) conjecture fails]{A disproof of Cloitre's conjecture that the Andrica gap count grows like the square root of the index}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{11N05 (primary); 11A41 (secondary)}
+\keywords{primes in short intervals, Andrica's conjecture, Brun--Titchmarsh inequality, prime gaps}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be the least $k$ with $\sqrt{p_{n+k}}-\sqrt{p_n}>1$ (OEIS A079063). Cloitre conjectured in 2003 that $a(n)>0.4\sqrt n$ for all large $n$, with $\limsup a(n)/\sqrt n\approx0.75$ and $\liminf a(n)/\sqrt n\approx0.46$. We show that $a(n)/\sqrt n\to0$, indeed $a(n)\le 9\sqrt n/\sqrt{\log n}$ for $n\ge26$, so all three statements are false. An explicit instance: for $p_n=10^{13}+37$ one has $a(n)=211568<0.37\sqrt n$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let $p_n$ denote the $n$-th prime and let $a(n)$ be the least $k\ge1$ such that
+\[
+  \sqrt{p_{n+k}}-\sqrt{p_n}>1 .
+\]
+This is sequence \oeis{A079063}, contributed by B.~Cloitre in 2003 \cite{oeis79063} and inspired
+by Andrica's conjecture $\sqrt{p_{n+1}}-\sqrt{p_n}<1$, which is equivalent to $a(n)\ge2$ for all
+$n$.  The sequence begins $3,3,2,3,3,3,3,2,3,3,4,4,4,3,\dots$, and the entry states the
+following.
+
+\begin{conjecture}[Cloitre, 2003]
+There is a constant $c>0$ such that for $n$ large enough $a(n)>c\sqrt n$, and we can take
+$c=0.4$.  More precisely, $A=\limsup_{n\to\infty}a(n)/\sqrt n$ exists and equals $0.75\ldots$, and
+$B=\liminf_{n\to\infty}a(n)/\sqrt n$ exists and equals $0.46\ldots$.
+\end{conjecture}
+
+Over the range one can tabulate, the ratio $a(n)/\sqrt n$ does sit between about $0.4$ and
+$0.75$.  We show that it nevertheless tends to $0$, at the rate $1/\sqrt{\log n}$, so that
+$A=B=0$ and no $c>0$ works.  The drift is slow, which explains the conjecture: the ratio first
+falls below $0.4$ for typical $n$ only around $n\approx10^{9}$ to $10^{10}$.
+
+\section{The counterexample}
+
+Write $p=p_n$.  Since $\sqrt q-\sqrt p>1$ if and only if $q>(\sqrt p+1)^2=p+2\sqrt p+1$, the
+primes $p_{n+1},\dots,p_{n+a(n)-1}$ are exactly the primes in $(p,\,p+y]$ with
+$y=2\sqrt p+1$, so
+\begin{equation}\label{eq:count}
+  a(n)=1+\pi(p+y)-\pi(p),\qquad y=2\sqrt p+1 .
+\end{equation}
+We use two classical explicit estimates: the Brun--Titchmarsh inequality in the form of
+Montgomery and Vaughan \cite{mv73},
+\[
+  \pi(x+y)-\pi(x)\le \frac{2y}{\log y}\qquad(x\ge1,\ y>1),
+\]
+and the lower bound $\pi(x)>x/\log x$ for $x\ge17$ of Rosser and Schoenfeld \cite{rs62}.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 26$,
+\[
+  \frac{a(n)}{\sqrt n}\le\frac{9}{\sqrt{\log p_n}}\le \frac{9}{\sqrt{\log n}} .
+\]
+In particular $a(n)/\sqrt n\to0$, so $\limsup a(n)/\sqrt n=\liminf a(n)/\sqrt n=0$, and for every
+$c>0$ we have $a(n)<c\sqrt n$ for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+For $n\ge26$ we have $p=p_n\ge 101$.  By \eqref{eq:count} and the Montgomery--Vaughan inequality,
+and since $\log y\ge\log(2\sqrt p)>\tfrac12\log p$,
+\[
+  a(n)\le 1+\frac{2(2\sqrt p+1)}{\log y}< 1+\frac{8\sqrt p+4}{\log p}\le \frac{9\sqrt p}{\log p},
+\]
+where the last step is equivalent to $\log p+4\le\sqrt p$, true for $p\ge 100$.  By Rosser and
+Schoenfeld, $n=\pi(p)>p/\log p$, so $\sqrt n>\sqrt{p/\log p}$ and
+\[
+  \frac{a(n)}{\sqrt n}<\frac{9\sqrt p}{\log p}\cdot\sqrt{\frac{\log p}{p}}=\frac{9}{\sqrt{\log p}} .
+\]
+Finally $p_n\ge n$.
+\end{proof}
+
+The bound of Theorem~\ref{thm:main} only beats $0.4$ when $\log n>506$, but the conjecture
+already fails at moderate size.
+
+\begin{proposition}\label{prop:explicit}
+Let $p=10^{13}+37$, the least prime above $10^{13}$, and let $n=\pi(p)$.  Then $a(n)=211568$ and
+\[
+  a(n)<0.367\sqrt n<0.4\sqrt n .
+\]
+\end{proposition}
+
+\begin{proof}
+Here $\lfloor 2\sqrt p\rfloor=\lfloor\sqrt{4p}\rfloor=6324555$, so by \eqref{eq:count} the
+relevant interval is $(p,\,p+6324556]$; it contains exactly $211567$ primes, so $a(n)=211568$.
+Since $p<e^{30}$, Rosser and Schoenfeld give $n>p/\log p>p/30$, and
+$30\cdot 211568^2=1.3428\ldots\times10^{12}<0.16\,p$, hence $a(n)^2<0.16\,n$.  Using the true value
+of $\log p=29.9336\ldots$ instead of $30$ gives $n>3.3407\times10^{11}$ and
+$a(n)/\sqrt n<0.36605$.
+\end{proof}
+
+\section{Verification}
+
+The script \texttt{verify.py} (appendix) recomputes the $104$ listed terms from the definition,
+using the exact test $\sqrt q-\sqrt p>1\iff q-p-1>0$ and $(q-p-1)^2>4p$, so that no
+floating-point square roots are involved.  It then finds $p=10^{13}+37$ by deterministic
+Miller--Rabin, checks that $U=p+1+\lfloor\sqrt{4p}\rfloor$ is the largest integer $q$ with
+$\sqrt q-\sqrt p\le1$, and counts the primes in $(p,U]$ twice:
+\begin{enumerate}
+\item by a segmented sieve of the interval with all primes up to $\sqrt U$;
+\item by applying the Miller--Rabin test with the first twelve prime bases (deterministic below
+  $3.18\times10^{23}$) to every integer in the interval coprime to $30$.
+\end{enumerate}
+Both give $211567$.  The inequalities $e^{30}>p$ (a partial sum of the exponential series) and
+$30\,a(n)^2<0.16\,p$ are checked in exact rational arithmetic.  The script runs in about $30$
+seconds.
+
+We did not determine the least $n$ with $a(n)<0.4\sqrt n$.  A separate sieve over
+$n\le5\times10^6$ found none: there the minimum of $a(n)/\sqrt n$ over $n\ge100$ is
+$0.4002$ (in the range $n\le10^4$) and it is $0.4112$ over $10^6\le n\le 5\times10^6$, while the
+maximum over the same blocks falls from $1.07$ to $0.53$.
+
+\section{Remarks}
+
+\begin{enumerate}
+\item \emph{The true order} (heuristic).  The prime number theorem in short intervals predicts
+  $\pi(p+y)-\pi(p)\approx y/\log p$ for $y=2\sqrt p$, so $a(n)\approx 2\sqrt{p_n}/\log p_n$ and
+  \[
+    \frac{a(n)}{\sqrt n}\approx\frac{2}{\sqrt{\log p_n}} .
+  \]
+  At $p=10^{13}+37$ this predicts $211286$ and a ratio of $0.3656$, against the actual $211568$.
+  The predicted ratio is $0.75$ near $p\approx 10^{3}$ and about $0.46$ near $p\approx10^{8}$,
+  which matches the two constants in the conjecture: the observed spread of the ratio is mostly
+  the slow decay of $2/\sqrt{\log p}$ across the computed range, not fluctuation around a limit.
+\item \emph{What survives.}  The weaker statement that $a(n)$ grows like a power of $n$ is true:
+  under the heuristic above $a(n)$ is about $2\sqrt{n/\log n}$, and Theorem~\ref{thm:main} gives
+  the corresponding upper bound $a(n)\ll\sqrt{n/\log n}$ unconditionally.  A matching lower bound
+  for all large $n$ would require primes in every interval $(x,x+2\sqrt x]$ in the expected
+  number, which is beyond current methods and is closely related to Andrica's conjecture.
+\end{enumerate}
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis79063} B.~Cloitre, \emph{Least $k$ such that $\sqrt{\mathrm{prime}(n+k)}-\sqrt{\mathrm{prime}(n)}>1$}, The On-Line Encyclopedia of Integer Sequences, entry A079063 (2003).
+\bibitem{mv73} H.~L.~Montgomery and R.~C.~Vaughan, \emph{The large sieve}, Mathematika 20 (1973), 119--134.
+\bibitem{rs62} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. 6 (1962), 64--94.
+\end{thebibliography}
+\end{document}

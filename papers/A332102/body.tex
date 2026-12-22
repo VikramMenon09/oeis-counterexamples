@@ -1,0 +1,48 @@
+
+\section{Introduction}
+For $n\ge0$ let $a(n)$ be the least $m>0$ such that
+\[ 2m^n\le\sum_{k<m}k^n. \]
+This is sequence \oeis{A332102} by M.~F. Hasler (April 18, 2020), which starts $3,5,8,10,13,15,18,20,\dots$. It bounds from below the solutions $s$ of $2s^n=\sum_{x\in S}x^n$ with $S\subset\{1,\dots,s-1\}$. The formula section of the entry \cite{oeis} contains
+\begin{quote}
+``Conjecture: a(n) = round(n/log(3/2) + 3).''
+\end{quote}
+\begin{conjecture}
+$a(n)=\operatorname{round}(n/L+3)$ for all $n\ge0$, where $L=\log\frac32$.
+\end{conjecture}
+\noindent The formula is remarkably accurate, and it is correct for all $n\le250$. The smallest failure we can exhibit has $1614$ digits.
+
+\section{The counterexample}
+Let $P/Q$ be the convergent of index $3107$ of the continued fraction $1/L=[c_0;c_1,c_2,\dots]$. It has $P$ odd and $Q$ even, and the next partial quotient is $c_{3108}=632$. Put
+\[ n=\frac Q2,\qquad k=\frac{P+5}2 .\]
+Then $n$ is the $1614$-digit number $27042363282757086802\ldots53854705870847977506$. It is determined by this description and is computed by the program in the appendix.
+
+\begin{theorem}\label{main}
+For this $n$ one has $\operatorname{round}(n/L+3)=k$ but $2k^n>\sum_{j<k}j^n$. Hence $a(n)\ne k$, and the conjecture is false.
+\end{theorem}
+\begin{proof}
+Convergents of odd index lie above $1/L$, so
+\[ 0<k-\tfrac52-\tfrac nL=\tfrac Q2\Big(\tfrac PQ-\tfrac1L\Big)<\frac1{2\cdot632\,Q}, \]
+so $n/L+3$ lies just below $k+\frac12$ and rounds to $k$.
+
+It remains to show $S<2$ for $S=\sum_{j=1}^{k-1}(1-j/k)^n$. Put $t=n/k$ and $x=e^{-t}$. From $\log(1-u)\le-u-\frac{u^2}2-\frac{u^3}3$ for $0\le u<1$ we get
+\[ \Big(1-\frac jk\Big)^n\le x^je^{-y_j},\qquad y_j=t\Big(\frac{j^2}{2k}+\frac{j^3}{3k^2}\Big), \]
+and $e^{-y}\le1-y+\frac{y^2}2$ for $y\ge0$. The resulting terms are positive, so the sum may be extended to all $j\ge1$. With $A_m(x)=\sum_{j\ge1}j^mx^j$, a rational function of $x$, this gives
+\begin{equation}\label{bound}
+S\le A_0-\frac t{2k}A_2-\frac t{3k^2}A_3+t^2\Big(\frac{A_4}{8k^2}+\frac{A_5}{6k^3}+\frac{A_6}{18k^4}\Big).
+\end{equation}
+Since $x=\frac23e^{L-t}$ and $L-t$ is positive and tiny, $x$ is enclosed by
+\[ \tfrac23(1+u)\le x\le\tfrac23\big(1+u+\tfrac{u^2}2+u^3\big),\qquad u=L-t, \]
+where rational bounds for $L=2\sum_{i\ge0}\frac{5^{-2i-1}}{2i+1}$ are known to about $5200$ decimals. Inserting the upper bound for $x$ in the positive terms of \eqref{bound} and the lower bound in the negative terms, with outward rounding of all rationals, gives
+\[ (2-S)\,k^2\ge0.000933\ldots>0 .\]
+Thus $S<2$, which is $2k^n>\sum_{j<k}j^n$. So $m=k$ does not satisfy the inequality defining $a(n)$, and $a(n)\ne k$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix uses only integers and fractions for the proof above. It checks the listed terms and the formula for $n\le250$. It obtains the continued fraction from a lower and an upper bound for $L$, and accepts a partial quotient only when both bounds give the same one.
+
+As an independent check, the sum $S$ was evaluated term by term, without any expansion, in ball arithmetic with $18000$ bits (python-flint). The first $19309$ terms were added and the rest bounded by a geometric series. The result is $(2-S)k^2=0.000933147\ldots$, in agreement with the first method. The difference $2-S$ is of size $10^{-3231}$, so ordinary high precision is not enough: the subtraction loses more than $3200$ digits, and the powers with exponent $n$ lose another $1600$.
+
+\section{Remarks}
+Numerically, the real solution $m$ of $2m^n=\sum_{k<m}k^n$, suitably interpolated, satisfies
+\[ m=\frac nL+\frac52+\frac\delta n+\cdots,\qquad \delta\approx0.00055 .\]
+We obtained $\delta$ from computations at $n=100$, $1000$ and $10000$ and have not proved the expansion. It explains both the success and the failure of the formula. Rounding up $n/L+\frac52+\delta/n$ differs from rounding $n/L+3$ only if an integer falls in an interval of length $\delta/n$. This forces an approximation $P/Q$ to $1/L$ from above, with $P$ odd and $Q$ even, followed by a partial quotient larger than about $455$. By this heuristic the example above is the first failure, because it is the first convergent of this kind that we found; we do not claim minimality as a theorem. The same heuristic predicts infinitely many failures.

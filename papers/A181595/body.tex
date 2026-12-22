@@ -1,0 +1,36 @@
+\section{Introduction}
+For a positive integer $n$ let $\sigma(n)$ be the sum of its divisors. The entry \oeis{A181595}, submitted by V.~Shevelev in 2010, lists the abundant numbers $n$ whose abundance $d=\sigma(n)-2n$ is a proper divisor of $n$, that is, $0<d<n$ and $d\mid n$. Such $n$ are near-perfect: $n$ equals the sum of all its proper divisors except $d$. The sequence begins
+\[12,18,20,24,40,56,88,104,196,224,234,368,464,650,992,\dots\]
+The divisor $d$ is called the suitable divisor of the entry. Powers of $2$ occur as suitable divisors of many entries, for example in the family $2^{t-1}P$ with $P=2^t-2^k-1$ prime, where $d=2^k$. The entry states four conjectures; the second is marked there as false. This note concerns the third \cite{A181595}:
+
+\begin{conjecture}
+If the suitable (according to the definition) divisor $d$ of an entry is not a power of $2$, then it is not suitable divisor for any other entry.
+\end{conjecture}
+
+The same statement appears as Conjecture~3 of Shevelev's preprint \cite{Shev} (version~3, February 2012), where $d$ is called the redundant divisor: ``If number $l$ is not a power of $2$, then it could be redundant divisor for at most one near-perfect number.'' It is used there, together with Conjecture~2 of the preprint, as a hypothesis of Theorem~6, which describes the even near-perfect numbers with odd redundant divisor. The counterexample below has an even redundant divisor, so it refutes Conjecture~3 as stated but not its restriction to odd $l$, which is all that Theorem~6 needs.
+
+The 42 listed terms, up to $537248$, are consistent with it. Their suitable divisors that are not powers of $2$ are, in order, $3,12,10,7,56,78,532,152,136,\dots$, and they are pairwise distinct.
+
+\section{The counterexample}
+\begin{theorem}
+The number $d=136=2^3\cdot17$ is the suitable divisor of both entries $9112=136\cdot67$ and $172923592=136\cdot137\cdot9281$. Hence Conjecture~3 is false.
+\end{theorem}
+\begin{proof}
+We have $\sigma(136)=\sigma(8)\,\sigma(17)=15\cdot18=270$. Let $n=136m$ with $m$ odd and $17\nmid m$. Then $\sigma(n)=270\,\sigma(m)$, and the abundance of $n$ equals $136$ exactly when
+\[270\,\sigma(m)-272m=136,\qquad\mbox{that is,}\qquad 135\,\sigma(m)=136m+68. \tag{1}\]
+For $m=p$ prime, (1) reads $135p+135=136p+68$, so $p=67$, which is prime. This gives $n=9112$, with $\sigma(9112)=270\cdot68=18360=2\cdot9112+136$.
+
+For $m=pq$ with odd primes $p<q$ different from $17$, (1) reads $135(p+1)(q+1)=136pq+68$, which rearranges to
+\[(p-135)(q-135)=135^2+67=18292=2^2\cdot17\cdot269 .\]
+The factorizations $18292=u\cdot v$ with $u<v$ give $p=u+135\in\{136,137,139,152,169,203\}$. Only $p=137$, $q=9146+135=9281$ has both coordinates prime ($139$ pairs with $4708$, which is even). So $n=136\cdot137\cdot9281=172923592$ and
+\[\sigma(n)=270\cdot138\cdot9282=345847320=2\cdot172923592+136 .\]
+In both cases $0<136<n$ and $136\mid n$, so both numbers are entries with suitable divisor $136$, which is not a power of $2$.
+\end{proof}
+
+\section{Verification}
+The program in the appendix computes $\sigma$ by a sieve up to $537248$, reproduces all 42 listed terms and confirms that the suitable divisor of $9112$ is $136$. It then recomputes $\sigma(9112)$ and $\sigma(172923592)$ by trial-division factorization, proves $17,67,137,9281$ prime, and repeats the factorization argument for $18292$. All arithmetic is in exact integers.
+
+A separate C sieve of $\sigma(n)$ for all $n\le2\cdot10^8$ shows that $172923592$ is the smallest entry whose suitable divisor is not a power of $2$ and was already used by a smaller entry, so this is the first failure. The entry has $89$ terms up to $2\cdot10^8$, and $172923592$ is the $87$th. The published table of the first $200$ terms (up to $1.85\cdot10^{11}$) lists both numbers but not their suitable divisors. Computing those for all $200$ terms gives a second repeat: $d=2272=2^5\cdot71$ belongs to $642976=2272\cdot283$, $3739069024=2272\cdot773\cdot2129$ and $4563532384=2272\cdot709\cdot2833$.
+
+\section{Remarks}
+The same mechanism produces both repeats. If $d=2^k r$ and $n=dm$ with $\gcd(m,d)=1$, then requiring abundance $d$ is a linear condition in $\sigma(m)$. For $m=p$ it fixes at most one prime, and for $m=pq$ it becomes a hyperbola $(p-a)(q-a)=N$ with only finitely many points. Any such hyperbola point with both coordinates prime gives a second entry sharing the suitable divisor of the first. For $d=2272$ one gets $567\,\sigma(m)=568m+284$, the prime $283$, and $(p-567)(q-567)=321772$, which has two prime solutions. Heuristically, since $N$ has many divisors, such coincidences should recur infinitely often. Conjecture~4 of the entry, about odd suitable divisors of even entries, is not affected by these examples.

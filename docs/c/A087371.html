@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A087371: Least $k$ with $10^k+2n-1$ prime</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A079063.html">Previous</a><a href="A087372.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">The least $k$ with $10^k+2n-1$ prime is unbounded: a counterexample to a conjecture of Murthy</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">There is a finite bound $M$ such that the least $k$ making $10^k+2n-1$ a prime greater than $10$ (or $0$ if none exists) is less than $M$ for every $n$.</p><p class="by">Amarnath Murthy, 2003, in <a href="https://oeis.org/A087371">A087371</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For every $K\ge1$ infinitely many $n$ have $a(n)=K$; for instance $a(176)=263$, since $10^k+351$ is composite for $k&lt;263$ and $10^{263}+351$ is prime.</p></section></div>
+<p class="tex sum">Adding an odd number to a power of 10 was conjectured to give a prime after a bounded number of tries. In fact the number of tries can be as large as you like: the odd number 351 needs 263 tries, and congruences can force any given number of failures before the first prime.</p>
+
+<p class="acts"><a class="btn" href="../pdf/A087371.pdf">Open the PDF</a><a href="../pdf/A087371.pdf" download>Download</a><a href="../code/A087371.py" download>Download the checking program</a></p>
+<object data="../pdf/A087371.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A087371.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A087371): there is a finite M with a(n) &lt; M for all n, where a(n) is the
+# least k with 10^k + 2n - 1 a prime &gt; 10, or 0 if there is no such k.
+from math import prod
+from cypari import pari                       # isprime(): proven primality (APR-CL)
+pari.allocatemem(256*10**6, silent=True)
+from sympy import isprime as bpsw, n_order, primerange
+from sympy.ntheory.modular import crt
+DATA = [1,1,0,1,1,0,1,0,0,1,1,0,0,1,0,1,1,0,1,2,0,1,0,0,1,1,0,0,1,0,1,1,0,2,
+        1,0,1,0,0,1,2,0,0,1,0,1,1,0,1,1,0,1,0,0,3,2,0,0,1,0,1,2,0,1,1,0,2,0,
+        0,1,1,0,0,1,0,2,1,0,1,4,0,1,0,0,1,1,0,0,2,0,1,1,0,1,1,0,2,0,0,6,1,0,0,2,0]
+
+def composite(N): return pow(3, N - 1, N) != 1   # a Fermat witness proves N composite
+
+def a(n, cap):
+    m = 2*n - 1
+    if (m + 1) % 3 == 0 or m % 5 == 0:         # 3 | 10^k+m for all k, or 5 | 10^k+m (k &gt;= 1)
+        return 0
+    for k in range(1, cap):                    # k = 0 never works: 1 + m is even and &gt; 2
+        N = 10**k + m
+        if not composite(N) and pari.isprime(N): return k
+    return None
+
+assert [a(n, 10) for n in range(1, len(DATA) + 1)] == DATA
+assert all(a(n, 10) is not None and a(n, 10) &lt;= 6 for n in range(1, 176))
+# a(176) = 263: Method A (Fermat witnesses + proven primality) vs Method B (BPSW scan).
+m = 351
+assert all(composite(10**k + m) for k in range(1, 263)) and pari.isprime(10**263 + m)
+assert next(k for k in range(1, 400) if bpsw(10**k + m)) == 263
+print(&quot;a(176) = 263; a(n) &lt;= 6 for n &lt; 176&quot;)
+
+# The construction in the proof, for K = 24: residues mod small primes p (with ord_p(10)
+# not dividing K - k) force p | 10^k + m for every k &lt; K, while 10^K + m stays coprime to L.
+K = 24; mods, res, cov = [], [], set()
+for k in range(K):
+    if k in cov: continue
+    p = next(p for p in primerange(7, 1000) if p not in mods and (K - k) % n_order(10, p))
+    mods.append(p); res.append(-pow(10, k, p) % p)
+    cov |= set(range(k, K, n_order(10, p)))
+r, L = map(int, crt(mods + [2], res + [1]))
+m = r
+while not bpsw(10**K + m): m += L
+assert mods == [17, 7, 13, 11, 19, 23, 29, 31, 41] and m == 2534783238901
+for k in range(K):                             # explicit factor for every k &lt; K
+    N = 10**k + m
+    assert any(N % p == 0 and N &gt; p for p in mods), k
+    assert not bpsw(N)
+assert pari.isprime(10**K + m)
+print(&quot;n =&quot;, (m + 1)//2, &quot;has a(n) =&quot;, K, &quot;; covering primes&quot;, mods)
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

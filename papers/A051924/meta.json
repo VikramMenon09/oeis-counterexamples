@@ -1,0 +1,32 @@
+{
+ "id": "A051924",
+ "title": "The congruence $\\binom{2n}{n}-\\binom{2n-2}{n-1}\\equiv n+2\\pmod{n^2}$ holds for the composite $n=16843^2$",
+ "short_title": "A composite solution in A051924",
+ "msc": "11B65, 11A07, 11Y11",
+ "keywords": "central binomial coefficient, Catalan numbers, Wolstenholme prime, Babbage congruence, counterexample",
+ "abstract": "Let $a(n)=\\binom{2n}{n}-\\binom{2n-2}{n-1}$. Detlefs conjectured in OEIS A051924 that $a(n)\\bmod n^2=n+2$ if and only if $n$ is an odd prime. We show that for odd $n$ the congruence is equivalent to $\\binom{2n-1}{n-1}\\equiv1\\pmod{n^2}$, and that it holds for $n=p^2$ whenever $p$ is a Wolstenholme prime. In particular $a(283686649)\\equiv283686651\\pmod{283686649^2}$, although $283686649=16843^2$; we confirm this by a direct computation as well.",
+ "refs": [
+  [
+   "oeis",
+   "B. E. Williams, Sequence A051924: $a(n)=\\binom{2n}{n}-\\binom{2n-2}{n-1}$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A051924}."
+  ],
+  [
+   "a267824",
+   "J. Sondow, Sequence A267824: Composite numbers $n$ such that $\\binom{2n-1}{n-1}\\equiv1\\pmod{n^2}$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A267824}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Conjecture: a(n) mod n^2 = n+2 iff n is an odd prime.",
+ "proposer": "Gary Detlefs",
+ "year": 2013,
+ "conjecture_tex": "$a(n)\\bmod n^2=n+2$ if and only if $n$ is an odd prime, where $a(n)=\\binom{2n}{n}-\\binom{2n-2}{n-1}$.",
+ "counterexample_tex": "$a(n)\\bmod n^2=n+2$ for the composite $n=16843^2=283686649$.",
+ "summary": "The congruence a(n) mod n^2 = n+2 was conjectured to pick out exactly the odd primes. It also holds for 283,686,649 = 16843 squared, because 16843 is one of the two known Wolstenholme primes.",
+ "verify_seconds": 12,
+ "listed_terms": 26,
+ "first_failure": "n = 283686649 = 16843^2 (least failure not determined; none for n <= 30000)",
+ "oeis": "A051924",
+ "listed_n": 26,
+ "fail_n": 283686649,
+ "fail_label": null
+}

@@ -1,0 +1,36 @@
+{
+ "id": "A090892",
+ "title": "The solutions of a floor equation with ratio sqrt 2 do not stay within bounded distance of 2n",
+ "short_title": "A floor equation with ratio sqrt 2",
+ "msc": "11K38 (primary); 11J71, 11B83 (secondary)",
+ "keywords": "Beatty sequences, bounded remainder sets, discrepancy, Kesten's theorem",
+ "abstract": "Let $a(n)$ be the $n$-th integer $x\\ge0$ with $\\lfloor x\\sqrt2\\lfloor x/\\sqrt2\\rfloor\\rfloor=\\lfloor (x/\\sqrt2)\\lfloor x\\sqrt2\\rfloor\\rfloor$ (OEIS A090892). Cloitre conjectured in 2004 that $a(n)=2n+O(1)$. For $x\\ge2$ the equation holds exactly when $\\lfloor x\\sqrt2\\rfloor$ is even, so the terms are governed by the visits of $x/\\sqrt2$ modulo $1$ to $[0,1/2)$, and Kesten's theorem on bounded remainder intervals shows that $a(n)-2n$ is unbounded. The error grows only logarithmically: it stays in $[-14,9]$ for all terms below $10^9$, but equals $-102$ at an explicit index with $77$ digits.",
+ "refs": [
+  [
+   "oeis90892",
+   "B.~Cloitre, \\emph{Solutions x to equation floor(x*r*floor(x/r)) = floor(x/r*floor(x*r)) when r = sqrt(2)}, The On-Line Encyclopedia of Integer Sequences, entry A090892 (2004)."
+  ],
+  [
+   "kesten66",
+   "H.~Kesten, \\emph{On a conjecture of Erd\\H{o}s and Sz\\\"usz related to uniform distribution mod 1}, Acta Arith. 12 (1966), 193--212."
+  ],
+  [
+   "fried22",
+   "S.~Fried, \\emph{Equivalent conditions for the nth element of the Beatty sequence $B_{\\sqrt2}$ being even}, arXiv:2301.00644 (2022)."
+  ]
+ ],
+ "area": "Floor and Beatty sequences",
+ "conjecture_verbatim": "It seems that a(n) = 2*n + o(n); conjecture : a(n) = 2*n + O(1).",
+ "proposer": "Benoit Cloitre",
+ "year": 2004,
+ "conjecture_tex": "If $a(n)$ is the $n$th solution $x$ of $\\lfloor xr\\lfloor x/r\\rfloor\\rfloor=\\lfloor (x/r)\\lfloor xr\\rfloor\\rfloor$ with $r=\\sqrt2$, then $a(n)=2n+O(1)$.",
+ "counterexample_tex": "The difference $a(n)-2n$ is unbounded by Kesten's theorem, and at an explicit $77$-digit index it equals $-102$.",
+ "summary": "The numbers x that solve this floor equation are those for which x times the square root of 2, rounded down, is even. About half of all numbers qualify, but a classical theorem of Kesten says the count cannot stay within a fixed distance of half the range, so the n-th solution drifts arbitrarily far from 2n, though only logarithmically slowly.",
+ "verify_seconds": 1,
+ "listed_terms": "n = 0..65 (b-file to n = 5000)",
+ "first_failure": "No finite failure exists for an O(1) claim; a(n)-2n reaches -7 at n = 2033, -14 at n = 463769467, and -102 at a 77-digit n",
+ "oeis": "A090892",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "error is unbounded"
+}

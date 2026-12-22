@@ -1,0 +1,28 @@
+{
+ "id": "A057368",
+ "title": "Gaussian primes with a given real part can outnumber the rational primes up to it",
+ "short_title": "Gaussian primes with real part n",
+ "msc": "11N32, 11A41, 11R04",
+ "keywords": "Gaussian primes, sums of two squares, prime counting function, Bateman-Horn heuristic, counterexample",
+ "abstract": "Let $a(n)$ be the number of Gaussian primes $n+bi$ with $0\\le b\\le n$ (OEIS A057368). T. D. Noe conjectured that $\\pi(n)/5\\le a(n)\\le\\pi(n)$ for all $n>1$. We show that $a(512720)=42666$ exceeds $\\pi(512720)=42493$, and that $512720$ is the least counterexample. A heuristic of Bateman--Horn type explains why $a(n)/\\pi(n)$ is large when $n$ has many small prime factors $p\\equiv1\\pmod 4$.",
+ "refs": [
+  [
+   "oeis",
+   "R. G. Wilson v, Sequence A057368: Number of Gaussian primes (in the first half-quadrant; i.e., 0 to 45 degrees) with real part $=n$, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A057368}."
+  ]
+ ],
+ "area": "Primes",
+ "conjecture_verbatim": "Stronger conjecture: Let pi(n) be the prime counting function (A000720). Then pi(n) >= a(n) >= pi(n)/5 for n>1, with the following equalities: pi(2)=a(2), pi(3)=a(3), pi(10)=a(10) and a(12)=pi(12)/5.",
+ "proposer": "T. D. Noe",
+ "year": 2007,
+ "conjecture_tex": "For every $n>1$, the number $a(n)$ of Gaussian primes $n+bi$ with $0\\le b\\le n$ satisfies $\\pi(n)/5\\le a(n)\\le\\pi(n)$.",
+ "counterexample_tex": "For $n=512720$ there are $a(n)=42666$ such Gaussian primes but only $\\pi(n)=42493$ primes up to $n$.",
+ "summary": "Count the Gaussian primes n+bi with 0 <= b <= n. It was conjectured that this count never exceeds the number of ordinary primes up to n. It does: at n = 512720 there are 42666 such Gaussian primes but only 42493 primes up to n.",
+ "verify_seconds": 3,
+ "listed_terms": 91,
+ "first_failure": "n = 512720 (least)",
+ "oeis": "A057368",
+ "listed_n": 91,
+ "fail_n": 512720,
+ "fail_label": null
+}

@@ -1,0 +1,104 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,microtype,listings,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\textsf{#1}}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,framesep=5pt,rulecolor=\color{black!30},upquote=true}
+\setlength{\emergencystretch}{3em}
+\title[Iterates of a two-block substitution]{Iterates of a two-block substitution have no linear recurrence: a counterexample to a conjecture of Kimberling}
+\author{Vikram Menon}
+\date{December 2026}
+\subjclass[2020]{68R15, 11B37, 11B85}
+\keywords{two-block substitution, Pell word, linear recurrence, algebraic integer}
+\begin{document}
+\begin{abstract}
+Kimberling conjectured that the lengths of the iterates of the mapping $00\mapsto0010$, $01\mapsto001$, $10\mapsto010$, started at $00$, are given by a linear recurrence of order $10$ (sequence A289004). The two sequences agree for $n\le21$, but the iterate with $n=22$ has $268184$ letters while the recurrence gives $268182$. We also prove that no linear recurrence with constant integer coefficients can give the lengths, because their growth rate $1+1/\sqrt2$ is not an algebraic integer.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $T$ be the map on $0$--$1$ words that reads a word from left to right and replaces
+\[ 00\mapsto0010,\qquad 01\mapsto001,\qquad 10\mapsto010, \]
+without overlaps; if one letter is left over at the end, it is kept. This is how the Mathematica command \texttt{StringReplace}, used in the entry \oeis{A289001}, works. Put $w_0=00$ and $w_{n+1}=T(w_n)$:
+\[ 00,\quad 0010,\quad 0010010,\quad 00100100010,\quad 001001000100100010,\ \dots \]
+Let $L_n$ be the length of $w_n$, so $L_0,L_1,\dots=2,4,7,11,18,31,52,\dots$. Sequence \oeis{A289004} is defined by its first ten terms $2,4,7,11,18,31,52,89,151,257$ and, for $n\ge10$,
+\begin{equation}\label{rec}
+a(n)=2a(n-1)-a(n-2)+2a(n-4)-a(n-5)+a(n-7)-a(n-8)-a(n-10).
+\end{equation}
+The entry states \cite{oeis}: ``Conjecture: a(n) is the number of letters (0's and 1's) in the n-th iterate of the mapping 00-$>$0010, 01-$>$001, 10-$>$010, starting with 00; see A289001.''
+\begin{conjecture}[Kimberling, 2017]
+$a(n)=L_n$ for all $n\ge0$.
+\end{conjecture}
+
+\section{The counterexample}
+\begin{theorem}\label{t1}
+$L_n=a(n)$ for $0\le n\le21$, but $L_{22}=268184$ while $a(22)=268182$.
+\end{theorem}
+\begin{proof}
+Both numbers come from finite integer computations: $a(22)$ from \eqref{rec} (it is also a listed term of the entry), and $L_{22}$ by building the words. Lemma~\ref{l1} below gives a second way to compute $L_{22}$. The last steps are
+\begin{center}
+\begin{tabular}{rrr}
+$n$ & $L_n$ & $a(n)$\\\hline
+$20$ & $92027$ & $92027$\\
+$21$ & $157099$ & $157099$\\
+$22$ & $268184$ & $268182$\\
+$23$ & $457819$ & $457812$\\
+$30$ & $19342736$ & $19341939$
+\end{tabular}
+\end{center}
+\end{proof}
+The failure cannot be repaired by a longer recurrence. Let $P=0010010001001\dots$ be the Pell word, the fixed point of $0\mapsto001$, $1\mapsto0$, and let $s(N)$ be the number of $1$s among its first $N$ letters. Dekking and Keane \cite[Theorem 4]{dk} proved that $P$ is the word fixed by $T$.
+\begin{lemma}\label{l1}
+Every $w_n$ is a prefix of $P$, and with $h=\floor{L_n/2}$
+\[ L_{n+1}=4h-s(2h)+(L_n-2h). \]
+\end{lemma}
+\begin{proof}
+For $n\ge1$ the word $w_n$ ends in $10$. This holds for $w_1$. If $L_n$ is even, the last pair is $10$ and $T(w_n)$ ends in $010$. If $L_n$ is odd, the last pair ends in $1$, so it is $01$ (the word $11$ does not occur in $P$), and $T(w_n)$ ends in $001$ followed by the kept letter $0$.
+
+Suppose $w_n$ is a prefix of $P$. If $L_n$ is even, then $T(w_n)$ is a prefix of $T(P)=P$. If $L_n$ is odd, the kept letter is $0$. The image of the pair of $P$ that starts there also begins with $0$, because all three images do, so $T(w_n)$ is again a prefix of $P$. By induction all $w_n$ are prefixes of $P$.
+
+Finally, $w_n$ consists of $h$ pairs and at most one more letter. A pair $00$ gives $4$ letters, and the pairs $01$, $10$ give $3$. Each of the latter contains exactly one $1$, so there are $s(2h)$ of them.
+\end{proof}
+\begin{theorem}
+$L_{n+1}/L_n\to1+1/\sqrt2$, and $(L_n)$ satisfies no linear recurrence with constant integer coefficients.
+\end{theorem}
+\begin{proof}
+Let $u$ and $v$ be the numbers of $0$s and $1$s in a word. The Pell morphism sends $(u,v)$ to $(2u+v,u)$, a primitive matrix with largest eigenvalue $1+\sqrt2$ and eigenvector $(1+\sqrt2,1)$. So the $1$s in $P$ have frequency $1/(2+\sqrt2)=1-1/\sqrt2$, that is, $s(N)/N\to1-1/\sqrt2$. Lemma~\ref{l1} gives $L_{n+1}/L_n\to2-(1-1/\sqrt2)=1+1/\sqrt2=:\lambda$.
+
+Suppose $L_n=c_1L_{n-1}+\dots+c_dL_{n-d}$ for all large $n$ with integers $c_i$. Dividing by $L_{n-d}$ and letting $n\to\infty$ gives $\lambda^d=c_1\lambda^{d-1}+\dots+c_d$, so $\lambda$ is an algebraic integer. But the minimal polynomial of $\lambda$ over $\mathbb Q$ is $x^2-2x+\frac12$, which does not have integer coefficients. This is a contradiction.
+\end{proof}
+In particular \eqref{rec} would have to fail for some $n$ whatever the initial terms, and Theorem~\ref{t1} says where it first does.
+
+\section{Verification}
+The program in the appendix checks \eqref{rec} against the $37$ listed terms of the entry. It then computes $L_n$ in two ways: by building the words $w_0,\dots,w_{23}$, and from Lemma~\ref{l1}. For the second it uses that the $1$s of $P$ are at the positions $\floor{m(2+\sqrt2)}$, a description given in \oeis{A289001}, so that $s(N)=\floor{(N+1)(2-\sqrt2)/2}$. This is evaluated with integer square roots and compared with the Pell word for $N\le5000$. Both methods give $L_{22}=268184$. For $22\le n<60$ the values $L_n$ from Lemma~\ref{l1} differ from $a(n)$ every time.
+
+\section{Remarks}
+The Mathematica code in \oeis{A289001} computes the lengths only for $n\le20$, just short of the first failure. The largest root of the characteristic polynomial of \eqref{rec} is about $1.70710$, compared with $\lambda=1.7071068\dots$, which explains why the two sequences stay so close.
+
+Three other entries, \oeis{A289035}, \oeis{A289239} and \oeis{A289242}, conjecture that the iterate lengths of three similar mappings, with $01\mapsto010$ or $100$ and $10\mapsto010$ or $100$, are also given by \oeis{A289004}. The program shows that these mappings have the same lengths $L_n$ for $n\le23$, so those statements fail at $n=22$ too.
+
+\section*{Acknowledgements}
+This result was discovered by AI. Claude (Opus 5.5 and Opus 5.6), an AI system developed by Anthropic and run through Claude Code, chose the conjecture, found the counterexample, and wrote the proof, the verification program and the text. The author initiated and directed the project and takes responsibility for its contents. The result has not been peer reviewed.
+
+\appendix
+\section{Verification program}
+The program below is self-contained and recomputes the counterexample from the definition.
+\lstinputlisting{verify.py}
+
+\begin{thebibliography}{9}
+\bibitem{oeis} C. Kimberling, Sequence A289004: a(n) = 2*a(n-1) - a(n-2) + 2*a(n-4) - a(n-5) + a(n-7) - a(n-8) - a(n-10), in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A289004}. Conjecture by C. Kimberling, 2017.
+\bibitem{dk} M. Dekking and M. Keane, Two-block substitutions and morphic words, arXiv:2202.13548, 2023, \url{https://arxiv.org/abs/2202.13548}.
+\end{thebibliography}
+\end{document}

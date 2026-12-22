@@ -1,0 +1,28 @@
+{
+ "id": "A289129",
+ "title": "A fixed word without letter frequencies: a counterexample to a conjecture of Kimberling",
+ "short_title": "A fixed word without letter frequencies",
+ "msc": "68R15, 11B05, 11B85",
+ "keywords": "two-block substitution, letter frequency, non-existent limit, positions of zeros",
+ "abstract": "Let $a(n)$ be the position of the $n$-th $0$ in the fixed word of the mapping $00\\mapsto0010$, $01\\mapsto011$, $10\\mapsto010$ (sequence A289129). Kimberling conjectured that $a(n)/n\\to5/2$. We describe the word completely and show that $a(n)/n$ tends to $5/2$ along one explicit subsequence and to $7/3$ along another, so the limit does not exist.",
+ "refs": [
+  [
+   "oeis",
+   "C. Kimberling, Sequence A289129: Positions of 0 in A289128; complement of A289130, in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A289129}. Conjecture by C. Kimberling, 2017."
+  ]
+ ],
+ "area": "Combinatorics",
+ "conjecture_verbatim": "Conjecture:  a(n)/n -> 5/2..., and 0 < 5/2 - a(n)/n < 3/2 for n >= 1.",
+ "proposer": "Clark Kimberling",
+ "year": 2017,
+ "conjecture_tex": "If $a(n)$ is the position of the $n$-th $0$ in the infinite word fixed by the replacements $00\\to0010$, $01\\to011$, $10\\to010$, then $a(n)/n$ tends to $5/2$.",
+ "counterexample_tex": "For $n=3\\cdot2^m-1$ the ratio $a(n)/n$ tends to $7/3$, while for $n=4\\cdot2^m-1$ it tends to $5/2$, so there is no limit.",
+ "summary": "The zeros in an infinite word built by a replacement rule were expected to have a fixed average spacing of 5/2. The word is actually made of longer and longer stretches of two different patterns, so the average spacing keeps swinging between 7/3 and 5/2 and never settles.",
+ "verify_seconds": 1,
+ "listed_terms": 62,
+ "first_failure": "limit does not exist",
+ "oeis": "A289129",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "no such limit"
+}

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A319927: Odd non-unitary divisor sums</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A072872.html">Previous</a><a href="A071622.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">Odd non-unitary divisor sums need not divide non-unitary divisor sums: a counterexample to a conjecture of Ianakiev</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">For every term $k$ and every power $p\ge0$, the sum of $d^p$ over odd non-unitary divisors $d$ of $k$ divides the sum over all non-unitary divisors.</p><p class="by">Ivan N. Ianakiev, 2018, in <a href="https://oeis.org/A319927">A319927</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">For $k=9216=2^{10}\cdot3^2$ and $p=1$ the sums are $3$ and $16361$, and $3\nmid16361$.</p></section></div>
+<p class="tex sum">For the numbers in this sequence, the sum of the odd &#x27;non-unitary&#x27; divisors was conjectured to divide the sum of all non-unitary divisors for every power. It does for every term not divisible by 4, but the first term divisible by 4, 9216, breaks it already for plain sums: 3 does not divide 16361.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 405; fails at 9,216"><i class="seen" style="width:15.34%"></i><i class="held" style="width:23.32%"></i></div><b>9,216</b><p class="by">Terms listed in the OEIS reach 405. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A319927.pdf">Open the PDF</a><a href="../pdf/A319927.pdf" download>Download</a><a href="../code/A319927.py" download>Download the checking program</a></p>
+<object data="../pdf/A319927.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A319927.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A319927, Ianakiev 2018): for every term k and every p &gt;= 0, the sum of
+# p-th powers of the odd non-unitary divisors of k divides that of all non-unitary divisors.
+from math import gcd
+
+DATA = [9,18,25,27,45,49,50,54,63,75,81,90,98,99,117,121,125,126,135,147,150,
+        153,162,169,171,175,189,198,207,225,234,242,243,245,250,261,270,275,279,
+        289,294,297,306,315,325,333,338,342,343,350,351,361,363,369,375,378,
+        387,405]
+
+def nonunitary(k):                      # method 1: plain divisor enumeration
+    return [d for d in range(1, k + 1) if k % d == 0 and gcd(d, k // d) &gt; 1]
+
+def sums_brute(k, p):
+    nu = nonunitary(k)
+    return sum(d**p for d in nu), sum(d**p for d in nu if d % 2)
+
+def factor(k):
+    f, q = {}, 2
+    while q * q &lt;= k:
+        while k % q == 0:
+            f[q] = f.get(q, 0) + 1; k //= q
+        q += 1
+    if k &gt; 1: f[k] = f.get(k, 0) + 1
+    return f
+
+def sums_formula(k, p):                 # method 2: sigma_p minus unitary sigma_p
+    f = factor(k)
+    def nu_sum(items):
+        s = u = 1
+        for q, e in items:
+            s *= sum(q**(p*i) for i in range(e + 1)); u *= 1 + q**(p*e)
+        return s - u
+    return nu_sum(f.items()), nu_sum([(q, e) for q, e in f.items() if q &gt; 2])
+
+def is_term(k):                         # definition of A319927 (p = 2)
+    a, b = sums_formula(k, 2)
+    return b &gt; 0 and a % b == 0
+
+terms = [k for k in range(1, 9217) if is_term(k)]
+assert terms[:len(DATA)] == DATA
+assert [k for k in range(1, 3000) if (lambda s: s[1] &gt; 0 and s[0] % s[1] == 0)(sums_brute(k, 2))] \
+       == [k for k in terms if k &lt; 3000]
+k = 9216                                # = 2^10 * 3^2
+assert terms[-1] == k and len(terms) == 1305 and all(t % 4 for t in terms[:-1])
+for p in range(0, 7):
+    assert sums_brute(k, p) == sums_formula(k, p)
+S1, O1 = sums_formula(k, 1)
+print(&quot;a(1305) =&quot;, k, &quot; p=1: nonunitary sum&quot;, S1, &quot; odd nonunitary sum&quot;, O1, &quot; remainder&quot;, S1 % O1)
+assert (S1, O1) == (16361, 3) and S1 % O1 == 2
+S2, O2 = sums_formula(k, 2)
+assert (S2, O2) == (41243877, 9) and S2 % O2 == 0
+# every earlier term satisfies the claim for p = 0..12 (they are all proved below 4 | k)
+for t in terms[:-1]:
+    for p in range(13):
+        a, b = sums_formula(t, p)
+        assert a % b == 0
+print(&quot;failing p &lt;= 20 at k = 9216:&quot;, [p for p in range(21) if sums_formula(k, p)[0] % sums_formula(k, p)[1]])
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>

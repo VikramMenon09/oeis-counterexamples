@@ -1,0 +1,32 @@
+{
+ "id": "A341577",
+ "title": "A better near-integer product of logarithms: a counterexample to a conjecture of Paulovic",
+ "short_title": "Near-integer products of logarithms",
+ "msc": "11J25, 11Y60, 65G30",
+ "keywords": "logarithms, near-integers, Diophantine approximation, interval arithmetic, counterexample",
+ "abstract": "For integers $a,b>1$ let $c$ be the distance from $\\log a\\log b$ to the nearest integer and $d=c/\\abs{c-1/(ab)}$. Paulovic conjectured, in sequence A341577, that $d$ is smallest at $(a,b)=(658,1398)$, where $d=0.002595\\ldots$. We show that $a=3$ and $b=306122684745179089832222075$, the integer nearest to $e^{67/\\log 3}$, give $d=0.000575\\ldots$. The inequality is certified with exact rational interval bounds for the logarithms and checked again in ball arithmetic.",
+ "refs": [
+  [
+   "oeis",
+   "M. Paulovic, Sequence A341577: Decimal expansion of log(658) * log(1398), in \\emph{The On-Line Encyclopedia of Integer Sequences}, \\url{https://oeis.org/A341577}."
+  ],
+  [
+   "arb",
+   "F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \\emph{IEEE Transactions on Computers} 66 (2017), 1281--1292."
+  ]
+ ],
+ "area": "Diophantine",
+ "conjecture_verbatim": "Conjecture: If a, b are integers > 1, x = log(a) * log(b), c = abs(x - round(x)), d = c / abs(c - 1 / (a * b)), then d is at minimum for a = 658 and b = 1398.",
+ "proposer": "Michal Paulovic",
+ "year": 2021,
+ "conjecture_tex": "Among integers $a,b>1$, the product $\\log a\\log b$ comes closest to an integer, relative to the size of $ab$, at $a=658$, $b=1398$.",
+ "counterexample_tex": "$a=3$, $b=306122684745179089832222075$ gives $\\log a\\log b=67+6.27\\ldots\\cdot10^{-31}$, better by a factor of about $4.5$ on the same measure.",
+ "summary": "The product log(658) times log(1398) is within three billionths of 47, and this was conjectured to be the best such near-miss relative to the size of the numbers. The product log(3) times log(306122684745179089832222075) is within 10^-30 of 67, which beats it by a factor of about 4.5 on the same measure.",
+ "verify_seconds": 0.1,
+ "listed_terms": 97,
+ "first_failure": "a = 3, b = 306122684745179089832222075",
+ "oeis": "A341577",
+ "listed_n": null,
+ "fail_n": null,
+ "fail_label": "a 27-digit b"
+}

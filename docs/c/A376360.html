@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A376360: A gap of 12 in A376360</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16h17M23 8v16' stroke='%23d3400f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><link rel="stylesheet" href="../style.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../app.js"></script></head><body><nav><a href="../index.html">All conjectures</a><span><a href="A231548.html">Previous</a><a href="A057368.html">Next</a></span></nav>
+<main class="one"><h1 class="tex">A gap of twelve in the positions of greedy square representations ending in 3</h1>
+<div class="pair"><section><h2>Conjecture</h2><p class="tex big">Subtract the largest square from $k$, and repeat until less than $4$ is left. The gaps between consecutive $k$ that leave $3$ are exactly $4,5,6,7,8,9,10,11,13$.</p><p class="by">Clark Kimberling, 2024, in <a href="https://oeis.org/A376360">A376360</a></p></section>
+<section class="cx"><h2>Disproof</h2><p class="tex big">$336391$ and $336403=580^2+3$ are consecutive numbers that leave $3$, so the gap $12$ occurs.</p></section></div>
+<p class="tex sum">Every whole number can be written greedily as a sum of squares, largest first. Among the numbers whose leftover count of 1s is 3, the spacing was conjectured never to be 12. It is 12 between 336,391 and 336,403.</p>
+<div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 288; fails at 336,403"><i class="seen" style="width:14.47%"></i><i class="held" style="width:32.51%"></i></div><b>336,403</b><p class="by">Terms listed in the OEIS reach 288. Log scale.</p></div>
+<p class="acts"><a class="btn" href="../pdf/A376360.pdf">Open the PDF</a><a href="../pdf/A376360.pdf" download>Download</a><a href="../code/A376360.py" download>Download the checking program</a></p>
+<object data="../pdf/A376360.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A376360.pdf">Open the PDF</a>.</p></object>
+<details><summary>Checking program</summary><pre># Conjecture (OEIS A376360): the gaps a(n+1)-a(n) are exactly {4,...,11,13};
+# a(n) runs through the k whose greedy representation by squares (A007961) ends in 3.
+from math import isqrt
+
+DATA = [3,7,12,19,23,28,32,39,43,48,52,56,61,67,71,76,84,88,93,103,107,112,
+        119,124,128,133,140,147,151,156,163,167,172,176,181,188,192,199,203,
+        208,215,219,224,228,232,237,244,248,253,259,263,268,275,279,284,288]
+K = 340000
+
+def last_digit_greedy(k):        # subtract the largest square until below 4
+    while k &gt;= 4:
+        k -= isqrt(k) ** 2
+    return k
+
+def last_digits_table(K):        # last(k) = last(k - s^2), s = floor(sqrt k), no sqrt calls
+    last, s = [0] * (K + 1), 1
+    for k in range(1, K + 1):
+        while (s + 1) * (s + 1) &lt;= k:
+            s += 1
+        last[k] = k if k &lt; 4 else last[k - s * s]
+    return last
+
+def digits(k):                   # full greedy digit string, place values j^2
+    out = []
+    for j in range(isqrt(k), 0, -1):
+        out.append(k // (j * j)); k %= j * j
+    return out
+
+tab = last_digits_table(K)
+assert all(tab[k] == last_digit_greedy(k) for k in range(1, K + 1))
+a = [k for k in range(1, K + 1) if tab[k] == 3]
+assert a[:len(DATA)] == DATA
+gaps = [a[i + 1] - a[i] for i in range(len(a) - 1)]
+n = gaps.index(12) + 1                     # 1-based index with a(n+1)-a(n) = 12
+print(&quot;first gap 12: n =&quot;, n, &quot; a(n) =&quot;, a[n - 1], &quot; a(n+1) =&quot;, a[n])
+assert (n, a[n - 1], a[n]) == (65603, 336391, 336403)
+assert set(gaps[:n - 1]) == set(range(4, 12)) | {13}
+assert digits(336391)[-1] == 3 and digits(336403)[-1] == 3
+assert all(digits(k)[-1] != 3 for k in range(336392, 336403))
+print(&quot;VERIFIED&quot;)
+</pre></details></main></body></html>
