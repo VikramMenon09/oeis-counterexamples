@@ -52,7 +52,7 @@ Found a mistake or an earlier disproof? Please [open an issue](https://github.co
 - **A051924** was already disproved in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/oeis-a051924.lean) (28 November 2026), with the same number, 16843².
 - **A083020** was already disproved in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/oeis-a083020.lean) (28 November 2026), at n = 73. Its review notes also mention n = 18.
 - **A181595, A057368 and A071069** (the weak conjecture): no earlier disproof was found in that collection. This is not a guarantee.
-- **The other 45** are still being checked. In the first 15 checked, 14 appear to have been disproved by others already.
+- **The other 45:** 43 appear to have been disproved by others already, mostly in open-math-agents and [trureturing](https://github.com/the-omega-institute/trureturing), often with the same counterexample. No earlier disproof was found for A341577 or A072923. For A072923, open-math-agents disproves a version that counts distinct primes, which is not the count the OEIS entry uses.
 
 ## All 50
 
