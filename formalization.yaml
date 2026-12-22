@@ -17,7 +17,7 @@ classification:
   msc2020: ["11A25", "11A07", "11B65", "11D25"]
 
 sources:
-  - title: "Counterexamples to four OEIS conjectures, first presented here"
+  - title: "Counterexamples to four OEIS conjectures"
     type: original-proof
     relationship: other
   - title: "OEIS A071069, weak conjecture (Cloitre, 2002)"
@@ -42,7 +42,9 @@ status:
     Each theorem states that the conjecture, quantified as in the OEIS entry,
     is false. Minimality of the counterexamples is not formalized. The number
     pair for A071069 and the fact that 16843^2 passes the related congruence
-    were already known; only their link to these conjectures is claimed as new.
+    were already known. The conjectures in A083020 and A051924 were already
+    disproved in https://github.com/lefttosolve2/open-math-agents
+    (28 November 2026). No claim of priority is made.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

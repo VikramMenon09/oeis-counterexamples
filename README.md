@@ -6,7 +6,7 @@ Disproofs of 50 conjectures recorded in the [On-Line Encyclopedia of Integer Seq
 
 **[Browse them on the website](https://vikrammenon09.github.io/oeis-counterexamples/)**
 
-These are small conjectures, not famous ones. The results were found, and the papers and proofs written, by an AI system. They have not been peer reviewed.
+These are small conjectures, not famous ones. The results were found, and the papers and proofs written, by an AI system. They have not been peer reviewed. **Many of them had already been disproved by others** ([details](#earlier-disproofs)).
 
 ## Five to start with
 
@@ -14,9 +14,9 @@ These are small conjectures, not famous ones. The results were found, and the pa
 |---|---|---|
 | **[A181595](https://vikrammenon09.github.io/oeis-counterexamples/c/A181595.html)** (Shevelev, 2010). A near-perfect number's redundant divisor, unless it is a power of 2, belongs to no other near-perfect number. | 136 belongs to both 9112 and 172923592. | Yes |
 | **[A057368](https://vikrammenon09.github.io/oeis-counterexamples/c/A057368.html)** (Noe, 2007). The Gaussian primes n + bi with 0 ≤ b ≤ n never outnumber the primes up to n. | At n = 512720 there are 42666 against 42493. | No |
-| **[A083020](https://vikrammenon09.github.io/oeis-counterexamples/c/A083020.html)** (Hilliard, 2003). 3^(3^n) + 2 is never divisible by a square greater than 1. | 31² divides it at n = 18. | Yes |
+| **[A083020](https://vikrammenon09.github.io/oeis-counterexamples/c/A083020.html)** (Hilliard, 2003). 3^(3^n) + 2 is never divisible by a square greater than 1. | 31² divides it at n = 18. Already disproved by others. | Yes |
 | **[A071069](https://vikrammenon09.github.io/oeis-counterexamples/c/A071069.html)** (Cloitre, 2002). If k lies strictly between n³ and (n+1)³, the next cube at or above k² is more than n away. | 367806³ − 223063347² = 207, with n = 606. | Yes |
-| **[A051924](https://vikrammenon09.github.io/oeis-counterexamples/c/A051924.html)** (Detlefs, 2013). C(2n, n) − C(2n−2, n−1) leaves remainder n + 2 on division by n² exactly when n is an odd prime. | It also does for the composite n = 16843². | Yes |
+| **[A051924](https://vikrammenon09.github.io/oeis-counterexamples/c/A051924.html)** (Detlefs, 2013). C(2n, n) − C(2n−2, n−1) leaves remainder n + 2 on division by n² exactly when n is an odd prime. | It also does for the composite n = 16843². Already disproved by others. | Yes |
 
 ## Check them yourself
 
@@ -39,11 +39,20 @@ Claude (Opus 5.5 and Opus 5.6), an AI system from Anthropic run through Claude C
 ## What is and isn't claimed
 
 - **Review.** No independent mathematician has checked these papers. The programs and Lean proofs were written by the same AI system that found the results.
-- **Priority.** Each conjecture was still shown as open in the OEIS data used. For the five above, the live entries were rechecked on 22 December 2026 and a limited search found no earlier disproof. Paywalled papers were not covered.
-- **Known ingredients.** The pair in A071069 was already known from work on Hall's conjecture (OEIS A199496). That squares of Wolstenholme primes pass the test behind A051924 follows from McIntosh (1995). Only the link to these two conjectures is presented as new.
+- **Priority.** Nothing here is claimed to be the first disproof. Each conjecture was still shown as open in the OEIS data used, but that does not mean it was unsolved. See [Earlier disproofs](#earlier-disproofs).
+- **Known ingredients.** The pair in A071069 was already known from work on Hall's conjecture (OEIS A199496). That squares of Wolstenholme primes pass the test behind A051924 follows from McIntosh (1995).
 - **Scope.** The A181595 counterexample does not affect the conjecture for odd divisors.
 
 Found a mistake or an earlier disproof? Please [open an issue](https://github.com/VikramMenon09/oeis-counterexamples/issues).
+
+## Earlier disproofs
+
+*Corrected on 22 December 2026. This page used to say that a limited search had found no earlier disproof of the five conjectures above. That was wrong for two of them.*
+
+- **A051924** was already disproved in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/oeis-a051924.lean) (28 November 2026), with the same number, 16843².
+- **A083020** was already disproved in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/oeis-a083020.lean) (28 November 2026), at n = 73. Its review notes also mention n = 18.
+- **A181595, A057368 and A071069** (the weak conjecture): no earlier disproof was found in that collection. This is not a guarantee.
+- **The other 45** are still being checked. In the first 15 checked, 14 appear to have been disproved by others already.
 
 ## All 50
 

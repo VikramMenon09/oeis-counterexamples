@@ -5,6 +5,7 @@
 <div class="pair"><section><h2>Conjecture</h2><p class="tex big">For every $n\ge0$ the number $3^{3^n}+2$ is squarefree.</p><p class="by">Cino Hilliard, 2003, in <a href="https://oeis.org/A083020">A083020</a></p></section>
 <section class="cx"><h2>Disproof</h2><p class="tex big">For $n=18$ the number $3^{3^{18}}+2$ is divisible by $31^2$; more generally $31^2\mid 3^{3^n}+2$ exactly when $n\equiv18\pmod{60}$.</p></section></div>
 <p class="tex sum">The numbers 3^(3^n) + 2 grow so fast that only the first few can be factored, and none of those has a repeated prime factor. A short calculation with remainders shows that 31 squared divides the term with n = 18, and every 60th term after it.</p>
+<p class="sum">This conjecture was already disproved, at n = 73, in <a href="https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/oeis-a083020.lean">open-math-agents</a> (28 November 2026).</p>
 <div class="track wide"><div class="life" role="img" aria-label="Listed terms reach 5; fails at 18"><i class="seen" style="width:4.11%"></i><i class="held" style="width:7.38%"></i></div><b>18</b><p class="by">Terms listed in the OEIS reach 5. Log scale.</p></div>
 <p class="acts"><a class="btn" href="../pdf/A083020.pdf">Open the PDF</a><a href="../pdf/A083020.pdf" download>Download</a><a href="../code/A083020.py" download>Download the checking program</a></p>
 <object data="../pdf/A083020.pdf#view=FitH" type="application/pdf" aria-label="Paper"><p>This browser can't show PDFs inline. <a href="../pdf/A083020.pdf">Open the PDF</a>.</p></object>
